@@ -4,130 +4,207 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Koyon Tafi</title>
-<meta name="description" content="Learn to read and write Hausa in the Tafi script, from the first letter to full sentences.">
+<meta name="description" content="Learn to read and write Hausa in the Tafi script: Allon Tafi, the Tafi cuboid, letters, words, sentences and quizzes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* One narrow column. Tabs: Lessons | Chart | Write | Review. A lesson opens to cards, flashcards or a quiz. */
-@font-face { font-family: "TafiL"; src: url(data:font/ttf;base64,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Arz+ov6iAV7//wBaAAABuAKoACYABAAAAAcAJAISAAD//wBaAAABuAKoACYABAAAAAcABQISAAD//wBaAAABuAKoACYABAAAAAcAEwISAAD//wBaAAABuAKoACYAGwAAAAcAJAISAAD//wBaAAABuAKoACYAGwAAAAcABQISAAD//wBaAAABuAKoACYAGwAAAAcAEwISAAD//wBaAAABuAKoACYAKAAAAAcAJAISAAD//wBaAAABuAKoACYAKAAAAAcABQISAAD//wBaAAABuAKoACYAKAAAAAcAEwISAAD//wBaAAABuAKoACYAPgAAAAcAJAISAAD//wBaAAABuAKoACYAPgAAAAcABQISAAD//wBaAAABuAKoACYAPgAAAAcAEwISAAD//wBaAAABuAKoACYAbQAAAAcAJAISAAD//wBaAAABuAKoACYAbQAAAAcABQISAAD//wBaAAABuAKoACYAbQAAAAcAEwISAAD//wBaAAABuAKZACYABAAAAAcAMAISAAD//wBaAAABuAKZACYAGwAAAAcAMAISAAD//wBaAAABuAJOACYAGwAAAAcAGgISAAD//wBaAAABuAKoACYAGwAAAAcAEgISAAD//wBaAAABuAKZACYAKAAAAAcAMAISAAD//wBaAAABuAKZACYAPgAAAAcAMAISAAD//wBaAAABuAKZACYAbQAAAAcAMAISAAD//wBaAAABuAKoACYABAAAAAcAEgISAAD//wBaAAABuAKoACYAKAAAAAcAEgISAAD//wBaAAABuAKoACYAPgAAAAcAEgISAAD//wBaAAABuAKoACYAbQAAAAcAEgISAAD//wBaAAABuAJOACYABAAAAAcAGgISAAD//wBaAAABuAJOACYAPgAAAAcAGgISAAAAAwBaAAABuAEYAAMABwALAAAzNTMVMzUzFSU1MxVaUL5Q/qJQUFBQUMhQUAABAFoAAAG4AV4ABwAAMxEhESMRIxFaAV485gFe/qIBIv7eAAACAFoAAAG4ArwABwALAAAzESEVIREhEScRIxFaAV7+3gEiPOYCvDz+/P6EPAEE/vwAAAMAWgAAAbgCCAAHAAsADwAAEzUhESE1ITUBNTMVMzUzFVoBXv6iASL+3lC+UAHMPP6iPOb+NFBQUFAAAAIAggGQAZACvAADAAcAABMRMxEzETMRgjyWPAGQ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) format("truetype"); font-display: block; }
+/* Koyon Tafi. Dark charcoal + coral (Allon Tafi is a dark board traced in red).
+   Tabs: Lessons | Chart | Write | Review. A lesson opens to its interactive tool, cards, flashcards and a quiz. */
+@font-face { font-family: "TafiL"; src: url(data:font/ttf;base64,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Arz+ov6iAV7//wBaAAABuAKoACYABAAAAAcAJAISAAD//wBaAAABuAKoACYABAAAAAcABQISAAD//wBaAAABuAKoACYABAAAAAcAEwISAAD//wBaAAABuAKoACYAGwAAAAcAJAISAAD//wBaAAABuAKoACYAGwAAAAcABQISAAD//wBaAAABuAKoACYAGwAAAAcAEwISAAD//wBaAAABuAKoACYAKAAAAAcAJAISAAD//wBaAAABuAKoACYAKAAAAAcABQISAAD//wBaAAABuAKoACYAKAAAAAcAEwISAAD//wBaAAABuAKoACYAPgAAAAcAJAISAAD//wBaAAABuAKoACYAPgAAAAcABQISAAD//wBaAAABuAKoACYAPgAAAAcAEwISAAD//wBaAAABuAKoACYAbQAAAAcAJAISAAD//wBaAAABuAKoACYAbQAAAAcABQISAAD//wBaAAABuAKoACYAbQAAAAcAEwISAAD//wBaAAABuAKZACYABAAAAAcAMAISAAD//wBaAAABuAKZACYAGwAAAAcAMAISAAD//wBaAAABuAJOACYAGwAAAAcAGgISAAD//wBaAAABuAKoACYAGwAAAAcAEgISAAD//wBaAAABuAKZACYAKAAAAAcAMAISAAD//wBaAAABuAKZACYAPgAAAAcAMAISAAD//wBaAAABuAKZACYAbQAAAAcAMAISAAD//wBaAAABuAKoACYABAAAAAcAEgISAAD//wBaAAABuAKoACYAKAAAAAcAEgISAAD//wBaAAABuAKoACYAPgAAAAcAEgISAAD//wBaAAABuAKoACYAbQAAAAcAEgISAAD//wBaAAABuAJOACYABAAAAAcAGgISAAD//wBaAAABuAJOACYAPgAAAAcAGgISAAAAAwBaAAABuAEYAAMABwALAAAzNTMVMzUzFSU1MxVaUL5Q/qJQUFBQUMhQUAABAFoAAAG4AV4ABwAAMxEhESMRIxFaAV485gFe/qIBIv7eAAACAFoAAAG4ArwABwALAAAzESEVIREhEScRIxFaAV7+3gEiPOYCvDz+/P6EPAEE/vwAAAMAWgAAAbgCCAAHAAsADwAAEzUhESE1ITUBNTMVMzUzFVoBXv6iASL+3lC+UAHMPP6iPOb+NFBQUFAAAAIAggGQAZACvAADAAcAABMRMxEzETMRgjyWPAGQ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) format("truetype"); font-display: block; }
 :root {
-  --bg: #f3f5f2; --surface: #ffffff; --fg: #141a16; --muted: #5b665e; --line: #d5ddd7;
-  --accent: #007a4a; --accent-ink: #ffffff; --accent-soft: #e2f1e9; --top: #007a4a; --bottom: #b8551b;
-  --good: #0f7a3d; --good-soft: #e3f4e8; --bad: #b3261e; --bad-soft: #fbe6e4; --focus: #0a5cff;
-  --display: "Archivo", "Segoe UI", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
-  --tafi: "TafiL", monospace;
+  --bg: #16171a; --bg2: #202126; --surface: rgba(255,255,255,0.055); --surface-solid: #24252a; --raise: rgba(255,255,255,0.09);
+  --fg: #f4f1ef; --muted: #a9a6a4; --line: rgba(255,255,255,0.12);
+  --accent: #ff5a3c; --accent-ink: #ffffff; --accent-soft: rgba(255,90,60,0.16);
+  --top: #ff5a3c; --bottom: #ffb547; --off: rgba(255,255,255,0.13);
+  --good: #4fd18b; --good-soft: rgba(79,209,139,0.15); --bad: #ff7b6b; --bad-soft: rgba(255,123,107,0.15);
+  --focus: #8fb4ff; --glow: radial-gradient(120% 70% at 85% 0%, rgba(255,90,60,0.22), transparent 60%);
+  --display: "Archivo", "Segoe UI", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif; --tafi: "TafiL", monospace;
+  color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0f1411; --surface: #182019; --fg: #e8eee9; --muted: #9aa79e; --line: #2c372f;
-  --accent: #2fb57a; --accent-ink: #06130c; --accent-soft: #17301f; --top: #2fb57a; --bottom: #f0965c;
-  --good: #4cc77f; --good-soft: #15301f; --bad: #ff8a80; --bad-soft: #3a1a18; --focus: #7aa7ff; color-scheme: dark; } }
-:root[data-theme="dark"] {
-  --bg: #0f1411; --surface: #182019; --fg: #e8eee9; --muted: #9aa79e; --line: #2c372f;
-  --accent: #2fb57a; --accent-ink: #06130c; --accent-soft: #17301f; --top: #2fb57a; --bottom: #f0965c;
-  --good: #4cc77f; --good-soft: #15301f; --bad: #ff8a80; --bad-soft: #3a1a18; --focus: #7aa7ff; color-scheme: dark; }
+:root[data-theme="light"] {
+  --bg: #faf6f3; --bg2: #f1ebe6; --surface: #ffffff; --surface-solid: #ffffff; --raise: #f4eee9;
+  --fg: #1d1b1a; --muted: #6b6461; --line: #e6dcd5;
+  --accent: #e2452a; --accent-ink: #ffffff; --accent-soft: #fde6e0;
+  --top: #e2452a; --bottom: #c27a00; --off: #e9e1db;
+  --good: #16824a; --good-soft: #e3f4ea; --bad: #c0362b; --bad-soft: #fbe6e3;
+  --focus: #1f5fd1; --glow: radial-gradient(120% 70% at 85% 0%, rgba(226,69,42,0.10), transparent 60%);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme]) {
+  --bg: #faf6f3; --bg2: #f1ebe6; --surface: #ffffff; --surface-solid: #ffffff; --raise: #f4eee9;
+  --fg: #1d1b1a; --muted: #6b6461; --line: #e6dcd5;
+  --accent: #e2452a; --accent-ink: #ffffff; --accent-soft: #fde6e0;
+  --top: #e2452a; --bottom: #c27a00; --off: #e9e1db;
+  --good: #16824a; --good-soft: #e3f4ea; --bad: #c0362b; --bad-soft: #fbe6e3;
+  --focus: #1f5fd1; --glow: radial-gradient(120% 70% at 85% 0%, rgba(226,69,42,0.10), transparent 60%);
+  color-scheme: light; } }
+:root[data-theme="dark"] { color-scheme: dark; }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5; -webkit-text-size-adjust: 100%; }
-.wrap { max-width: 680px; margin: 0 auto; padding-block: 16px 64px;
+body { background: var(--glow), linear-gradient(180deg, var(--bg2), var(--bg) 420px); background-color: var(--bg); background-repeat: no-repeat;
+  color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5; -webkit-text-size-adjust: 100%; min-height: 100vh; }
+.wrap { max-width: 720px; margin: 0 auto; padding-block: 16px 72px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .tafi { font-family: var(--tafi); font-feature-settings: "liga" 1, "calt" 1; line-height: 1.35; }
-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 header .mark { font-family: var(--tafi); font-size: 34px; color: var(--accent); line-height: 1; }
-h1 { font-family: var(--display); font-size: 1.4rem; margin: 0; }
-h2 { font-family: var(--display); font-size: 1.2rem; margin: 0 0 4px; }
-h3 { font-family: var(--display); font-size: 1rem; margin: 18px 0 8px; }
+header .grow { flex: 1; min-width: 0; }
+h1 { font-family: var(--display); font-weight: 800; font-size: 1.45rem; margin: 0; letter-spacing: -0.01em; }
+h2 { font-family: var(--display); font-weight: 800; font-size: 1.25rem; margin: 0 0 6px; }
+h3 { font-family: var(--display); font-weight: 700; font-size: 1rem; margin: 0 0 8px; }
 p { margin: 0 0 10px; }
 .muted { color: var(--muted); }
-small, .small { font-size: 0.85rem; }
-nav.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--surface); border: 1px solid var(--line);
-  border-radius: 12px; padding: 4px; margin-bottom: 16px; position: sticky; top: 6px; z-index: 5; }
-nav.tabs button { font: inherit; font-weight: 600; font-size: 0.9rem; border: 0; border-radius: 9px; padding: 9px 4px; background: transparent; color: var(--muted); cursor: pointer; }
-nav.tabs button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 12px; min-width: 0; }
-.progress { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 6px 0 2px; }
+.small { font-size: 0.86rem; }
+.theme-btn { font: inherit; background: var(--surface); border: 1px solid var(--line); color: var(--fg); border-radius: 99px; width: 40px; height: 40px; cursor: pointer; font-size: 18px; }
+nav.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; position: sticky; top: 6px; z-index: 5;
+  background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 14px; padding: 4px; }
+nav.tabs button, .pills button { font: inherit; font-weight: 600; font-size: 0.92rem; border: 1px solid var(--line); border-radius: 12px; padding: 9px 4px; background: var(--surface); color: var(--fg); cursor: pointer; }
+nav.tabs button[aria-selected="true"], .pills button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 18px -8px var(--accent); }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.pills button { padding: 8px 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 12px; min-width: 0; }
+.progress { height: 8px; background: var(--off); border-radius: 99px; overflow: hidden; margin: 6px 0 2px; }
 .progress > div { height: 100%; background: var(--accent); border-radius: 99px; transition: width .3s; }
-.level { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 18px 2px 6px; }
-.lesson { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; width: 100%; text-align: left; font: inherit; color: inherit;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; }
+.level { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 20px 2px 8px; }
+.lesson { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; width: 100%; text-align: left; font: inherit; color: inherit;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; }
 .lesson.next { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
-.lesson .ic { font-family: var(--tafi); font-size: 26px; line-height: 1; text-align: center; color: var(--accent); background: var(--accent-soft); border-radius: 10px; padding: 8px 0; overflow: hidden; white-space: nowrap; }
-.lesson .t { font-weight: 600; }
+.lesson .ic { font-family: var(--tafi); font-feature-settings: "liga" 1, "calt" 1; font-size: 24px; line-height: 1; text-align: center; color: var(--accent); background: var(--accent-soft);
+  border-radius: 12px; padding: 10px 0; overflow: hidden; white-space: nowrap; }
+.lesson .ic.sym { font-family: var(--body); font-weight: 800; font-size: 20px; }
+.lesson .t { font-weight: 700; }
 .lesson .d { font-size: 0.85rem; color: var(--muted); }
-.stars { font-size: 0.95rem; letter-spacing: 1px; color: #d29a00; white-space: nowrap; }
-.stars .off { color: var(--line); }
-.btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
-button.primary, button.secondary { font: inherit; font-weight: 600; border-radius: 10px; padding: 11px 16px; cursor: pointer; border: 1px solid transparent; }
-button.primary { background: var(--accent); color: var(--accent-ink); }
-button.secondary { background: transparent; color: var(--fg); border-color: var(--line); }
-button.link { font: inherit; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 4px 0; font-weight: 600; }
-button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.lesson .new { font-size: 0.68rem; font-weight: 700; background: var(--accent); color: var(--accent-ink); border-radius: 99px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px; }
+.stars { font-size: 0.95rem; letter-spacing: 1px; color: #ffc02e; white-space: nowrap; }
+.stars .off { color: var(--off); }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 2px; }
+button.primary, button.secondary { font: inherit; font-weight: 700; border-radius: 12px; padding: 11px 16px; cursor: pointer; border: 1px solid transparent; }
+button.primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 8px 20px -10px var(--accent); }
+button.secondary { background: var(--surface); color: var(--fg); border-color: var(--line); }
+button.link { font: inherit; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 4px 0; font-weight: 700; }
+button:disabled { opacity: .5; cursor: default; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
 .cards.wide { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-.card { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 6px 8px; text-align: center; min-width: 0; }
+.card { font: inherit; color: inherit; background: var(--raise); border: 1px solid var(--line); border-radius: 12px; padding: 10px 6px 8px; text-align: center; min-width: 0; cursor: pointer; }
+.card:hover { border-color: var(--accent); }
 .card .g { font-family: var(--tafi); font-feature-settings: "liga" 1, "calt" 1; font-size: 44px; line-height: 1.25; min-height: 58px; overflow-wrap: anywhere; }
 .cards.wide .card .g { font-size: 30px; min-height: 44px; }
-.card .l { font-weight: 600; margin-top: 2px; overflow-wrap: anywhere; }
+.card .l { font-weight: 700; margin-top: 2px; overflow-wrap: anywhere; }
 .card .m { font-size: 0.8rem; color: var(--muted); }
-.note { background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; font-size: 0.92rem; margin: 10px 0; }
-.note b { font-weight: 600; }
+.note { background: var(--accent-soft); border-radius: 12px; padding: 10px 12px; font-size: 0.93rem; margin: 10px 0; }
+.fact { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; margin: 10px 0; }
+.top-c { color: var(--top); font-weight: 700; } .bot-c { color: var(--bottom); font-weight: 700; }
+/* Allon Tafi board */
+.board { display: block; width: 150px; height: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.board.big { width: 180px; }
+.board.sm { width: 74px; }
+.board .plate { fill: #0d0d0f; stroke: #2c2c31; stroke-width: 6; }
+:root[data-theme="light"] .board .plate { fill: #1b1b1e; }
+.board .seg { fill: rgba(255,255,255,0.16); transition: fill .18s; }
+.board .seg.on { fill: var(--top); filter: drop-shadow(0 0 10px rgba(255,90,60,.55)); }
+.board .seg.on.bot { fill: var(--bottom); filter: drop-shadow(0 0 10px rgba(255,181,71,.5)); }
+.board .seg.mono.on { fill: var(--top); }
+.board .diag { stroke: rgba(255,255,255,0.16); stroke-width: 44; stroke-linecap: butt; transition: stroke .18s; }
+.board .diag.on { stroke: var(--top); }
+.board .diag.hidden { stroke: transparent; }
+.board .hit { fill: transparent; stroke: transparent; cursor: pointer; }
+.board .hook { fill: #0d0d0f; stroke: #2c2c31; stroke-width: 6; }
+.board .ring { fill: none; stroke: var(--accent); stroke-width: 10; }
+.boardrow { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.answer { text-align: center; min-width: 140px; }
+.answer .g { font-family: var(--tafi); font-feature-settings: "liga" 1, "calt" 1; font-size: 64px; line-height: 1.2; }
+.answer .nm { font-family: var(--display); font-weight: 800; font-size: 1.5rem; }
+.answer .ex { color: var(--muted); font-size: 0.9rem; }
+/* shape pickers (cell shapes) */
+.shapes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 4px 0 12px; }
+.shape { font: inherit; color: var(--fg); background: var(--raise); border: 1px solid var(--line); border-radius: 12px; padding: 8px 4px 4px; cursor: pointer; display: grid; justify-items: center; gap: 2px; }
+.shape svg { width: 100%; max-width: 40px; height: auto; }
+.shape .k { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+.shape[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.shape[aria-pressed="true"] .k { color: var(--accent-ink); }
+.shape[aria-pressed="true"] svg rect, .shape[aria-pressed="true"] svg line { fill: var(--accent-ink) !important; stroke: var(--accent-ink) !important; }
+.lbl { font-size: 0.75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-top: 6px; }
+/* map */
+.map { width: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed; }
+.map th { font-size: 0.78rem; color: var(--muted); font-weight: 700; padding: 0; }
+.map th svg { width: 22px; height: auto; display: block; margin: 0 auto; }
+.map td { background: var(--raise); border: 1px solid var(--line); border-radius: 10px; text-align: center; padding: 4px 0 2px; cursor: pointer; }
+.map td.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.map td .g { font-family: var(--tafi); font-feature-settings: "liga" 1, "calt" 1; font-size: clamp(20px, 6.5vw, 34px); line-height: 1.15; }
+.map td .l { font-size: 0.7rem; font-weight: 700; }
+.map td.empty { background: transparent; border-style: dashed; cursor: default; }
+/* cuboid */
+.cubes { display: flex; flex-direction: column; align-items: center; gap: 26px; padding: 22px 0 10px; }
+.cuberow { display: flex; align-items: center; gap: 12px; }
+.scene { width: 110px; height: 110px; perspective: 600px; }
+.tilt { width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(-16deg) rotateY(-24deg); }
+.cube { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3,1.3,.5,1); }
+.face { position: absolute; inset: 0; border-radius: 10px; display: grid; place-items: center; backface-visibility: hidden;
+  background: linear-gradient(145deg, #3a3b42, #1d1e22); border: 2px solid #4a4b53; }
+.cube.bot .face { background: linear-gradient(145deg, #3d3830, #1f1c18); border-color: #5a5040; }
+.face svg { width: 70%; height: 70%; }
+.cubectl { display: grid; gap: 6px; }
+.cubectl button { font: inherit; font-weight: 700; font-size: 0.85rem; border-radius: 10px; border: 1px solid var(--line); background: var(--raise); color: var(--fg); padding: 7px 10px; cursor: pointer; white-space: nowrap; }
+.hand { margin-top: 22px; font-size: 0.72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; text-align: center; margin-top: 6px; }
 /* quiz */
-.qhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--muted); }
-.prompt { text-align: center; padding: 18px 6px 10px; }
+.qhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--muted); }
+.prompt { text-align: center; padding: 16px 6px 10px; }
 .prompt .big { font-family: var(--tafi); font-feature-settings: "liga" 1, "calt" 1; font-size: 64px; line-height: 1.3; overflow-wrap: anywhere; }
-.prompt .big.long { font-size: 38px; }
-.prompt .ask { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
-.prompt .word { font-size: 1.6rem; font-weight: 600; font-family: var(--display); }
+.prompt .big.long { font-size: 36px; }
+.prompt .ask { color: var(--muted); font-size: 0.93rem; margin-top: 6px; }
+.prompt .word { font-size: 1.6rem; font-weight: 800; font-family: var(--display); }
 .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.opt { font: inherit; font-weight: 600; font-size: 1.05rem; min-height: 56px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; padding: 8px; overflow-wrap: anywhere; }
+.opt { font: inherit; font-weight: 700; font-size: 1.02rem; min-height: 56px; border-radius: 12px; border: 1px solid var(--line); background: var(--raise); color: var(--fg); cursor: pointer; padding: 8px; overflow-wrap: anywhere; }
 .opt.tf { font-family: var(--tafi); font-feature-settings: "liga" 1, "calt" 1; font-size: 34px; font-weight: 400; line-height: 1.3; }
 .opt.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
 .opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
 .typein { display: flex; gap: 8px; }
-.typein input { flex: 1; min-width: 0; font: inherit; font-size: 18px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
-.feedback { min-height: 1.5em; margin: 12px 0 0; font-weight: 600; text-align: center; }
+.typein input, textarea { min-width: 0; font: inherit; font-size: 17px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--raise); color: var(--fg); }
+.typein input { flex: 1; }
+.feedback { min-height: 1.5em; margin: 12px 0 0; font-weight: 700; text-align: center; }
 .feedback.good { color: var(--good); } .feedback.bad { color: var(--bad); }
 .feedback .tf { font-family: var(--tafi); font-weight: 400; }
+.feedback .board { margin: 8px auto 0; }
+.tiles { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0; }
+.tile { font-family: var(--tafi); font-feature-settings: "liga" 1, "calt" 1; font-size: 32px; line-height: 1.1; min-width: 54px; padding: 8px 6px; border-radius: 12px; border: 1px solid var(--line); background: var(--raise); color: var(--fg); cursor: pointer; }
+.tile:disabled { opacity: .25; }
+.built { min-height: 64px; border: 2px dashed var(--line); border-radius: 14px; display: grid; place-items: center; font-family: var(--tafi); font-feature-settings: "liga" 1, "calt" 1; font-size: 40px; padding: 6px; overflow-wrap: anywhere; }
+.timer { font-family: var(--display); font-weight: 800; font-size: 1.3rem; color: var(--accent); }
 /* flashcards */
-.flash { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; min-height: 240px; display: grid; place-items: center; text-align: center; padding: 16px; cursor: pointer; user-select: none; }
-.flash .g { font-family: var(--tafi); font-feature-settings: "liga" 1, "calt" 1; font-size: 80px; line-height: 1.3; overflow-wrap: anywhere; }
-.flash .g.long { font-size: 44px; }
-.flash .l { font-size: 1.5rem; font-weight: 700; font-family: var(--display); }
-/* chart */
-.grid6 { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.grid6 th { font-size: 0.75rem; color: var(--muted); font-weight: 600; padding: 4px 0; }
-.grid6 th.top { color: var(--top); } .grid6 th.bottom { color: var(--bottom); }
-.grid6 td { border: 1px solid var(--line); text-align: center; padding: 4px 0 2px; vertical-align: top; }
-.grid6 td .g { font-family: var(--tafi); font-feature-settings: "liga" 1, "calt" 1; font-size: clamp(22px, 7vw, 36px); line-height: 1.2; }
-.grid6 td .l { font-size: 0.72rem; font-weight: 600; }
-.grid6 td.empty { background: var(--bg); }
-/* builder */
-.builder { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
-.builder svg { width: 96px; height: 192px; }
-.pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
-.pick button { font: inherit; font-weight: 700; width: 40px; height: 40px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; }
-.pick.top button[aria-pressed="true"] { background: var(--top); border-color: var(--top); color: var(--accent-ink); }
-.pick.bottom button[aria-pressed="true"] { background: var(--bottom); border-color: var(--bottom); color: #fff; }
-.digits { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; text-align: center; }
-.digits svg { width: 100%; max-width: 44px; height: auto; }
-.digits .n { font-weight: 700; font-size: 0.85rem; }
-textarea { width: 100%; min-height: 110px; resize: vertical; font: inherit; font-size: 16px; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.flash { background: var(--raise); border: 1px solid var(--line); border-radius: 18px; min-height: 250px; display: grid; place-items: center; text-align: center; padding: 16px; cursor: pointer; user-select: none; }
+.flash .g { font-family: var(--tafi); font-feature-settings: "liga" 1, "calt" 1; font-size: 84px; line-height: 1.3; overflow-wrap: anywhere; }
+.flash .g.long { font-size: 42px; }
+.flash .l { font-size: 1.5rem; font-weight: 800; font-family: var(--display); }
+/* reading */
+.line { font: inherit; color: inherit; display: block; width: 100%; text-align: left; background: var(--raise); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; }
+.line .tf { font-family: var(--tafi); font-feature-settings: "liga" 1, "calt" 1; font-size: 28px; line-height: 1.45; overflow-wrap: anywhere; }
+.line .bk { color: var(--muted); font-size: 0.92rem; }
+/* modal */
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: grid; place-items: center; padding: 16px; z-index: 20; }
+.sheet { background: var(--surface-solid); border: 1px solid var(--line); border-radius: 20px; padding: 18px; width: min(420px, 100%); max-height: 92vh; overflow: auto; text-align: center; }
 .live { font-family: var(--tafi); font-feature-settings: "liga" 1, "calt" 1; font-size: 36px; line-height: 1.5; overflow-wrap: anywhere; min-height: 1.5em; margin-top: 10px; }
-.back { margin-bottom: 8px; }
+textarea { width: 100%; min-height: 100px; resize: vertical; }
+.palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; margin-top: 10px; }
+.palette button { font-family: var(--tafi); font-feature-settings: "liga" 1, "calt" 1; font-size: 24px; padding: 6px 0 2px; border-radius: 10px; border: 1px solid var(--line); background: var(--raise); color: var(--fg); cursor: pointer; line-height: 1.1; }
+.palette button small { display: block; font-family: var(--body); font-size: 0.65rem; font-weight: 700; color: var(--muted); }
 .hide { display: none !important; }
-a { color: var(--accent); font-weight: 600; }
+a { color: var(--accent); font-weight: 700; }
 .result { text-align: center; padding: 18px 4px; }
-.result .score { font-family: var(--display); font-size: 2.6rem; font-weight: 700; }
+.result .score { font-family: var(--display); font-size: 2.6rem; font-weight: 800; }
 .result .stars { font-size: 2rem; }
+ul.clean { margin: 0; padding-left: 20px; } ul.clean li { margin: 4px 0; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="mark" aria-hidden="true">tafi</div>
-    <div>
+    <div class="grow">
       <h1>Koyon Tafi</h1>
-      <div class="muted small">Learn to read and write Hausa in Tafi, from the first letter to full sentences.</div>
+      <div class="muted small">Learn to read and write Hausa in Tafi, step by step.</div>
     </div>
+    <button class="theme-btn" id="theme" aria-label="Switch light or dark">◐</button>
   </header>
 
   <nav class="tabs" role="tablist">
@@ -142,13 +219,16 @@ a { color: var(--accent); font-weight: 600; }
 
 <script>
 "use strict";
-/* ------------------------------------------------------------ shapes (same rules as the font) */
-const H = 700, HALF = 350, W = 350, T = 60;
-const SEG = { a:[0,H-T,W,H], b:[W-T,HALF,W,H], c:[W-T,0,W,HALF], d:[0,0,W,T], e:[0,0,T,HALF], f:[0,HALF,T,H], g:[0,HALF-T/2,W,HALF+T/2] };
+/* ============================================================ shapes (same rules as the Tafi font)
+   A consonant = a VOWEL shape on top + a DIGIT shape underneath (Darasun Tafi, Darasi 3).
+   Segments of the two-box Allon Tafi: a top, b upper-right, c lower-right, d bottom, e lower-left,
+   f upper-left, g middle bar; h = diagonal in the top box (\), k = diagonal in the bottom box (/). */
 const UPPER = {1:"fg",2:"afg",3:"abg",4:"abfg",5:"bfg",6:"ag"};
 const LOWER = {1:"e",2:"deg",3:"cdg",4:"cdeg",5:"ceg",6:"dg"};
-// GRID[row-1][col-1]: row = bottom digit, column = top digit
-const GRID = [
+const VOWEL_SEGS = { a:"ed", e:"ged", i:"gcd", o:"gecd", u:"ecd", x:"gd" };   // vowels sit in the bottom box
+const NUMERAL_SEGS = { "0":"abcdef","1":"ef","2":"abdeg","3":"abcdg","4":"bcfg","5":"acdfg","6":"acdefg","7":"abcg","8":"abcdefg","9":"abcdfg" };
+const VOWELS = ["a","e","i","o","u","x"];            // top shapes 1..6 are the vowels
+const GRID = [                                       // GRID[bottom digit - 1][vowel column - 1]
   ["A","b","c","d","f","gb"],
   ["g","'y","h","j","k","kp"],
   ["l","m","y","n","sh","gh"],
@@ -156,127 +236,238 @@ const GRID = [
   ["t","bh","ts","z","w","v"],
   ["nh",null,"I",null,"U","X"],
 ];
-const LABEL = { "A":"Alif (A)", "'y":"ƴ ('y)", "dh":"ɗ (dh)", "q":"ƙ (q)", "bh":"ɓ (bh)", "'w":"'w", "c":"c (ch)" };
-const lab = l => LABEL[l] || l;
-function posOf(l) { for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) if (GRID[r][c] === l) return [r+1, c+1]; return null; }
-
-const SVGNS = "http://www.w3.org/2000/svg";
-function svgShape(top, bottom, opts = {}) {
-  const s = document.createElementNS(SVGNS, "svg");
-  // a lone top or bottom form shows only its own half of the letter box
-  s.setAttribute("viewBox", top && !bottom ? "-30 -30 410 420" : bottom && !top ? "-30 310 410 420" : "-30 -30 410 760");
-  s.setAttribute("role", "img");
-  const frame = document.createElementNS(SVGNS, "rect");
-  frame.setAttribute("x", -10); frame.setAttribute("y", -10); frame.setAttribute("width", 370); frame.setAttribute("height", 720);
-  frame.setAttribute("fill", "none"); frame.setAttribute("stroke", "var(--line)"); frame.setAttribute("stroke-dasharray", "18 14"); frame.setAttribute("stroke-width", 6);
-  if (top && bottom) s.appendChild(frame);
-  const up =top ? UPPER[top] : "", lo = bottom ? LOWER[bottom] : "";
-  const draw = (seg, color) => {
-    const [x0, y0, x1, y1] = SEG[seg];
-    const r = document.createElementNS(SVGNS, "rect");
-    r.setAttribute("x", x0); r.setAttribute("y", H - y1); r.setAttribute("width", x1 - x0); r.setAttribute("height", y1 - y0);
-    r.setAttribute("fill", color); s.appendChild(r);
-  };
-  for (const seg of lo) draw(seg, opts.mono ? "currentColor" : "var(--bottom)");
-  for (const seg of up) draw(seg, opts.mono ? "currentColor" : "var(--top)");
-  return s;
+const BOKO = { "A":"'", "'y":"ƴ", "dh":"ɗ", "q":"ƙ", "bh":"ɓ" };
+const lab = l => BOKO[l] && l !== "A" ? `${BOKO[l]} (${l})` : l === "A" ? "Alifu (A)" : l;
+const NAME = { A:"'a", "'y":"'ya", dh:"ɗa", q:"ƙa", bh:"ɓa", "'w":"'wa", I:"capital I", U:"capital U", X:"capital X" };
+const sayName = l => NAME[l] || l + "a";
+function posOf(l) { for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) if (GRID[r][c] === l) return [r + 1, c + 1]; return null; }
+const uniq = s => [...new Set(s.split(""))].sort().join("");
+const consSegs = (r, c) => uniq(UPPER[c] + LOWER[r]);
+function segsOf(l) {
+  if (VOWEL_SEGS[l]) return uniq(VOWEL_SEGS[l]);
+  if (NUMERAL_SEGS[l]) return uniq(NUMERAL_SEGS[l]);
+  const p = posOf(l); return p ? consSegs(p[0], p[1]) : null;
+}
+// What does a set of lit segments spell? (letters and numerals can share a shape)
+function identify(segs) {
+  const s = uniq(segs); const out = [];
+  if (!s) return out;
+  const diag = s.replace(/[a-g]/g, ""), body = s.replace(/[hkHK]/g, "");
+  if (!diag) {
+    for (let r = 1; r <= 6; r++) for (let c = 1; c <= 6; c++) { const l = GRID[r-1][c-1]; if (l && consSegs(r, c) === s) out.push({ t: l, label: `letter ${lab(l)}`, say: `say “${sayName(l)}”` }); }
+    for (const [v, vs] of Object.entries(VOWEL_SEGS)) if (uniq(vs) === s) out.push({ t: v, label: `vowel ${v}`, say: "" });
+    for (const [n, ns] of Object.entries(NUMERAL_SEGS)) if (uniq(ns) === s) out.push({ t: n, label: `numeral ${n}`, say: "" });
+    if (s === "ceg") out.push({ t: "+", label: "plus sign +", say: "" });
+  } else {
+    for (const [v, vs] of Object.entries(VOWEL_SEGS)) if (uniq(vs) === body && v !== "x") {
+      if (diag === "h") out.push({ t: { a:"à", e:"è", i:"ì", o:"ò", u:"ù" }[v], label: `${v} with low tone (long)`, say: "falling line over the vowel" });
+      if (diag === "H") out.push({ t: { a:"á", e:"é", i:"í", o:"ó", u:"ú" }[v], label: `${v} with high tone (long)`, say: "rising line over the vowel" });
+    }
+    if (s === "k") out.push({ t: "/", label: "divide sign /", say: "" });
+    if (s === "h") out.push({ t: "\\", label: "back slash \\", say: "" });
+  }
+  return out;
 }
 
-/* ------------------------------------------------------------ lesson data */
-// item: { t: text drawn in Tafi, l: answer in Latin, label, m: meaning/note }
+/* ============================================================ Allon Tafi board (SVG) */
+const NS = "http://www.w3.org/2000/svg";
+const SEGR = { a:[0,0,350,60], b:[290,0,60,350], c:[290,350,60,350], d:[0,640,350,60], e:[0,350,60,350], f:[0,0,60,350], g:[0,320,350,60] };
+const DIAG = { h:[80,80,270,270], H:[80,270,270,80], k:[80,620,270,430], K:[80,430,270,620] };  // h/k are on the board; H/K come from a turned cube
+const ORDER = "afbghHekKcd";
+const svgEl = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
+function makeBoard({ segs = "", interactive = false, onChange = null, cls = "", hook = true, split = true, title = "Allon Tafi" } = {}) {
+  const svg = svgEl("svg", { viewBox: hook ? "-60 -150 470 900" : "-60 -60 470 820", class: "board " + cls, role: "img", "aria-label": title });
+  if (hook) { svg.append(svgEl("path", { class: "hook", d: "M -40 -30 L 175 -130 L 390 -30 Z" }), svgEl("circle", { class: "ring", cx: 175, cy: -70, r: 18 })); }
+  svg.append(svgEl("rect", { class: "plate", x: -40, y: -40, width: 430, height: 780, rx: 18 }));
+  const parts = {};
+  for (const k of ["h", "k", "H", "K"]) {
+    const [x1, y1, x2, y2] = DIAG[k];
+    const ln = svgEl("line", { class: "diag" + (k === "H" || k === "K" ? " hidden" : ""), x1, y1, x2, y2 });
+    svg.append(ln); parts[k] = ln;
+  }
+  for (const [k, [x, y, w, h]] of Object.entries(SEGR)) {
+    const r = svgEl("rect", { class: "seg" + (split && "cde".includes(k) ? " bot" : ""), x, y, width: w, height: h, rx: 6 });
+    svg.append(r); parts[k] = r;
+  }
+  let state = new Set();
+  const paint = () => {
+    for (const [k, el] of Object.entries(parts)) {
+      el.classList.toggle("on", state.has(k));
+      if (k === "H" || k === "K") el.classList.toggle("hidden", !state.has(k));
+    }
+  };
+  if (interactive) {
+    const toggle = k => { state.has(k) ? state.delete(k) : state.add(k); paint(); onChange && onChange([...state].join("")); };
+    for (const k of ["h", "k"]) { const [x1, y1, x2, y2] = DIAG[k]; const hit = svgEl("line", { class: "hit", x1, y1, x2, y2, "stroke-width": 90 }); hit.addEventListener("click", () => toggle(k)); svg.append(hit); }
+    for (const [k, [x, y, w, h]] of Object.entries(SEGR)) {
+      const pad = 26, hit = svgEl("rect", { class: "hit", x: x - pad, y: y - pad, width: w + 2 * pad, height: h + 2 * pad });
+      hit.addEventListener("click", () => toggle(k)); svg.append(hit);
+    }
+  }
+  let timers = [];
+  svg.set = s => { timers.forEach(clearTimeout); timers = []; state = new Set(s.split("")); paint(); };
+  svg.get = () => [...state].join("");
+  svg.clear = () => svg.set("");
+  svg.animate = (s, step = 260) => {   // trace the strokes one by one, like writing on the board
+    svg.set(""); const order = ORDER.split("").filter(k => s.includes(k));
+    order.forEach((k, i) => timers.push(setTimeout(() => { state.add(k); paint(); }, 200 + i * step)));
+  };
+  svg.set(segs);
+  return svg;
+}
+// A single box shape (for pickers, map headers and cube faces). edges: T R B L, D = "\", U = "/"
+function cellSVG(edges, cls = "") {
+  const s = svgEl("svg", { viewBox: "-20 -20 390 390", class: cls, "aria-hidden": "true" });
+  const R = { T:[0,0,350,64], R:[286,0,64,350], B:[0,286,350,64], L:[0,0,64,350] };
+  for (const e of edges) {
+    if (R[e]) { const [x, y, w, h] = R[e]; s.append(svgEl("rect", { x, y, width: w, height: h, rx: 8, fill: "currentColor" })); }
+    if (e === "D") s.append(svgEl("line", { x1: 50, y1: 50, x2: 300, y2: 300, stroke: "currentColor", "stroke-width": 60 }));
+    if (e === "U") s.append(svgEl("line", { x1: 50, y1: 300, x2: 300, y2: 50, stroke: "currentColor", "stroke-width": 60 }));
+  }
+  return s;
+}
+const TOPCELL = { a:"T", b:"R", g:"B", f:"L" }, BOTCELL = { g:"T", c:"R", d:"B", e:"L" };
+const topShape = c => UPPER[c].split("").map(x => TOPCELL[x]).join("");
+const botShape = r => LOWER[r].split("").map(x => BOTCELL[x]).join("");
+const vowelShape = v => VOWEL_SEGS[v].split("").map(x => BOTCELL[x]).join("");
+
+/* ============================================================ lessons
+   item: { t: text drawn in Tafi, l: answer in Boko, label, m: meaning or note } */
 const it = (t, l, label, m) => ({ t, l: l ?? t, label: label ?? lab(l ?? t), m });
-const letter = (l, m) => it(l, l, lab(l), m);
+const letter = (l, m) => it(l, l, lab(l), m ?? `say “${sayName(l)}”`);
 const word = (t, m) => it(t, t, t, m);
+const words = list => list.map(([w, m]) => word(w, m));
+const SYL_C = ["b","d","k","m","n","s","t","sh","ts","'y"];
+const SYLLABLES = SYL_C.flatMap(c => ["a","e","i","o","u"].map(v => it(c + v, c + v, (BOKO[c] || c) + v)));
 
 const LESSONS = [
-  { id: "how", level: "Beginner", title: "How Tafi works", desc: "Letters are built from the digits 1 to 6", icon: "b", kind: "build",
+  { id: "how", level: "Beginner", title: "How Tafi works", desc: "A vowel on top + a digit underneath", icon: "da", kind: "build", widget: "builder",
     intro: [
-      "Every Tafi consonant is made of <b>two digits stacked</b>: a <b style='color:var(--top)'>top digit</b> and a <b style='color:var(--bottom)'>bottom digit</b>, each from 1 to 6.",
-      "The top digit is the letter's <b>column</b> and the bottom digit is its <b>row</b> in the chart. So 6 × 6 places give all the letters.",
-      "Vowels are shorter: one small box only. Try the builder below, then the quiz asks you which two digits make each letter.",
+      "Tafi was created by <b>Engr. Musa D. Abdullahi</b> between 1962 and 1970. The name comes from the four letters of the word <i>litTAFI</i>, and from <i>tafin hannu</i>: the palm and its fingers.",
+      "Every letter is built from simple shapes. A letter is <span class='top-c'>a vowel shape on top</span> with <span class='bot-c'>a digit shape underneath</span>, like two blocks stacked.",
+      "Pick a vowel and a digit below and watch the letter appear. Then tap any square in the map.",
     ],
-    items: GRID.flat().filter(Boolean).filter(l => !/^[IUX]$/.test(l)).map(l => letter(l)), q: ["digits", "t2l"] },
-  { id: "vowels", level: "Beginner", title: "Vowels", desc: "a e i o u", icon: "aeiou", kind: "letter",
+    items: GRID.flat().filter(l => l && !/^[IUX]$/.test(l)).map(l => letter(l)), q: ["digits", "build", "t2l"] },
+  { id: "allon", level: "Beginner", title: "Allon Tafi", desc: "The Tafi board: trace every letter", icon: "Allo", kind: "letter", widget: "allon", isNew: true,
     intro: [
-      "Hausa vowels are half the height of consonants: they sit in one small box.",
-      "Each vowel is the <b>top form of a digit</b> on its own: a is 1, e is 2, i is 3, o is 4, u is 5.",
+      "<b>Allon Tafi</b> (the Tafi board) is a template you can hang in a room. Every vowel, numeral and letter is <b>traced from it in red</b>.",
+      "It has two boxes, a middle bar and two slanted lines. The slanted lines are for tone marks over a vowel.",
+      "<b>Watch</b>: pick a shape and see it traced. <b>Draw</b>: tap the bars yourself and the board tells you what you made. <b>Challenge</b>: draw the letter it asks for.",
     ],
-    items: [letter("a"), letter("e"), letter("i"), letter("o"), letter("u")], q: ["t2l", "l2t", "type"] },
-  { id: "cons1", level: "Beginner", title: "Consonants 1", desc: "b c d f g h j k", icon: "bcd", kind: "letter",
-    intro: ["These come from rows 1 and 2 of the chart. Look at the bottom part first: all the row 1 letters share the same bottom.", "c is the Hausa <b>c</b>, the “ch” sound in <i>cin</i>."],
-    items: ["b","c","d","f","g","h","j","k"].map(l => letter(l)), q: ["t2l", "l2t", "type"] },
-  { id: "cons2", level: "Beginner", title: "Consonants 2", desc: "l m y n r s t w z", icon: "lmn", kind: "letter",
-    intro: ["These come from rows 3, 4 and 5. Pairs in the same column share the same top: for example <b>l</b>, <b>dh</b> and <b>t</b> all have top digit 1."],
-    items: ["l","m","y","n","r","s","t","w","z"].map(l => letter(l)), q: ["t2l", "l2t", "type"] },
+    items: [..."aeiou"].map(v => it(v, v, "vowel " + v)).concat([..."1234567890"].map(n => it(n, n, "numeral " + n)), ["b","d","f","g","h","k","l","m","n","s","t","w"].map(l => letter(l))),
+    q: ["trace", "t2l", "trace"] },
+  { id: "cuboid", level: "Beginner", title: "The Tafi cuboid", desc: "Turn two cubes to make letters", icon: "▣", sym: true, kind: "build", widget: "cuboid", isNew: true,
+    intro: [
+      "The <b>Tafi cuboid</b> is a cube with one symbol on each of its six faces: <b>| L ⊏ ☐ ⚌ \\</b>. It can be made of wood, clay or plastic. It is like playing with big dice.",
+      "Hold one cube in your <b>left hand on top</b> and one in your <b>right hand underneath</b>. Roll a cube to change the face, or turn it to rotate the symbol. ⊏ turned around becomes ⊐, ⊓ or ⊔.",
+      "One cube on its own shows the vowels. Two cubes together show all the letters and numerals.",
+    ],
+    items: ["b","c","d","f","g","h","j","k","l","m","n","s","t","w","y","z"].map(l => letter(l)), q: ["build", "digits", "trace"] },
+  { id: "vowels", level: "Beginner", title: "Vowels", desc: "a e i o u", icon: "aeiou", kind: "letter", widget: "vowels",
+    intro: [
+      "Vowels are short: they fill only the <b>bottom box</b>. This leaves room above for tone marks.",
+      "Learn these five shapes well. Every consonant has one of them on top.",
+    ],
+    items: [..."aeiou"].map(v => it(v, v, v, "vowel")), q: ["t2l", "l2t", "trace", "type"] },
+  { id: "cons1", level: "Beginner", title: "Letters 1 & 2: sets 1 and 2", desc: "'a ba ca da fa · ga 'ya ha ja ka", icon: "bcd", kind: "letter", widget: "sets", sets: [1, 2],
+    intro: ["Put digit <b>1</b> under the five vowels and you get set 1: <b>A B C D F</b>. Put digit <b>2</b> under them and you get set 2: <b>G 'Y H J K</b>.",
+            "A letter's name is said with <b>a</b>: ba, ca, da… The first letter, <b>Alifu</b> ('a), is very important."],
+    items: ["A","b","c","d","f","g","'y","h","j","k"].map(l => letter(l)), q: ["t2l", "l2t", "build", "type"] },
+  { id: "cons2", level: "Beginner", title: "Letters 3, 4 & 5", desc: "la ma ya na sha · ɗa ƙa ra 'wa sa · ta ɓa tsa za wa", icon: "lmn", kind: "letter", widget: "sets", sets: [3, 4, 5],
+    intro: ["Digits <b>3</b>, <b>4</b> and <b>5</b> under the vowels give the other three sets. That makes the 25 Hausa letters."],
+    items: ["l","m","y","n","sh","dh","q","r","'w","s","t","bh","ts","z","w"].map(l => letter(l)), q: ["t2l", "l2t", "build", "type"] },
   { id: "special", level: "Beginner", title: "Hausa special letters", desc: "ɓ ɗ ƙ ƴ sh ts", icon: "ɓɗƙ", kind: "letter",
     intro: [
-      "These Hausa sounds each have <b>one</b> Tafi letter. On the keyboard, type two keys and they join into one letter:",
-      "<b>bh</b> → ɓ &nbsp; <b>dh</b> → ɗ &nbsp; <b>q</b> → ƙ &nbsp; <b>'y</b> → ƴ &nbsp; <b>sh</b> &nbsp; <b>ts</b>",
+      "In Boko these need a hook or two letters. In Tafi each one is <b>a single letter</b>.",
+      "On a keyboard type <b>bh</b> for ɓ, <b>dh</b> for ɗ, <b>q</b> for ƙ, <b>'y</b> for ƴ. sh and ts join into one letter by themselves.",
     ],
-    items: [letter("bh"), letter("dh"), letter("q"), letter("'y"), letter("sh"), letter("ts")], q: ["t2l", "l2t", "type"] },
-  { id: "words1", level: "Beginner", title: "First words", desc: "Read 20 everyday words", icon: "ruwa", kind: "word",
-    intro: ["Now read whole words. Letters sit side by side with a small gap; read them left to right just like Boko."],
-    items: [["ruwa","water"],["gida","house"],["kare","dog"],["mota","car"],["uwa","mother"],["uba","father"],["kifi","fish"],["doki","horse"],["rana","sun, day"],["wata","moon"],["yaro","boy"],["zuma","honey"],["wuta","fire"],["iska","wind"],["gari","town"],["kasuwa","market"],["aboki","friend"],["lafiya","health"],["sannu","hello"],["bishiya","tree"]].map(([w, m]) => word(w, m)),
-    q: ["t2l", "mean", "type"] },
-  { id: "numbers", level: "Intermediate", title: "Numbers", desc: "0 to 9 and bigger numbers", icon: "123", kind: "number",
-    intro: ["Tafi numerals are drawn with straight bars, like a digital clock. Look closely at <b>7</b>: it has a middle dash.", "Big numbers are written digit by digit, the same as 2026 in Boko."],
-    items: [["0","sifili"],["1","ɗaya"],["2","biyu"],["3","uku"],["4","huɗu"],["5","biyar"],["6","shida"],["7","bakwai"],["8","takwas"],["9","tara"]].map(([n, m]) => it(n, n, n, m)),
-    q: ["t2l", "l2t", "typenum"] },
+    items: [letter("bh"), letter("dh"), letter("q"), letter("'y"), letter("sh"), letter("ts")], q: ["t2l", "l2t", "build", "type"] },
+  { id: "syll", level: "Beginner", title: "Syllables", desc: "ba be bi bo bu…", icon: "ba", kind: "word", widget: "syllables", isNew: true,
+    intro: ["Write the vowel <b>after</b> the letter: b + a = <b>ba</b>, k + a = <b>ka</b>, t + a = <b>ta</b>. Tap the table to see each one."],
+    items: SYLLABLES, q: ["t2l", "l2t", "type", "spell"] },
+  { id: "words1", level: "Beginner", title: "First words", desc: "24 everyday words", icon: "ruwa", kind: "word",
+    intro: ["Now read whole words, left to right, just like Boko. Tap a card to see it bigger."],
+    items: words([["ruwa","water"],["gida","house"],["kare","dog"],["mota","car"],["uwa","mother"],["uba","father"],["kifi","fish"],["doki","horse"],["rana","sun, day"],["wata","moon"],["yaro","boy"],["zuma","honey"],["wuta","fire"],["iska","wind"],["gari","town"],["kasuwa","market"],["aboki","friend"],["lafiya","health"],["sannu","hello"],["bishiya","tree"],["gona","farm"],["ido","eye"],["kunne","ear"],["hanci","nose"]]),
+    q: ["t2l", "mean", "spell", "type"] },
+  { id: "numbers", level: "Intermediate", title: "Numbers", desc: "0 to 9 and bigger numbers", icon: "123", kind: "number", widget: "numbers",
+    intro: ["Tafi numerals are traced from Allon Tafi and look much like Boko numerals. Look closely at <b>7</b>: it has a middle bar.", "Big numbers are written digit by digit, like 2026."],
+    items: [["0","sifili"],["1","dhaya"],["2","biyu"],["3","ukku"],["4","hudhu"],["5","biyar"],["6","shidda"],["7","bakway"],["8","takwas"],["9","tara"]].map(([n, m]) => it(n, n, n, m)),
+    q: ["t2l", "l2t", "trace", "typenum"] },
   { id: "words2", level: "Intermediate", title: "Words with special letters", desc: "ƙasa, ɓera, ɗaki, 'ya…", icon: "qasa", kind: "word",
-    intro: ["These words use the special letters. When you type them, use <b>q</b> for ƙ, <b>bh</b> for ɓ, <b>dh</b> for ɗ and <b>'y</b> for ƴ."],
-    items: [["qasa","land, country"],["qofa","door"],["qwai","egg"],["bhera","mouse"],["bharawo","thief"],["dhaki","room"],["dha","son"],["'ya","daughter"],["'yarinya","girl"],["tsuntsu","bird"],["tsoho","old man"],["shinkafa","rice"],["shanu","cattle"],["dhaya","one"],["hudhu","four"],["littafi","book"],["makaranta","school"],["abinci","food"],["malami","teacher"],["hanya","road"]].map(([w, m]) => word(w, m)),
-    q: ["t2l", "mean", "type"] },
-  { id: "signs", level: "Intermediate", title: "Punctuation and signs", desc: "Full stop, comma, question mark…", icon: ".,?", kind: "sign",
-    intro: ["The Tafi full stop is <b>three dots</b>: two on the line, one above the left dot. The comma is a bar over two dots.", "Question and exclamation marks are a shape over two dots."],
-    items: [[".","full stop"],[",","comma"],[":","colon"],["?","question mark"],["!","exclamation mark"],["'","apostrophe"],["\"","quotation marks"],["-","hyphen"],["+","plus"],["=","equals"],["×","times"],["/","divide"],["(","open bracket"],[")","close bracket"],["[","open square bracket"],["]","close square bracket"],["{","open curly bracket"],["}","close curly bracket"],["<","less than"],[">","greater than"]].map(([s, m]) => it(s, s, m + "  " + s, s)),
+    intro: ["These words use the special letters. Tafi spelling writes <b>ay</b> and <b>aw</b> where Boko writes ai and au: <b>ayki</b>, not aiki; <b>Hawsa</b>, not Hausa (Darasi 13)."],
+    items: words([["qasa","land, country"],["qofa","door"],["qway","egg"],["bhera","mouse"],["bharawo","thief"],["dhaki","room"],["dha","son"],["'ya","daughter"],["'yarinya","girl"],["tsuntsu","bird"],["tsoho","old man"],["shinkafa","rice"],["shanu","cattle"],["dhaya","one"],["hudhu","four"],["littafi","book"],["makaranta","school"],["abinci","food"],["malami","teacher"],["hanya","road"],["ayki","work"],["hawsa","Hausa"]]),
+    q: ["t2l", "mean", "spell", "type"] },
+  { id: "body", level: "Intermediate", title: "Body, days & colours", desc: "Words from Darasun Tafi", icon: "kay", kind: "word", isNew: true,
+    intro: ["These word lists come from Darasun Tafi (Darasi 8–11)."],
+    items: words([["kay","head"],["wuya","neck"],["baki","mouth"],["hannu","hand"],["qafa","leg, foot"],["yatsu","fingers"],["zuciya","heart"],["harshe","tongue"],["ciki","belly"],["litinin","Monday"],["talata","Tuesday"],["laraba","Wednesday"],["alhamis","Thursday"],["juma'a","Friday"],["asabar","Saturday"],["lahadi","Sunday"],["jaa","red"],["fari","white"],["baqi","black"],["rawaya","yellow"],["tsanwa","green"],["shudhi","blue"],["goma","ten"],["ashirin","twenty"]]),
+    q: ["t2l", "mean", "spell", "type"] },
+  { id: "signs", level: "Intermediate", title: "Punctuation and signs", desc: "Aya, waqafi, tambaya…", icon: ".,?", kind: "sign",
+    intro: ["The Tafi full stop (<b>aya</b>) is three dots: two on the line and one above the left dot. The comma (<b>waqafi</b>) is a bar over two dots.", "The question mark (<b>tambaya</b>) and exclamation mark (<b>motsa-rai</b>) are a shape over two dots."],
+    items: [[".","aya (full stop)"],[",","waqafi (comma)"],[":","kolon (colon)"],["?","tambaya (question)"],["!","motsa-rai (exclamation)"],["'","alifanta (apostrophe)"],["\"","quotation marks"],["-","hyphen"],["+","plus"],["=","equals"],["×","times"],["/","divide"],["(","open bracket"],[")","close bracket"],["[","open square bracket"],["]","close square bracket"],["{","open curly bracket"],["}","close curly bracket"],["<","less than"],[">","greater than"]].map(([s, m]) => it(s, s, m + "  " + s, s)),
     q: ["t2l", "l2t"] },
   { id: "caps", level: "Intermediate", title: "Capital letters", desc: "Capital vowels have their own shapes", icon: "AIU", kind: "letter",
     intro: [
-      "Capital <b>consonants</b> look the same as small ones. Capital <b>vowels</b> are full-height letters from the chart:",
-      "<b>A</b> is Alif, <b>E</b> has the same shape as ƴ, <b>I</b>, <b>U</b> and <b>X</b> are in row 6, and <b>O</b> has the same shape as 'w. On the keyboard, press Shift then the vowel.",
+      "Consonants are already big letters, so capital consonants look the same. Capital <b>vowels</b> are full-height letters (Darasi 6):",
+      "<b>A</b> is Alifu, <b>E</b> has the same shape as ƴ, <b>O</b> the same shape as 'w, and <b>I</b> and <b>U</b> are in row 6. Use them at the start of names: Allahu, Ibada, Ubangiji. On the keyboard press Shift then the vowel.",
     ],
     items: [it("A","A","capital A"), it("E","E","capital E"), it("I","I","capital I"), it("O","O","capital O"), it("U","U","capital U")], q: ["t2l", "l2t"] },
   { id: "sent", level: "Advanced", title: "Sentences", desc: "Read and write full sentences", icon: "na gode", kind: "sentence",
-    intro: ["Read each sentence slowly, letter by letter, then say it aloud. In the quiz, type it back in Boko."],
-    items: [["sannu da zuwa.","welcome"],["ina kwana?","good morning"],["na gode sosai.","thank you very much"],["yaro yana shan ruwa.","the boy is drinking water"],["malami yana karanta littafi.","the teacher is reading a book"],["'yan makaranta sun zo.","the pupils have come"],["tsuntsu yana kan bishiya.","the bird is on the tree"],["shanu suna cin ciyawa.","the cattle are eating grass"],["bharawo ya gudu.","the thief ran away"],["ina so in koyi rubutun tafi.","I want to learn Tafi writing"],["qasar hausa tana da kyau.","Hausaland is beautiful"],["dhakina yana da qofa biyu.","my room has two doors"],["ana ruwan sama.","it is raining"]].map(([s, m]) => word(s, m)),
+    intro: ["Read each sentence slowly, then say it aloud. In the quiz, type it back in Boko."],
+    items: words([["sannu da zuwa.","welcome"],["ina kwana?","good morning"],["na gode maku.","thank you all"],["say gobe.","see you tomorrow"],["zo nan.","come here"],["tafi can.","go there"],["yaro yana shan ruwa.","the boy is drinking water"],["malami yana karanta littafi.","the teacher is reading a book"],["'yan makaranta sun zo.","the pupils have come"],["tsuntsu yana kan bishiya.","the bird is on the tree"],["shanu suna cin ciyawa.","the cattle are eating grass"],["bharawo ya gudu.","the thief ran away"],["kada a sare itace.","don't cut down trees"],["kada a kashe tsuntsu.","don't kill birds"],["ina so in koyi rubutun tafi.","I want to learn Tafi writing"],["qasar hawsa tana da kyaw.","Hausaland is beautiful"],["dhakina yana da qofa biyu.","my room has two doors"],["ana ruwan sama.","it is raining"]]),
     q: ["mean", "type"] },
+  { id: "read", level: "Advanced", title: "Reading: songs", desc: "Waqar Sha-biyar and more", icon: "waqa", kind: "reading", widget: "reading", isNew: true,
+    intro: ["Two short songs from Darasun Tafi. Read each line in Tafi first, then tap it to check the Boko."],
+    texts: [
+      { title: "Waqar Sha-biyar", lines: ["dhaya, biyu, sha-biyar.", "wa ya fadha, sha-biyar.", "ni na fadha, sha-biyar.", "in qarya nake, sha-biyar.", "qirga ka gani, sha-biyar."] },
+      { title: "Waqar karatu da rubutu", lines: ["mu je makaranta mu himmatu", "domin koyon karatu da rubutu", "inda babu karatu babu wadatu", "in ka yi rubutu ka samu ambatu"] },
+    ],
+    items: [], q: ["t2l"] },
   { id: "tones", level: "Advanced", title: "Tone and long vowels", desc: "Marks above a vowel", icon: "áàā", kind: "tone",
     intro: [
-      "A small mark above a vowel shows its tone or length. These work on every vowel, a e i o u. On the keyboard, long-press a vowel to pick one.",
-      "You will not see these in everyday writing, but they help when the meaning could be confused.",
+      "Tone matters in Hausa. Tafi puts a mark in the empty space above a vowel. On Allon Tafi the slanted line in the top box is the tone line.",
+      "These work on every vowel. On the keyboard, long-press a vowel to pick one.",
     ],
     items: [it("à","à","low tone, long vowel"), it("á","á","high tone, long vowel"), it("ȧ","ȧ","high tone, short vowel"), it("ā","ā","long vowel, tone not shown"), it("ǎ","ǎ","low going high"), it("â","â","high going low")],
     q: ["t2l", "l2t"] },
-  { id: "other", level: "Advanced", title: "Letters for other languages", desc: "gb kp gh nh p v, ẹ ị ọ ụ", icon: "gbkp", kind: "letter",
+  { id: "other", level: "Advanced", title: "Set 6 & other languages", desc: "gb kp gh nh p v, ẹ ị ọ ụ", icon: "gbkp", kind: "letter",
     intro: [
-      "Tafi was designed for other Nigerian languages too, such as Yoruba and Igbo. These letters fill the rest of the chart.",
-      "The dotted vowels <b>ẹ ị ọ ụ</b> are drawn as smaller vowel shapes. <b>x</b> is the sixth vowel shape (digit 6 on top).",
+      "Set 6 (P, V, X) was added for words borrowed from English, like <i>Parfesa</i> and <i>Vidiyo</i>. Six vowels and 36 letters are enough for all Nigerian languages.",
+      "The dotted vowels <b>ẹ ị ọ ụ</b> are smaller vowel shapes. <b>x</b> is the sixth vowel shape (two bars).",
     ],
-    items: [letter("gb"), letter("kp"), letter("gh"), letter("nh"), letter("p"), letter("v"), letter("'w"), letter("x"), it("ẹ","ẹ","ẹ"), it("ị","ị","ị"), it("ọ","ọ","ọ"), it("ụ","ụ","ụ")], q: ["t2l", "l2t"] },
-  { id: "final", level: "Advanced", title: "Final test", desc: "A mix of everything", icon: "★", kind: "mixed", intro: ["Twenty questions from every lesson. Get 18 or more for three stars."], items: [], q: [] , n: 20 },
+    items: [letter("gb"), letter("kp"), letter("gh"), letter("nh"), letter("p"), letter("v"), letter("'w"), it("x","x","x (6th vowel)"), it("ẹ","ẹ","ẹ"), it("ị","ị","ị"), it("ọ","ọ","ọ"), it("ụ","ụ","ụ")], q: ["t2l", "l2t"] },
+  { id: "speed", level: "Advanced", title: "Speed round", desc: "How many letters in 60 seconds?", icon: "60s", sym: true, kind: "speed", isNew: true,
+    intro: ["Name as many letters as you can in one minute. 20 or more gives three stars."], items: [], q: [] },
+  { id: "final", level: "Advanced", title: "Final test", desc: "A mix of everything", icon: "★", sym: true, kind: "mixed", intro: ["Twenty questions from every lesson. Get 18 or more for three stars."], items: [], q: [], n: 20 },
 ];
 const byId = Object.fromEntries(LESSONS.map(L => [L.id, L]));
+// reading lesson: each line becomes an item so it can be quizzed and reviewed
+for (const tx of byId.read.texts) for (const ln of tx.lines) byId.read.items.push(it(ln, ln, ln, tx.title));
 
-/* ------------------------------------------------------------ progress (this device only) */
+/* ============================================================ progress (this device only; same key as before) */
 const KEY = "koyon-tafi-v1";
-let P = { best: {}, stats: {} };
-try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.best) P = { best: s.best || {}, stats: s.stats || {} }; } catch (e) {}
+let P = { best: {}, stats: {}, speed: 0 };
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.best) P = { best: s.best || {}, stats: s.stats || {}, speed: s.speed || 0 }; } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
-const statKey = (L, item) => L.id + "|" + item.l;
 function mark(L, item, ok) {
-  const k = statKey(L, item);
-  const s = P.stats[k] || { r: 0, w: 0 };
-  ok ? s.r++ : s.w++;
-  P.stats[k] = s; save();
+  if (!L || !L.id) return;
+  const k = L.id + "|" + item.l; const s = P.stats[k] || { r: 0, w: 0 };
+  ok ? s.r++ : s.w++; P.stats[k] = s; save();
 }
+try { const t = localStorage.getItem(KEY + "-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+document.getElementById("theme").addEventListener("click", () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  const nt = cur === "light" ? "dark" : "light";
+  document.documentElement.dataset.theme = nt; try { localStorage.setItem(KEY + "-theme", nt); } catch (e) {}
+});
 
-/* ------------------------------------------------------------ helpers */
+/* ============================================================ helpers */
 const $view = document.getElementById("view");
 function el(tag, attrs = {}, ...kids) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
+    if (v == null) continue;
     if (k === "class") e.className = v;
-    else if (k === "html") e.innerHTML = v;      // only used with our own fixed strings
+    else if (k === "html") e.innerHTML = v;      // only ever our own fixed strings
     else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
     else e.setAttribute(k, v);
   }
@@ -291,109 +482,340 @@ function starsEl(n) { const s = el("span", { class: "stars", "aria-label": n + "
 function norm(s) {
   return s.normalize("NFC").toLowerCase().replace(/[’ʼ‘`]/g, "'")
     .replace(/ɓ/g, "bh").replace(/ɗ/g, "dh").replace(/ƙ/g, "q").replace(/ƴ/g, "'y").replace(/k'/g, "q")
+    .replace(/ai/g, "ay").replace(/au/g, "aw")
     .replace(/[.,?!:;"]/g, "").replace(/\s+/g, " ").trim();
 }
 const isLong = t => [...t].length > 7;
+const tokens = w => (w.toLowerCase().match(/sh|ts|dh|bh|gb|kp|gh|nh|'y|'w|[^\s.,?!:;-]/g) || []);
+function pills(options, current, onPick) {
+  const box = el("div", { class: "pills" });
+  for (const [val, text] of options) box.append(el("button", { "aria-pressed": String(val === current), onclick: () => { box.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", "false")); box.querySelector(`[data-v="${val}"]`).setAttribute("aria-pressed", "true"); onPick(val); }, "data-v": val }, text));
+  return box;
+}
 
-/* ------------------------------------------------------------ tabs */
+/* ============================================================ letter sheet (tap any letter) */
+function showLetter(l, extra) {
+  const segs = segsOf(l);
+  const close = () => m.remove();
+  const sheet = el("div", { class: "sheet", role: "dialog", "aria-modal": "true", "aria-label": "Letter " + lab(l) });
+  const m = el("div", { class: "modal", onclick: e => { if (e.target === m) close(); } }, sheet);
+  const head = el("div", { class: "answer" }, tafi(l, "g"), el("div", { class: "nm" }, lab(l)));
+  sheet.append(head);
+  if (extra) sheet.append(el("p", { class: "muted" }, extra));
+  if (segs) {
+    const b = makeBoard({ segs: "", cls: "big" });
+    const p = posOf(l);
+    sheet.append(el("div", { class: "boardrow", style: "margin:8px 0" }, b));
+    if (p) sheet.append(el("p", {}, el("span", { class: "top-c" }, `vowel ${VOWELS[p[1] - 1]} on top`), " + ", el("span", { class: "bot-c" }, `digit ${p[0]} underneath`), ` → say “${sayName(l)}”`));
+    else if (VOWEL_SEGS[l]) sheet.append(el("p", { class: "muted" }, "A vowel fills only the bottom box."));
+    sheet.append(el("div", { class: "btns", style: "justify-content:center" }, el("button", { class: "secondary", onclick: () => b.animate(segs) }, "▶ Trace again"), el("button", { class: "primary", onclick: close }, "Close")));
+    setTimeout(() => b.animate(segs), 120);
+  } else {
+    sheet.append(el("div", { class: "btns", style: "justify-content:center" }, el("button", { class: "primary", onclick: close }, "Close")));
+  }
+  document.body.append(m);
+  sheet.querySelector("button.primary").focus();
+  m.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+}
+
+/* ============================================================ tabs */
 let tab = "lessons";
 document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => { tab = b.dataset.tab; render(); }));
-function setTabs() { document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tab))); }
 function render() {
-  setTabs(); $view.replaceChildren(); window.scrollTo(0, 0);
+  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
+  $view.replaceChildren(); window.scrollTo(0, 0);
   ({ lessons: renderHome, chart: renderChart, write: renderWrite, review: renderReview })[tab]();
 }
 
-/* ------------------------------------------------------------ home */
+/* ============================================================ home */
 function renderHome() {
   const done = LESSONS.filter(L => (P.best[L.id] || 0) >= 1).length;
   const next = LESSONS.find(L => !(P.best[L.id] >= 1));
-  const top = el("div", { class: "panel" },
+  $view.append(el("div", { class: "panel" },
     el("div", { class: "small muted" }, `${done} of ${LESSONS.length} lessons passed`),
     el("div", { class: "progress" }, el("div", { style: `width:${Math.round(done / LESSONS.length * 100)}%` })),
-    el("div", { class: "small muted" }, next ? "Next up: " + next.title : "All done. Keep practising in Review."));
-  $view.append(top);
+    el("div", { class: "small muted" }, next ? "Next up: " + next.title : "All done! Keep practising in Review and the Speed round.")));
   let level = "";
   for (const L of LESSONS) {
     if (L.level !== level) { level = L.level; $view.append(el("div", { class: "level" }, level)); }
-    const b = el("button", { class: "lesson" + (L === next ? " next" : ""), onclick: () => openLesson(L) },
-      el("div", { class: "ic", "aria-hidden": "true" }, L.icon),
-      el("div", {}, el("div", { class: "t" }, L.title), el("div", { class: "d" }, L.desc)),
-      starsEl(P.best[L.id] || 0));
-    $view.append(b);
+    $view.append(el("button", { class: "lesson" + (L === next ? " next" : ""), onclick: () => openLesson(L) },
+      el("div", { class: "ic" + (L.sym ? " sym" : ""), "aria-hidden": "true" }, L.icon),
+      el("div", {}, el("div", { class: "t" }, L.title, L.isNew && !P.best[L.id] ? el("span", { class: "new" }, "NEW") : null), el("div", { class: "d" }, L.desc)),
+      starsEl(P.best[L.id] || 0)));
   }
-  $view.append(el("p", { class: "small muted", style: "margin-top:16px" }, "Your stars are saved on this phone or computer only."));
+  $view.append(el("p", { class: "small muted", style: "margin-top:16px" }, "Based on Engr. Musa D. Abdullahi's Darasun Tafi and Tafi Writing Book. Your stars are saved on this device only."));
 }
 
-/* ------------------------------------------------------------ lesson page */
+/* ============================================================ lesson page */
 function openLesson(L) {
   $view.replaceChildren(); window.scrollTo(0, 0);
-  $view.append(el("button", { class: "link back", onclick: render }, "← All lessons"));
+  $view.append(el("button", { class: "link", onclick: () => { tab = "lessons"; render(); } }, "← All lessons"));
   const p = el("div", { class: "panel" }, el("h2", {}, L.title));
   for (const line of L.intro) p.append(el("p", { html: line }));
   const btns = el("div", { class: "btns" });
-  if (L.kind !== "mixed") btns.append(el("button", { class: "secondary", onclick: () => flashcards(L) }, "Flashcards"));
-  btns.append(el("button", { class: "primary", onclick: () => quiz(L) }, L.kind === "mixed" ? "Start the test" : "Practice quiz"));
+  if (L.kind === "speed") btns.append(el("button", { class: "primary", onclick: speedRound }, "Start ▶"), P.speed ? el("span", { class: "muted small", style: "align-self:center" }, `Your best: ${P.speed}`) : null);
+  else {
+    if (L.kind !== "mixed") btns.append(el("button", { class: "secondary", onclick: () => flashcards(L) }, "Flashcards"));
+    btns.append(el("button", { class: "primary", onclick: () => quiz(L) }, L.kind === "mixed" ? "Start the test" : "Practice quiz"));
+  }
   p.append(btns);
   $view.append(p);
-  if (L.kind === "build") { $view.append(digitForms(), builder()); }
-  if (L.items.length) {
+  const W = { builder: builderWidget, allon: allonWidget, cuboid: cuboidWidget, vowels: vowelsWidget, sets: setsWidget, syllables: syllablesWidget, numbers: numbersWidget, reading: readingWidget }[L.widget];
+  if (W) $view.append(W(L));
+  if (L.items.length && !["reading"].includes(L.kind) && L.widget !== "syllables") {
     const wide = ["word", "sentence"].includes(L.kind);
     const cards = el("div", { class: "cards" + (wide ? " wide" : "") });
     for (const item of L.items) {
-      const c = el("div", { class: "card" }, tafi(item.t, "g"), el("div", { class: "l" }, item.label));
-      if (item.m && item.m !== item.t) c.append(el("div", { class: "m" }, L.kind === "sign" ? "" : item.m));
-      if (L.kind === "build") { const pos = posOf(item.l); c.append(el("div", { class: "m" }, `top ${pos[1]} · bottom ${pos[0]}`)); }
+      const c = el("button", { class: "card", onclick: () => segsOf(item.l) && item.l.length <= 2 ? showLetter(item.l, item.m && !item.m.startsWith("say") ? item.m : null) : bigCard(item) },
+        tafi(item.t, "g"), el("div", { class: "l" }, item.label));
+      if (item.m && L.kind !== "sign") c.append(el("div", { class: "m" }, item.m));
       cards.append(c);
     }
-    $view.append(el("div", { class: "panel" }, el("h3", { style: "margin-top:0" }, wide ? "Read these" : "The letters"), cards));
+    $view.append(el("div", { class: "panel" }, el("h3", {}, wide ? "Read these (tap one)" : "Tap any card to see it traced"), cards));
   }
+  $view.append(el("div", { class: "btns", style: "justify-content:center;margin-bottom:8px" },
+    L.kind === "speed" ? null : el("button", { class: "primary", onclick: () => quiz(L) }, L.kind === "mixed" ? "Start the test" : "Practice quiz ▶")));
+}
+function bigCard(item) {
+  const sheet = el("div", { class: "sheet" }, tafi(item.t, "g"), el("div", { class: "nm", style: "font-family:var(--display);font-weight:800;font-size:1.3rem;margin-top:6px" }, item.label), item.m ? el("p", { class: "muted" }, item.m) : null);
+  sheet.querySelector(".g").style.cssText = "display:block;font-size:" + (isLong(item.t) ? 44 : 72) + "px;line-height:1.3;overflow-wrap:anywhere";
+  const m = el("div", { class: "modal", onclick: () => m.remove() }, sheet);
+  sheet.append(el("div", { class: "btns", style: "justify-content:center" }, el("button", { class: "primary" }, "Close")));
+  document.body.append(m);
 }
 
-function digitForms() {
-  const box = el("div", { class: "panel" }, el("h3", { style: "margin-top:0" }, "The six digits, top and bottom"),
-    el("p", { class: "small muted" }, "Each digit has a top form and a bottom form. Digit 5 is turned over when it goes underneath."));
-  const g = el("div", { class: "digits" });
-  for (let d = 1; d <= 6; d++) {
-    const cell = el("div", {}, el("div", { class: "n" }, String(d)));
-    cell.append(svgShape(d, null), svgShape(null, d));
-    g.append(cell);
-  }
-  box.append(g);
-  return box;
-}
-
-function builder() {
-  let top = 2, bottom = 1;
-  const box = el("div", { class: "panel" }, el("h3", { style: "margin-top:0" }, "Build a letter"));
-  const art = el("div"), out = el("div", { style: "text-align:center" });
-  const topPick = el("div", { class: "pick top", role: "group", "aria-label": "top digit" });
-  const botPick = el("div", { class: "pick bottom", role: "group", "aria-label": "bottom digit" });
+/* ---------- widget: vowel on top + digit underneath (like the map in the book) */
+function builderWidget() {
+  let top = 4, bottom = 1;
+  const box = el("div", { class: "panel" }, el("h3", {}, "Stack a vowel on a digit"));
+  const board = makeBoard({ cls: "big" });
+  const out = el("div", { class: "answer" });
+  const topPick = el("div", { class: "shapes", role: "group", "aria-label": "Top: vowel" });
+  const botPick = el("div", { class: "shapes", role: "group", "aria-label": "Bottom: digit" });
+  const map = mapTable((r, c) => { top = c; bottom = r; upd(); });
   function upd() {
-    art.replaceChildren(svgShape(top, bottom));
     const l = GRID[bottom - 1][top - 1];
-    const big = l ? tafi(l, "tafi") : null;
-    if (big) big.style.fontSize = "56px";
-    out.replaceChildren(l ? el("div", {}, big, el("div", { style: "font-weight:700;font-size:1.3rem" }, lab(l))) : el("div", { class: "muted small" }, "No letter here (empty place in the chart)"));
-    topPick.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(+b.textContent === top)));
-    botPick.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(+b.textContent === bottom)));
+    board.animate(l ? segsOf(l) : consSegs(bottom, top), 140);
+    out.replaceChildren(l ? tafi(l, "g") : el("div", { class: "g" }, ""), el("div", { class: "nm" }, l ? "= " + lab(l) : "(empty place)"), el("div", { class: "ex" }, l ? `say “${sayName(l)}”` : "No letter uses this pair"));
+    topPick.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", String(i + 1 === top)));
+    botPick.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", String(i + 1 === bottom)));
+    map.mark(bottom, top);
   }
   for (let d = 1; d <= 6; d++) {
-    topPick.append(el("button", { onclick: () => { top = d; upd(); } }, String(d)));
-    botPick.append(el("button", { onclick: () => { bottom = d; upd(); } }, String(d)));
+    topPick.append(el("button", { class: "shape", onclick: () => { top = d; upd(); } }, cellSVG(topShape(d)), el("span", { class: "k" }, VOWELS[d - 1])));
+    botPick.append(el("button", { class: "shape", onclick: () => { bottom = d; upd(); } }, cellSVG(botShape(d)), el("span", { class: "k" }, String(d))));
   }
-  box.append(el("div", { class: "small", style: "color:var(--top);font-weight:600" }, "Top digit (column)"), topPick,
-             el("div", { class: "small", style: "color:var(--bottom);font-weight:600" }, "Bottom digit (row)"), botPick,
-             el("div", { class: "builder" }, art, out));
+  box.append(el("div", { class: "boardrow" }, board, out),
+    el("div", { class: "lbl top-c" }, "Top: vowel"), topPick, el("div", { class: "lbl bot-c" }, "Bottom: digit"), botPick,
+    el("div", { class: "lbl muted" }, "Map (tap a square)"), map);
   upd();
   return box;
 }
+function mapTable(onPick) {
+  const t = el("table", { class: "map" });
+  const head = el("tr", {}, el("th", {}, ""));
+  for (let c = 1; c <= 6; c++) { const th = el("th", { class: "top-c" }); th.append(VOWELS[c - 1]); head.append(th); }
+  t.append(head);
+  const cells = {};
+  for (let r = 1; r <= 6; r++) {
+    const tr = el("tr", {}, el("th", { class: "bot-c" }, String(r)));
+    for (let c = 1; c <= 6; c++) {
+      const l = GRID[r - 1][c - 1];
+      const td = l ? el("td", { onclick: () => onPick(r, c), tabindex: "0" }, tafi(l, "g"), el("div", { class: "l" }, lab(l).replace(/ \(.*\)/, ""))) : el("td", { class: "empty" });
+      if (l) td.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(r, c); } });
+      cells[r + "," + c] = td; tr.append(td);
+    }
+    t.append(tr);
+  }
+  t.mark = (r, c) => Object.entries(cells).forEach(([k, td]) => td.classList.toggle("on", k === r + "," + c));
+  return t;
+}
 
-/* ------------------------------------------------------------ flashcards */
+/* ---------- widget: Allon Tafi */
+function allonWidget() {
+  const box = el("div", { class: "panel" }, el("h3", {}, "Allon Tafi"));
+  const area = el("div");
+  let mode = "watch";
+  const setMode = m => { mode = m; draw(); };
+  box.append(pills([["watch", "Watch"], ["draw", "Draw"], ["challenge", "Challenge"]], mode, setMode), area);
+  function draw() {
+    area.replaceChildren();
+    if (mode === "watch") {
+      const board = makeBoard({ cls: "big" });
+      const out = el("div", { class: "answer" });
+      const show = l => { board.animate(segsOf(l)); out.replaceChildren(tafi(l, "g"), el("div", { class: "nm" }, VOWEL_SEGS[l] ? "vowel " + l : NUMERAL_SEGS[l] ? "numeral " + l : lab(l)), el("div", { class: "ex" }, posOf(l) ? `say “${sayName(l)}”` : "")); };
+      const group = (title, list) => { const g = el("div", { class: "palette" }); list.forEach(l => g.append(el("button", { onclick: () => show(l), "aria-label": l }, l, el("small", {}, lab(l).replace(/ \(.*\)/, ""))))); return [el("div", { class: "lbl muted" }, title), g]; };
+      area.append(el("div", { class: "boardrow" }, board, out), ...group("Vowels", [..."aeiou"]), ...group("Numerals", [..."1234567890"]),
+        ...group("Letters", GRID.flat().filter(l => l && !/^[IUX]$/.test(l))));
+      show("a");
+    } else if (mode === "draw") {
+      const out = el("div", { class: "answer", "aria-live": "polite" });
+      const board = makeBoard({ interactive: true, cls: "big", onChange: s => say(s) });
+      function say(s) {
+        const found = identify(s);
+        out.replaceChildren();
+        if (!s) out.append(el("div", { class: "ex" }, "Tap the bars on the board to light them in red."));
+        else if (!found.length) out.append(el("div", { class: "nm", style: "font-size:1.1rem" }, "Not a Tafi shape yet"), el("div", { class: "ex" }, "Keep going, or clear and try again."));
+        else found.forEach(f => out.append(tafi(f.t, "g"), el("div", { class: "nm", style: "font-size:1.15rem" }, f.label), f.say ? el("div", { class: "ex" }, f.say) : null));
+      }
+      area.append(el("div", { class: "boardrow" }, board, out), el("div", { class: "btns", style: "justify-content:center" }, el("button", { class: "secondary", onclick: () => { board.clear(); say(""); } }, "Clear board")));
+      say("");
+    } else {
+      let target, score = 0, tries = 0;
+      const ask = el("div", { class: "answer" });
+      const fb = el("p", { class: "feedback", "aria-live": "polite" });
+      const board = makeBoard({ interactive: true, cls: "big" });
+      const pool = [..."aeiou", ..."1234567890", ...GRID.flat().filter(l => l && !/^[IUX]$/.test(l))];
+      const next = () => { target = pick(pool); board.clear(); fb.textContent = ""; fb.className = "feedback";
+        ask.replaceChildren(el("div", { class: "ex" }, `Score ${score} / ${tries}`), el("div", { class: "nm" }, "Draw " + (VOWEL_SEGS[target] ? "the vowel " + target : NUMERAL_SEGS[target] ? "the numeral " + target : "the letter " + lab(target)))); };
+      const check = () => {
+        tries++; const ok = uniq(board.get()) === segsOf(target);
+        if (ok) score++;
+        fb.className = "feedback " + (ok ? "good" : "bad"); fb.textContent = ok ? "Correct! Madalla!" : "Not quite. Watch:";
+        if (!ok) board.animate(segsOf(target));
+        ask.firstChild.textContent = `Score ${score} / ${tries}`;
+      };
+      area.append(el("div", { class: "boardrow" }, board, ask), fb,
+        el("div", { class: "btns", style: "justify-content:center" }, el("button", { class: "secondary", onclick: () => board.clear() }, "Clear"), el("button", { class: "primary", onclick: check }, "Check"), el("button", { class: "secondary", onclick: next }, "Next →")));
+      next();
+    }
+  }
+  draw();
+  return box;
+}
+
+/* ---------- widget: Tafi cuboid (two cubes; faces | L ⊏ ☐ ⚌ \) */
+const FACES = [{ s: "L", n: "|" }, { s: "LB", n: "L" }, { s: "TLB", n: "⊏" }, { s: "TRBL", n: "☐" }, { s: "TB", n: "⚌" }, { s: "D", n: "\\" }];
+const FACE_POS = ["rotateY(0deg)", "rotateY(90deg)", "rotateY(180deg)", "rotateY(-90deg)", "rotateX(90deg)", "rotateX(-90deg)"];
+const SHOW = ["rotateY(0deg)", "rotateY(-90deg)", "rotateY(-180deg)", "rotateY(90deg)", "rotateX(-90deg)", "rotateX(90deg)"];
+const turnEdges = (edges, q) => { const cw = { T: "R", R: "B", B: "L", L: "T", D: "U", U: "D" }; let e = edges; for (let i = 0; i < q; i++) e = e.split("").map(x => cw[x]).join(""); return e; };
+const TO_TOP = { T: "a", R: "b", B: "g", L: "f", D: "h", U: "H" }, TO_BOT = { T: "g", R: "c", B: "d", L: "e", D: "K", U: "k" };
+function makeCube(isBottom, onChange) {
+  let face = isBottom ? 0 : 1, turn = 0;
+  const cube = el("div", { class: "cube" + (isBottom ? " bot" : "") });
+  FACES.forEach((f, i) => { const fc = el("div", { class: "face", style: `transform:${FACE_POS[i]} translateZ(55px);color:${isBottom ? "var(--bottom)" : "var(--top)"}` }); fc.append(cellSVG(f.s)); cube.append(fc); });
+  const paint = () => { cube.style.transform = `rotateZ(${turn * 90}deg) ${SHOW[face]}`; onChange(); };
+  const scene = el("div", { class: "scene" }, el("div", { class: "tilt" }, cube));
+  const ctl = el("div", { class: "cubectl" },
+    el("button", { onclick: () => { face = (face + 1) % 6; paint(); } }, "⟳ Roll"),
+    el("button", { onclick: () => { turn = (turn + 1) % 4; paint(); } }, "↻ Turn"));
+  const wrap = el("div", {}, el("div", { class: "cuberow" }, scene, ctl), el("div", { class: "hand " + (isBottom ? "bot-c" : "top-c") }, isBottom ? "Right hand · bottom" : "Left hand · top"));
+  wrap.edges = () => turnEdges(FACES[face].s, turn);
+  wrap.setTo = (f, t) => { face = f; turn = t; paint(); };
+  setTimeout(paint);
+  return wrap;
+}
+function cuboidWidget() {
+  const box = el("div", { class: "panel" }, el("h3", {}, "Play with the Tafi cuboid"));
+  let one = false;
+  const out = el("div", { class: "answer", "aria-live": "polite" });
+  const proj = makeBoard({ cls: "", hook: false, title: "What the cubes show" });
+  const upd = () => {
+    if (!topC) return;
+    const s = (one ? "" : topC.edges().split("").map(x => TO_TOP[x]).join("")) + botC.edges().split("").map(x => TO_BOT[x]).join("");
+    proj.set(s);
+    const found = identify(s);
+    out.replaceChildren(...(found.length ? found.flatMap(f => [tafi(f.t, "g"), el("div", { class: "nm", style: "font-size:1.15rem" }, f.label), f.say ? el("div", { class: "ex" }, f.say) : null])
+      : [el("div", { class: "nm", style: "font-size:1.05rem" }, "Not a letter"), el("div", { class: "ex" }, "Roll or turn a cube")]));
+  };
+  const topC = makeCube(false, () => upd()), botC = makeCube(true, () => upd());
+  const cubes = el("div", { class: "cubes" }, topC, botC);
+  box.append(pills([["two", "Two cubes: letters"], ["one", "One cube: vowels"]], "two", v => { one = v === "one"; topC.classList.toggle("hide", one); if (one) botC.setTo(1, 0); upd(); }),
+    cubes, el("div", { class: "boardrow" }, proj, out),
+    el("div", { class: "note small" }, "Try it: top cube on ⊏ and bottom cube on | gives the letter b. Turn the top ⊏ twice to get ⊐, and you have c."));
+  // a little challenge
+  const fb = el("p", { class: "feedback", "aria-live": "polite" });
+  let target = null;
+  const ask = el("div", { class: "nm", style: "font-family:var(--display);font-weight:800;font-size:1.2rem;text-align:center" });
+  const newTarget = () => { target = pick(["b","c","d","f","g","h","j","k","l","m","n","r","s","t","w","y","z"]); ask.textContent = "Make: " + lab(target); fb.textContent = ""; };
+  box.append(el("h3", { style: "margin-top:14px" }, "Challenge"), ask, fb, el("div", { class: "btns", style: "justify-content:center" },
+    el("button", { class: "primary", onclick: () => { const s = uniq(topC.edges().split("").map(x => TO_TOP[x]).join("") + botC.edges().split("").map(x => TO_BOT[x]).join("")); const ok = s === segsOf(target); fb.className = "feedback " + (ok ? "good" : "bad"); fb.textContent = ok ? "Correct! Madalla!" : "Not yet. Look at the map in “How Tafi works”."; } }, "Check"),
+    el("button", { class: "secondary", onclick: newTarget }, "New letter")));
+  newTarget();
+  setTimeout(upd);
+  return box;
+}
+
+/* ---------- widget: vowels */
+function vowelsWidget() {
+  const box = el("div", { class: "panel" }, el("h3", {}, "Watch each vowel traced on Allon Tafi"));
+  const board = makeBoard({ cls: "big" });
+  const out = el("div", { class: "answer" });
+  const show = v => { board.animate(VOWEL_SEGS[v]); out.replaceChildren(tafi(v, "g"), el("div", { class: "nm" }, "vowel " + v)); row.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v))); };
+  const row = el("div", { class: "shapes", style: "grid-template-columns:repeat(5,1fr)" });
+  [..."aeiou"].forEach(v => row.append(el("button", { class: "shape", "data-v": v, onclick: () => show(v) }, cellSVG(vowelShape(v)), el("span", { class: "k" }, v))));
+  box.append(el("div", { class: "boardrow" }, board, out), row, el("p", { class: "small muted" }, "Remember: o is a full square, a is an L, and e and i face opposite ways."));
+  show("a");
+  return box;
+}
+
+/* ---------- widget: sets (one digit under the five vowels) */
+function setsWidget(L) {
+  const box = el("div", { class: "panel" }, el("h3", {}, "One digit under all five vowels"));
+  for (const r of L.sets) {
+    const row = el("div", { class: "cards", style: "grid-template-columns:repeat(5,1fr)" });
+    for (let c = 1; c <= 5; c++) {
+      const l = GRID[r - 1][c - 1];
+      row.append(el("button", { class: "card", onclick: () => showLetter(l) }, tafi(l, "g"), el("div", { class: "l" }, sayName(l))));
+    }
+    box.append(el("div", { class: "lbl bot-c" }, `Set ${r}: digit ${r} underneath`), row);
+  }
+  return box;
+}
+
+/* ---------- widget: syllable table */
+function syllablesWidget(L) {
+  const box = el("div", { class: "panel" }, el("h3", {}, "Letter + vowel"));
+  const t = el("table", { class: "map" });
+  const head = el("tr", {}, el("th", {}, ""));
+  for (const v of "aeiou") head.append(el("th", { class: "top-c" }, v));
+  t.append(head);
+  for (const c of SYL_C) {
+    const tr = el("tr", {}, el("th", { class: "bot-c" }, BOKO[c] || c));
+    for (const v of "aeiou") tr.append(el("td", { onclick: () => bigCard(it(c + v, c + v, (BOKO[c] || c) + v)), tabindex: "0" }, tafi(c + v, "g"), el("div", { class: "l" }, (BOKO[c] || c) + v)));
+    t.append(tr);
+  }
+  box.append(t);
+  return box;
+}
+
+/* ---------- widget: numbers */
+function numbersWidget() {
+  const box = el("div", { class: "panel" }, el("h3", {}, "Numerals on Allon Tafi"));
+  const board = makeBoard({ cls: "big", split: false });
+  const out = el("div", { class: "answer" });
+  const NAMES = { 0:"sifili",1:"dhaya",2:"biyu",3:"ukku",4:"hudhu",5:"biyar",6:"shidda",7:"bakway",8:"takwas",9:"tara" };
+  const row = el("div", { class: "palette" });
+  const show = n => { board.animate(NUMERAL_SEGS[n]); out.replaceChildren(tafi(n, "g"), el("div", { class: "nm" }, n), el("div", { class: "ex" }, NAMES[n]), el("div", { class: "tafi", style: "font-size:26px" }, NAMES[n])); };
+  [..."1234567890"].forEach(n => row.append(el("button", { onclick: () => show(n) }, n, el("small", {}, NAMES[n]))));
+  const yr = el("input", { type: "text", inputmode: "numeric", value: "2026", "aria-label": "Type a number", style: "width:120px" });
+  const yrOut = el("div", { class: "live", lang: "ha" }, "2026");
+  yr.addEventListener("input", () => { yrOut.textContent = yr.value.replace(/[^0-9 .,:]/g, ""); });
+  box.append(el("div", { class: "boardrow" }, board, out), row,
+    el("div", { class: "lbl muted", style: "margin-top:12px" }, "Type any number"), el("div", { class: "typein" }, yr), yrOut);
+  show("7");
+  return box;
+}
+
+/* ---------- widget: reading */
+function readingWidget(L) {
+  const box = el("div");
+  for (const tx of L.texts) {
+    const p = el("div", { class: "panel" }, el("h3", {}, tx.title), el("p", { class: "small muted" }, "Tap a line to show or hide the Boko."));
+    for (const ln of tx.lines) {
+      const bk = el("div", { class: "bk hide" }, ln);
+      p.append(el("button", { class: "line", onclick: () => bk.classList.toggle("hide") }, el("div", { class: "tf", lang: "ha" }, ln), bk));
+    }
+    box.append(p);
+  }
+  return box;
+}
+
+/* ============================================================ flashcards */
 function flashcards(L) {
   let deck = shuffle(L.items), i = 0, flipped = false;
   $view.replaceChildren(); window.scrollTo(0, 0);
-  $view.append(el("button", { class: "link back", onclick: () => openLesson(L) }, "← " + L.title));
+  $view.append(el("button", { class: "link", onclick: () => openLesson(L) }, "← " + L.title));
   const count = el("div", { class: "qhead" });
   const card = el("div", { class: "flash", role: "button", tabindex: "0", "aria-live": "polite" });
   const show = () => {
@@ -401,55 +823,64 @@ function flashcards(L) {
     count.replaceChildren(el("span", {}, `Card ${i + 1} of ${deck.length}`), el("span", {}, "Tap the card to turn it"));
     const g = tafi(item.t, "g" + (isLong(item.t) ? " long" : ""));
     card.replaceChildren(flipped
-      ? el("div", {}, g, el("div", { class: "l" }, item.label), item.m && L.kind !== "sign" && item.m !== item.t ? el("div", { class: "muted" }, item.m) : null)
+      ? el("div", {}, g, el("div", { class: "l" }, item.label), item.m && L.kind !== "sign" ? el("div", { class: "muted" }, item.m) : null)
       : el("div", {}, g, el("div", { class: "muted small" }, "What is this?")));
   };
   const flip = () => { flipped = !flipped; show(); };
   card.addEventListener("click", flip);
   card.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); } });
-  const nav = el("div", { class: "btns" },
+  $view.append(el("div", { class: "panel" }, count, el("div", { style: "height:8px" }), card, el("div", { class: "btns" },
     el("button", { class: "secondary", onclick: () => { i = (i - 1 + deck.length) % deck.length; flipped = false; show(); } }, "← Back"),
     el("button", { class: "primary", style: "flex:1", onclick: () => { i = (i + 1) % deck.length; flipped = false; show(); } }, "Next →"),
-    el("button", { class: "secondary", onclick: () => { deck = shuffle(deck); i = 0; flipped = false; show(); } }, "Shuffle"));
-  $view.append(el("div", { class: "panel" }, count, el("div", { style: "height:8px" }), card, nav));
+    el("button", { class: "secondary", onclick: () => { deck = shuffle(deck); i = 0; flipped = false; show(); } }, "Shuffle"))));
   show();
 }
 
-/* ------------------------------------------------------------ quiz */
+/* ============================================================ quiz */
+function canAsk(item, type) {
+  if (type === "build" || type === "digits") return !!posOf(item.l);
+  if (type === "trace") return !!segsOf(item.l);
+  if (type === "spell") { const n = tokens(item.t).length; return n >= 2 && n <= 9 && !/\s/.test(item.t.trim()); }
+  if (type === "mean") return !!item.m;
+  return true;
+}
 function makeQuestions(L, n) {
   const out = [];
   if (L.kind === "mixed") {
-    const pool = LESSONS.filter(x => x.items.length && x.kind !== "mixed");
-    for (let k = 0; k < n; k++) { const S = pick(pool); out.push(oneQuestion(S, pick(S.items), pick(S.q))); }
+    const pool = LESSONS.filter(x => x.items.length && x.q.length && !["mixed", "speed"].includes(x.kind));
+    while (out.length < n) { const S = pick(pool), item = pick(S.items), type = pick(S.q); if (canAsk(item, type)) out.push(oneQuestion(S, item, type)); }
     return out;
   }
   let items = shuffle(L.items);
-  while (items.length < n) items = items.concat(shuffle(L.items));
-  for (let k = 0; k < n; k++) out.push(oneQuestion(L, items[k], L.q[k % L.q.length]));
+  while (items.length < n * 2) items = items.concat(shuffle(L.items));
+  let k = 0;
+  for (const item of items) {
+    if (out.length >= n) break;
+    let type = L.q[k % L.q.length]; k++;
+    if (!canAsk(item, type)) type = L.q.find(t => canAsk(item, t)) || "t2l";
+    out.push(oneQuestion(L, item, type));
+  }
   return shuffle(out);
 }
 function distractors(L, item, key) {
-  let pool = L.items.filter(x => x[key] !== item[key]);
-  if (pool.length < 3) pool = pool.concat(LESSONS.filter(x => x.kind === L.kind && x !== L).flatMap(x => x.items).filter(x => x[key] !== item[key]));
+  let pool = L.items.filter(x => x[key] && x[key] !== item[key]);
+  if (pool.length < 3) pool = pool.concat(LESSONS.filter(x => x.kind === L.kind && x !== L).flatMap(x => x.items).filter(x => x[key] && x[key] !== item[key]));
   const seen = new Set([item[key]]), res = [];
   for (const x of shuffle(pool)) { if (!seen.has(x[key])) { seen.add(x[key]); res.push(x); } if (res.length === 3) break; }
   return res;
 }
 function oneQuestion(L, item, type) {
   if (type === "digits") {
-    const [r, c] = posOf(item.l);
-    const opts = new Set([`top ${c} · bottom ${r}`]);
-    while (opts.size < 4) opts.add(`top ${1 + Math.floor(Math.random() * 6)} · bottom ${1 + Math.floor(Math.random() * 6)}`);
-    return { L, item, type, answer: `top ${c} · bottom ${r}`, options: shuffle([...opts]) };
+    const [r, c] = posOf(item.l), fmt = (cc, rr) => `${VOWELS[cc - 1]} on top · ${rr} under`;
+    const opts = new Set([fmt(c, r)]);
+    while (opts.size < 4) opts.add(fmt(1 + Math.floor(Math.random() * 5), 1 + Math.floor(Math.random() * 5)));
+    return { L, item, type, answer: fmt(c, r), options: shuffle([...opts]) };
   }
   if (type === "t2l") return { L, item, type, answer: item.label, options: shuffle([item, ...distractors(L, item, "label")].map(x => x.label)) };
   if (type === "l2t") return { L, item, type, answer: item.t, options: shuffle([item, ...distractors(L, item, "t")].map(x => x.t)) };
   if (type === "mean") return { L, item, type, answer: item.m, options: shuffle([item, ...distractors(L, item, "m")].map(x => x.m)) };
-  if (type === "typenum") {
-    const num = String(Math.random() < 0.4 ? item.l : Math.floor(10 + Math.random() * 2990));
-    return { L, item: it(num, num, num), type: "type", base: item };
-  }
-  return { L, item, type: "type" };
+  if (type === "typenum") { const num = String(Math.random() < 0.4 ? item.l : Math.floor(10 + Math.random() * 2990)); return { L, item: it(num, num, num), type: "type", base: item }; }
+  return { L, item, type };
 }
 
 function quiz(L, gen, back) {
@@ -460,61 +891,90 @@ function quiz(L, gen, back) {
   let i = 0, score = 0;
   const wrongs = [];
   const panel = el("div", { class: "panel" });
-  $view.replaceChildren(el("button", { class: "link back", onclick: back }, "← " + L.title), panel);
+  $view.replaceChildren(el("button", { class: "link", onclick: back }, "← " + L.title), panel);
   window.scrollTo(0, 0);
-
   function next() { i++; i < qs.length ? ask() : finish(); }
   function ask() {
     const q = qs[i];
-    panel.replaceChildren();
-    panel.append(el("div", { class: "qhead" }, el("span", {}, `Question ${i + 1} of ${qs.length}`), el("span", {}, `Score ${score}`)),
+    panel.replaceChildren(el("div", { class: "qhead" }, el("span", {}, `Question ${i + 1} of ${qs.length}`), el("span", {}, `Score ${score}`)),
       el("div", { class: "progress" }, el("div", { style: `width:${i / qs.length * 100}%` })));
     const prompt = el("div", { class: "prompt" });
     const fb = el("p", { class: "feedback", "aria-live": "polite" });
     const nextBtn = el("button", { class: "primary hide", style: "width:100%;margin-top:12px", onclick: next }, i + 1 < qs.length ? "Next →" : "See my score");
-    const done = ok => {
+    let answered = false;
+    const done = (ok, showBoard) => {
+      if (answered) return; answered = true;
       ok ? score++ : wrongs.push(q);
-      mark(q.base ? q.L : q.L, q.base || q.item, ok);
+      mark(q.L, q.base || q.item, ok);
       fb.className = "feedback " + (ok ? "good" : "bad");
-      fb.replaceChildren(ok ? "Correct! " : "Not quite. ");
-      if (!ok || q.type !== "mean") {
+      fb.replaceChildren(ok ? pick(["Correct! ", "Madalla! ", "Yawwa! ", "Well done! "]) : "Not quite. ");
+      if (!ok) {
         if (q.type === "l2t") fb.append("Answer: ", tafi(q.answer, "tf"));
-        else if (!ok) fb.append("Answer: " + (q.type === "type" ? q.item.l : q.answer));
+        else if (["type", "spell"].includes(q.type)) fb.append("Answer: " + q.item.l);
+        else if (["trace", "build"].includes(q.type)) fb.append("This is " + lab(q.item.l) + ":");
+        else fb.append("Answer: " + q.answer);
       }
-      if (q.item.m && q.item.m !== q.item.t && !["mean"].includes(q.type) && !["sign", "number"].includes(q.L.kind)) fb.append(el("div", { class: "muted small" }, "“" + q.item.m + "”"));
+      if (showBoard || (!ok && ["trace", "build", "digits"].includes(q.type) && segsOf(q.item.l))) { const b = makeBoard({ cls: "sm", hook: false }); fb.append(b); b.animate(segsOf(q.item.l), 160); }
+      if (q.item.m && !["mean"].includes(q.type) && ["word", "sentence"].includes(q.L.kind)) fb.append(el("div", { class: "muted small" }, "“" + q.item.m + "”"));
       nextBtn.classList.remove("hide"); nextBtn.focus();
     };
-    if (q.type === "l2t") {
-      prompt.append(el("div", { class: "word" }, q.item.label), el("div", { class: "ask" }, "Which one is this in Tafi?"));
-    } else if (q.type === "digits") {
-      prompt.append(tafi(q.item.t, "big"), el("div", { class: "ask" }, "Which two digits make this letter?"));
-    } else {
-      prompt.append(tafi(q.item.t, "big" + (isLong(q.item.t) ? " long" : "")),
-        el("div", { class: "ask" }, q.type === "mean" ? "What does it mean?" : q.type === "type" ? (q.L.kind === "number" ? "Type this number" : "Type it in Boko (q for ƙ, bh for ɓ, dh for ɗ, 'y for ƴ)") : "What is this?"));
-    }
+    const T = q.type;
+    if (T === "l2t") prompt.append(el("div", { class: "word" }, q.item.label), el("div", { class: "ask" }, "Which one is this in Tafi?"));
+    else if (T === "digits") prompt.append(tafi(q.item.t, "big"), el("div", { class: "ask" }, "Which vowel is on top, and which digit is underneath?"));
+    else if (T === "trace") prompt.append(el("div", { class: "word" }, VOWEL_SEGS[q.item.l] ? "vowel " + q.item.l : NUMERAL_SEGS[q.item.l] ? "numeral " + q.item.l : lab(q.item.l)), el("div", { class: "ask" }, "Draw it on Allon Tafi: tap the bars"));
+    else if (T === "build") prompt.append(el("div", { class: "word" }, lab(q.item.l) + `  (“${sayName(q.item.l)}”)`), el("div", { class: "ask" }, "Pick the vowel on top and the digit underneath"));
+    else if (T === "spell") prompt.append(el("div", { class: "word" }, q.item.l), q.item.m ? el("div", { class: "ask" }, "“" + q.item.m + "”: tap the Tafi letters in order") : el("div", { class: "ask" }, "Tap the Tafi letters in order"));
+    else prompt.append(tafi(q.item.t, "big" + (isLong(q.item.t) ? " long" : "")),
+      el("div", { class: "ask" }, T === "mean" ? "What does it mean?" : T === "type" ? (/^[0-9]+$/.test(q.item.l) ? "Type this number" : "Type it in Boko (q = ƙ, bh = ɓ, dh = ɗ, 'y = ƴ)") : "What is this?"));
     panel.append(prompt);
-    if (q.type === "type") {
-      const inp = el("input", { type: "text", autocomplete: "off", autocapitalize: "none", spellcheck: "false", inputmode: q.L.kind === "number" ? "numeric" : "text", "aria-label": "Your answer" });
+
+    if (T === "type") {
+      const inp = el("input", { type: "text", autocomplete: "off", autocapitalize: "none", spellcheck: "false", inputmode: /^[0-9]+$/.test(q.item.l) ? "numeric" : "text", "aria-label": "Your answer" });
       const go = el("button", { class: "primary" }, "Check");
-      const check = () => {
-        if (!inp.value.trim() || !nextBtn.classList.contains("hide")) return;
-        inp.disabled = true; go.disabled = true;
-        done(norm(inp.value) === norm(q.item.l));
-      };
+      const check = () => { if (!inp.value.trim() || answered) return; inp.disabled = true; go.disabled = true; done(norm(inp.value) === norm(q.item.l)); };
       go.addEventListener("click", check);
-      inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); nextBtn.classList.contains("hide") ? check() : next(); } });
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); answered ? next() : check(); } });
       panel.append(el("div", { class: "typein" }, inp, go));
       setTimeout(() => inp.focus(), 50);
+    } else if (T === "trace") {
+      const board = makeBoard({ interactive: true, cls: "big" });
+      panel.append(el("div", { class: "boardrow" }, board), el("div", { class: "btns", style: "justify-content:center" },
+        el("button", { class: "secondary", onclick: () => !answered && board.clear() }, "Clear"),
+        el("button", { class: "primary", onclick: () => done(uniq(board.get()) === segsOf(q.item.l)) }, "Check")));
+    } else if (T === "build") {
+      let top = 0, bot = 0;
+      const prev = makeBoard({ hook: false });
+      const tp = el("div", { class: "shapes" }), bp = el("div", { class: "shapes" });
+      const upd = () => { prev.set((top ? UPPER[top] : "") + (bot ? LOWER[bot] : "")); tp.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", String(k + 1 === top))); bp.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", String(k + 1 === bot))); };
+      for (let d = 1; d <= 6; d++) {
+        tp.append(el("button", { class: "shape", onclick: () => { if (!answered) { top = d; upd(); } } }, cellSVG(topShape(d)), el("span", { class: "k" }, VOWELS[d - 1])));
+        bp.append(el("button", { class: "shape", onclick: () => { if (!answered) { bot = d; upd(); } } }, cellSVG(botShape(d)), el("span", { class: "k" }, String(d))));
+      }
+      const [r, c] = posOf(q.item.l);
+      panel.append(el("div", { class: "boardrow" }, prev), el("div", { class: "lbl top-c" }, "Top: vowel"), tp, el("div", { class: "lbl bot-c" }, "Bottom: digit"), bp,
+        el("button", { class: "primary", style: "width:100%", onclick: () => { if (top && bot) done(top === c && bot === r); } }, "Check"));
+      upd();
+    } else if (T === "spell") {
+      const want = tokens(q.item.t);
+      const extra = shuffle(["b","d","k","m","s","t","a","e","i","o","u","sh","ts","r","n"].filter(x => !want.includes(x))).slice(0, 2);
+      const built = el("div", { class: "built", lang: "ha" });
+      let got = [];
+      const tiles = el("div", { class: "tiles" });
+      const refresh = () => { built.textContent = got.map(g => g.t).join(""); };
+      shuffle(want.concat(extra)).forEach(t => { const b = el("button", { class: "tile", lang: "ha" }, t); b.addEventListener("click", () => { if (answered) return; got.push({ t, b }); b.disabled = true; refresh(); }); tiles.append(b); });
+      panel.append(built, tiles, el("div", { class: "btns", style: "justify-content:center" },
+        el("button", { class: "secondary", onclick: () => { if (answered) return; const g = got.pop(); if (g) { g.b.disabled = false; refresh(); } } }, "⌫ Undo"),
+        el("button", { class: "primary", onclick: () => { if (got.length) done(got.map(g => g.t).join("") === want.join("")); } }, "Check")));
     } else {
       const opts = el("div", { class: "opts" });
       for (const o of q.options) {
-        const b = el("button", { class: "opt" + (q.type === "l2t" ? " tf" : ""), lang: q.type === "l2t" ? "ha" : null }, o);
+        const b = el("button", { class: "opt" + (T === "l2t" ? " tf" : ""), lang: T === "l2t" ? "ha" : null }, o);
         b.addEventListener("click", () => {
-          if (opts.dataset.done) return; opts.dataset.done = "1";
+          if (answered) return;
           const ok = o === q.answer;
           b.classList.add(ok ? "right" : "wrong");
           if (!ok) [...opts.children].forEach(x => { if (x.textContent === q.answer) x.classList.add("right"); });
-          done(ok);
+          done(ok, T === "digits" && ok);
         });
         opts.append(b);
       }
@@ -527,55 +987,73 @@ function quiz(L, gen, back) {
     if (L.id && stars > (P.best[L.id] || 0)) { P.best[L.id] = stars; save(); }
     panel.replaceChildren(el("div", { class: "result" },
       el("div", { class: "score" }, `${score} / ${qs.length}`), starsEl(stars),
-      el("p", { class: "muted", style: "margin-top:8px" }, stars === 3 ? "Excellent! Madalla!" : stars >= 1 ? "Well done. Try again for more stars." : "Keep going. Look at the flashcards, then try again.")));
+      el("p", { class: "muted", style: "margin-top:8px" }, stars === 3 ? "Excellent! Madalla!" : stars >= 1 ? "Well done. Try again for more stars." : "Keep going. Look at the cards and flashcards, then try again.")));
     if (wrongs.length) {
-      const list = el("div", { class: "cards" + (["word", "sentence"].includes(L.kind) || L.kind === "mixed" ? " wide" : "") });
-      for (const q of wrongs) list.append(el("div", { class: "card" }, tafi(q.item.t, "g"), el("div", { class: "l" }, q.item.label)));
+      const list = el("div", { class: "cards wide" });
+      for (const q of wrongs) list.append(el("div", { class: "card", style: "cursor:default" }, tafi(q.item.t, "g"), el("div", { class: "l" }, q.item.label)));
       panel.append(el("h3", {}, "Look at these again"), list);
     }
+    const nextL = LESSONS[LESSONS.indexOf(L) + 1];
     panel.append(el("div", { class: "btns" },
       el("button", { class: "primary", onclick: () => quiz(L, gen, back) }, "Try again"),
+      nextL && L.id && stars >= 1 ? el("button", { class: "secondary", onclick: () => openLesson(nextL) }, "Next lesson →") : null,
       el("button", { class: "secondary", onclick: () => { tab = "lessons"; render(); } }, "All lessons")));
   }
   ask();
 }
 
-/* ------------------------------------------------------------ chart */
+/* ============================================================ speed round */
+function speedRound() {
+  const pool = ["vowels", "cons1", "cons2", "special", "numbers"].flatMap(id => byId[id].items.map(item => ({ L: byId[id], item })));
+  let score = 0, left = 60, timer = null;
+  const panel = el("div", { class: "panel" });
+  $view.replaceChildren(el("button", { class: "link", onclick: () => { clearInterval(timer); openLesson(byId.speed); } }, "← Speed round"), panel);
+  const clock = el("span", { class: "timer" }, "60");
+  const sc = el("span", { style: "font-weight:800" }, "0");
+  const prompt = el("div", { class: "prompt" }), opts = el("div", { class: "opts" });
+  panel.append(el("div", { class: "qhead" }, el("span", {}, "Time ", clock), el("span", {}, "Score ", sc)), prompt, opts);
+  const nextQ = () => {
+    const { L, item } = pick(pool), q = oneQuestion(L, item, "t2l");
+    prompt.replaceChildren(tafi(item.t, "big"));
+    opts.replaceChildren(...q.options.map(o => el("button", { class: "opt", onclick: e => {
+      const ok = o === q.answer; e.currentTarget.classList.add(ok ? "right" : "wrong");
+      if (ok) { score++; sc.textContent = score; } mark(L, item, ok);
+      setTimeout(() => left > 0 && nextQ(), ok ? 180 : 600);
+    } }, o)));
+  };
+  timer = setInterval(() => {
+    left--; clock.textContent = left;
+    if (left <= 0) {
+      clearInterval(timer);
+      const stars = score >= 20 ? 3 : score >= 14 ? 2 : score >= 8 ? 1 : 0;
+      if (stars > (P.best.speed || 0)) P.best.speed = stars;
+      const best = score > (P.speed || 0); if (best) P.speed = score; save();
+      panel.replaceChildren(el("div", { class: "result" }, el("div", { class: "score" }, String(score)), el("div", { class: "muted" }, "letters in 60 seconds"), starsEl(stars),
+        el("p", { class: "muted", style: "margin-top:8px" }, best ? "New best score!" : `Your best: ${P.speed}`)),
+        el("div", { class: "btns" }, el("button", { class: "primary", onclick: speedRound }, "Play again"), el("button", { class: "secondary", onclick: () => { tab = "lessons"; render(); } }, "All lessons")));
+    }
+  }, 1000);
+  nextQ();
+}
+
+/* ============================================================ chart */
 function renderChart() {
   const p = el("div", { class: "panel" }, el("h2", {}, "The Tafi chart"),
-    el("p", { class: "small muted" }, "Column = top digit, row = bottom digit. Tap any letter to see how it is built."));
-  const table = el("table", { class: "grid6" });
-  const head = el("tr", {}, el("th", {}, ""));
-  for (let c = 1; c <= 6; c++) head.append(el("th", { class: "top" }, "top " + c));
-  table.append(head);
-  const detail = el("div", { class: "builder", style: "margin-top:12px" });
-  for (let r = 1; r <= 6; r++) {
-    const tr = el("tr", {}, el("th", { class: "bottom" }, "bottom " + r));
-    for (let c = 1; c <= 6; c++) {
-      const l = GRID[r - 1][c - 1];
-      if (!l) { tr.append(el("td", { class: "empty" })); continue; }
-      const td = el("td", { style: "cursor:pointer", onclick: () => {
-        detail.replaceChildren(svgShape(c, r), el("div", {}, tafi(l, "tafi"), el("div", { style: "font-weight:700;font-size:1.2rem" }, lab(l)), el("div", { class: "muted small" }, `top ${c} · bottom ${r}`)));
-        detail.querySelector(".tafi").style.fontSize = "56px";
-      } }, tafi(l, "g"), el("div", { class: "l" }, lab(l).replace(/ \(.*\)/, "")));
-      tr.append(td);
-    }
-    table.append(tr);
-  }
-  p.append(table, detail);
+    el("p", { class: "small muted" }, "Vowel on top (columns), digit underneath (rows). Tap any letter to watch it traced."));
+  p.append(mapTable((r, c) => showLetter(GRID[r - 1][c - 1])));
   $view.append(p);
-  const sect = (title, items) => {
+  const sect = (title, items, tap) => {
     const cards = el("div", { class: "cards" });
-    for (const [t, l] of items) cards.append(el("div", { class: "card" }, tafi(t, "g"), el("div", { class: "l" }, l)));
-    $view.append(el("div", { class: "panel" }, el("h3", { style: "margin-top:0" }, title), cards));
+    for (const [t, l] of items) cards.append(el("button", { class: "card", onclick: () => tap ? tap(t) : null }, tafi(t, "g"), el("div", { class: "l" }, l)));
+    $view.append(el("div", { class: "panel" }, el("h3", {}, title), cards));
   };
-  sect("Vowels", [["a","a"],["e","e"],["i","i"],["o","o"],["u","u"],["x","x"],["ẹ","ẹ"],["ị","ị"],["ọ","ọ"],["ụ","ụ"]]);
-  sect("Numbers", "0123456789".split("").map(d => [d, d]));
+  sect("Vowels", [["a","a"],["e","e"],["i","i"],["o","o"],["u","u"],["x","x"],["ẹ","ẹ"],["ị","ị"],["ọ","ọ"],["ụ","ụ"]], t => segsOf(t) && showLetter(t));
+  sect("Numbers", "0123456789".split("").map(d => [d, d]), t => showLetter(t));
   sect("Signs", byId.signs.items.map(x => [x.t, x.label]));
   sect("Tone marks", byId.tones.items.map(x => [x.t, x.label]));
 }
 
-/* ------------------------------------------------------------ write */
+/* ============================================================ write */
 function renderWrite() {
   let draft = "";
   try { draft = localStorage.getItem(KEY + "-draft") || ""; } catch (e) {}
@@ -584,46 +1062,43 @@ function renderWrite() {
   const live = el("div", { class: "live", lang: "ha" });
   const upd = () => { live.textContent = ta.value; try { localStorage.setItem(KEY + "-draft", ta.value); } catch (e) {} };
   ta.addEventListener("input", upd);
+  const insert = s => { const a = ta.selectionStart ?? ta.value.length, b = ta.selectionEnd ?? ta.value.length; ta.value = ta.value.slice(0, a) + s + ta.value.slice(b); ta.selectionStart = ta.selectionEnd = a + s.length; upd(); };
+  const pal = el("div", { class: "palette" });
+  [..."aeiou", ...GRID.flat().filter(l => l && !/^[IUX]$/.test(l) && l !== "A"), " ", ".", ",", "?", "!"].forEach(l =>
+    pal.append(el("button", { onclick: () => insert(l), "aria-label": l === " " ? "space" : l }, l === " " ? "␣" : l, el("small", {}, l === " " ? "space" : (BOKO[l] || l)))));
+  pal.append(el("button", { onclick: () => { ta.value = ta.value.slice(0, -1); upd(); }, "aria-label": "delete" }, "⌫", el("small", {}, "delete")));
   $view.append(el("div", { class: "panel" }, el("h2", {}, "Write"),
-    el("p", { class: "small muted", html: "Type Hausa in Boko and watch it appear in Tafi. Use <b>q</b> for ƙ, <b>bh</b> for ɓ, <b>dh</b> for ɗ and <b>'y</b> for ƴ." }),
-    ta, live,
+    el("p", { class: "small muted", html: "Type Hausa in Boko, or tap the Tafi letters below. Use <b>q</b> for ƙ, <b>bh</b> for ɓ, <b>dh</b> for ɗ and <b>'y</b> for ƴ." }),
+    ta, live, pal,
     el("p", { class: "small", style: "margin-top:12px" }, "Want to send it on WhatsApp? ", el("a", { href: "./" }, "Open the image maker"))));
-  const ideas = ["Write your name.", "Write today's date: 9 . 12 . 2026", "Write three things in your room.", "Greet a friend and ask how they are.", "Write what you ate today.", "Count from ɗaya to goma."];
-  const list = el("ul", { style: "margin:0;padding-left:20px" });
+  const ideas = ["Write your name.", "Write today's date: 9 . 12 . 2026", "Write three things in your room.", "Greet a friend and ask how they are.", "Write what you ate today.", "Count from dhaya to goma."];
+  const list = el("ul", { class: "clean" });
   ideas.forEach(x => list.append(el("li", {}, x)));
-  $view.append(el("div", { class: "panel" }, el("h3", { style: "margin-top:0" }, "Daily writing ideas"), list));
+  $view.append(el("div", { class: "panel" }, el("h3", {}, "Daily writing ideas"), list));
   upd();
 }
 
-/* ------------------------------------------------------------ review */
+/* ============================================================ review */
 function renderReview() {
   const weak = [];
   for (const [k, s] of Object.entries(P.stats)) {
-    const [id, l] = [k.slice(0, k.indexOf("|")), k.slice(k.indexOf("|") + 1)];
+    const id = k.slice(0, k.indexOf("|")), l = k.slice(k.indexOf("|") + 1);
     const L = byId[id]; if (!L) continue;
     const item = L.items.find(x => x.l === l); if (!item) continue;
     if (s.w > 0) weak.push({ L, item, score: s.w * 2 - s.r });
   }
   weak.sort((a, b) => b.score - a.score);
   const p = el("div", { class: "panel" }, el("h2", {}, "Review"));
-  if (!weak.length) {
-    p.append(el("p", { class: "muted" }, "Nothing to review yet. Letters and words you get wrong in quizzes will collect here, so you can practise them again."));
-    $view.append(p); return;
-  }
+  if (!weak.length) { p.append(el("p", { class: "muted" }, "Nothing to review yet. Letters and words you get wrong in quizzes will collect here, so you can practise them again.")); $view.append(p); return; }
   const top = weak.slice(0, 12);
   p.append(el("p", { class: "muted small" }, "These are the ones you have missed most. A quick quiz brings them back until they stick."));
   const cards = el("div", { class: "cards wide" });
-  for (const w of top) cards.append(el("div", { class: "card" }, tafi(w.item.t, "g"), el("div", { class: "l" }, w.item.label)));
-  const R = { id: null, title: "Review", kind: "mixed", items: [], q: [], n: Math.min(10, Math.max(5, top.length)) };
-  p.append(el("div", { class: "btns" }, el("button", { class: "primary", onclick: () => reviewQuiz(top, R) }, "Practise these")), cards,
+  for (const w of top) cards.append(el("button", { class: "card", onclick: () => segsOf(w.item.l) && w.item.l.length <= 2 ? showLetter(w.item.l) : bigCard(w.item) }, tafi(w.item.t, "g"), el("div", { class: "l" }, w.item.label)));
+  const n = Math.min(10, Math.max(5, top.length));
+  const gen = () => { const qs = []; for (let k = 0; k < n; k++) { const w = top[k % top.length]; const types = w.L.q.filter(t => t !== "typenum" && canAsk(w.item, t)); qs.push(oneQuestion(w.L, w.item, types.length ? pick(types) : "t2l")); } return shuffle(qs); };
+  p.append(el("div", { class: "btns" }, el("button", { class: "primary", onclick: () => quiz({ id: null, title: "Review", kind: "mixed", items: [], q: [], n }, gen, () => { tab = "review"; render(); }) }, "Practise these")), cards,
     el("div", { class: "btns" }, el("button", { class: "link", onclick: () => { if (confirm("Clear your review list?")) { P.stats = {}; save(); render(); } } }, "Clear review list")));
   $view.append(p);
-}
-function reviewQuiz(top, R) {
-  // Build a pseudo-lesson whose questions come from the weak items of each original lesson.
-  const qs = [];
-  for (let k = 0; k < R.n; k++) { const w = top[k % top.length]; qs.push(oneQuestion(w.L, w.item, pick(w.L.q.filter(t => t !== "typenum").concat(w.L.q.includes("typenum") ? ["t2l"] : [])))); }
-  quiz({ ...R, n: qs.length }, () => shuffle(qs), () => { tab = "review"; render(); });
 }
 
 render();
