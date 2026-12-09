@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Show in Tafi</title>
+<meta name="description" content="A bookmark for Chrome and Edge that shows any web page in the Tafi script.">
+<style>
+@font-face { font-family: "TafiWeb"; src: url("Tafi.ttf") format("truetype"); }
+:root { --bg: #f3f5f2; --surface: #fff; --fg: #141a16; --muted: #5b665e; --line: #d5ddd7; --accent: #007a4a; --accent-ink: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0f1411; --surface: #182019; --fg: #e8eee9; --muted: #9aa79e; --line: #2c372f; --accent: #2fb57a; --accent-ink: #06130c; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0f1411; --surface: #182019; --fg: #e8eee9; --muted: #9aa79e; --line: #2c372f; --accent: #2fb57a; --accent-ink: #06130c; color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 "Segoe UI", system-ui, sans-serif; }
+.wrap { max-width: 640px; margin: 0 auto; padding: 24px 16px 56px; }
+h1 { margin: 0 0 4px; font-size: 1.5rem; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 16px 0; }
+.mark { font-family: "TafiWeb"; font-feature-settings: "liga" 1, "calt" 1; font-size: 34px; color: var(--accent); }
+a.bm { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 700; text-decoration: none; padding: 12px 18px; border-radius: 10px; cursor: grab; }
+ol { padding-left: 22px; margin: 8px 0; } li { margin: 6px 0; }
+.muted { color: var(--muted); font-size: 0.92rem; }
+kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; font-size: 0.9em; }
+a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mark" aria-hidden="true">tafi</div>
+  <h1>Show in Tafi</h1>
+  <p class="muted">A bookmark for Chrome or Edge on a computer. Click it on any web page and the text turns into Tafi. Click it again to switch back.</p>
+
+  <div class="panel">
+    <p><a class="bm" id="bm" href="#">Show in Tafi</a></p>
+    <ol>
+      <li>Show the bookmarks bar: press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd>.</li>
+      <li><b>Drag</b> the green button above onto the bookmarks bar. (Don't click it here; drag it.)</li>
+      <li>Open a Hausa page, for example <a href="https://www.bbc.com/hausa" target="_blank" rel="noopener">BBC Hausa</a>, and click <b>Show in Tafi</b> in the bookmarks bar.</li>
+    </ol>
+  </div>
+
+  <div class="panel">
+    <b>Good to know</b>
+    <ul class="muted">
+      <li>Hausa pages read as real Tafi. English pages also change, but the words are English spelled in Tafi letters.</li>
+      <li>ƙ ɓ ɗ ƴ on Hausa websites show as their Tafi letters.</li>
+      <li>A few websites block outside fonts. If nothing changes, the page still works with the Tafi font installed on the computer (it comes with the Keyman keyboard).</li>
+      <li>Reloading the page also switches it back.</li>
+    </ul>
+  </div>
+  <p class="muted"><a href="./">Image maker</a> · <a href="learn.html">Koyon Tafi lessons</a></p>
+</div>
+<script>
+// The bookmark adds (or removes) one style tag. It loads the font from this site,
+// and falls back to a Tafi font installed on the computer.
+const fontUrl = new URL("Tafi.ttf", location.href).href;
+const code = `(()=>{const id='tafi-view';const o=document.getElementById(id);if(o){o.remove();return}` +
+  `const s=document.createElement('style');s.id=id;` +
+  `s.textContent="@font-face{font-family:'TafiWeb';src:url('${fontUrl}') format('truetype')}` +
+  `body *:not(i):not([class*=icon]):not(svg):not(svg *){font-family:'TafiWeb','Tafi',monospace!important;font-feature-settings:'liga' 1,'calt' 1!important}";` +
+  `document.documentElement.appendChild(s)})()`;
+const bm = document.getElementById("bm");
+bm.href = "javascript:" + encodeURIComponent(code);
+bm.addEventListener("click", e => { e.preventDefault(); alert("Drag this button to your bookmarks bar instead of clicking it."); });
+</script>
+</body>
+</html>
