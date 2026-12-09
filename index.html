@@ -1,0 +1,273 @@
+<title>Tafi Image Maker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow column; write -> live Tafi -> card style -> picture + share. */
+@font-face { font-family: "Tafi"; src: url(data:font/ttf;base64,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ACYAJQAAAAcABQISAAD//wBaAAABuAKoACYAJQAAAAcAEAISAAD//wBaAAABuAKoACYAOwAAAAcAIQISAAD//wBaAAABuAKoACYAOwAAAAcABQISAAD//wBaAAABuAKoACYAOwAAAAcAEAISAAD//wBaAAABuAKoACYAagAAAAcAIQISAAD//wBaAAABuAKoACYAagAAAAcABQISAAD//wBaAAABuAKoACYAagAAAAcAEAISAAD//wBaAAABuAKZACYABAAAAAcALQISAAD//wBaAAABuAKZACYAGAAAAAcALQISAAD//wBaAAABuAJOACYAGAAAAAcAFwISAAD//wBaAAABuAKoACYAGAAAAAcADwISAAD//wBaAAABuAKZACYAJQAAAAcALQISAAD//wBaAAABuAKZACYAOwAAAAcALQISAAD//wBaAAABuAKZACYAagAAAAcALQISAAD//wBaAAABuAKoACYABAAAAAcADwISAAD//wBaAAABuAKoACYAJQAAAAcADwISAAD//wBaAAABuAKoACYAOwAAAAcADwISAAD//wBaAAABuAKoACYAagAAAAcADwISAAD//wBaAAABuAJOACYABAAAAAcAFwISAAD//wBaAAABuAJOACYAOwAAAAcAFwISAAAAAwCTAAABfgDIAAMABwALAAAzNTMVMzUzFSc1MxWTUEtQ61BQUFBQeFBQAAABAFoAAAG4AV4ABwAAMxEhESMRIxFaAV485gFe/qIBIv7eAAACAFoAAAG4ArwABwALAAAzESEVIREhEScRIxFaAV7+3gEiPOYCvDz+/P6EPAEE/vwAAAMAggAAAZABcgAHAAsADwAAEzUhFSE1MzUDNTMVMzUzFYIBDv7y3MtQS1ABQDLcMnj+wFBQUFAAAgDIAa4BSgK8AAMABwAAExEzETMRMxHIMh4yAa4BDv7yAQ7+8gABAJYBrgF8ArwABwAAExEzFTM1MxGWMoIyAa4BDtzc/vIAAQCWAa4BfAK8AAcAABMRMxEjNSMVluYyggGuAQ7+8tzcAAEAlgGuAXwCvAAFAAATETMVMxWWMrQBrgEO3DIAAAIAWgAAAbgCvAAHAAsAABM1IREhESEZAiMRWgFe/qIBIuYCgDz9RAF8AQT9vAEE/vwAAgBaAAABuAK8AAcACwAAMxEzETMRMxEnESMRWjzmPDzmArz+wAFA/UQ8AQT+/AAAAQBaAAABuAK8AAsAABMRMxEzETMRITUhEVo85jz+ogEiAUABfP7AAUD9RDwBBAAAAQBaAAABuAK8AAkAACERIxEjETMRIREBfOY8PAEiAUD+wAK8/sD+hAAAAQBaAAABuAK8AAsAABM1IREjESMRIxEhEVoBXjzmPAEiAoA8/UQBQP7AAXwBBAAAAQBaAAABuAFeAAcAADMRMxEzETMRWjzmPAFe/t4BIv6iAAIAWgAAAbgBXgADAAcAADMRMxEzETMRWjzmPAFe/qIBXv6iAAIAWgAAAbgCvAAHAAsAACERIxEjESERATUhFQF85jwBXv6iAV4BQP7AAXz+hAKAPDwAAQBaAAABuAK8AAsAACERIxEjETMRMxEzEQF85jw85jwBQP7AArz+wAFA/UQAAAMAWgAAAbgCvAADAAcACwAAMxEhEScRIxETESMRWgFePObm5gK8/UQ8AQT+/AFAAQT+/AACAFoAAAG4AV4AAwAHAAAzNSEVATUhFVoBXv6iAV48PAEiPDwAAAEAWgAAAbgCvAALAAATNSERITUhESE1IRFaAV7+ogEi/t4BIgKAPP1EPAEEPAEEAAEAWgAAAbgCvAALAAAzESEVIREhFSERIRVaAV7+3gEi/t4BIgK8PP78PP78PAACAFoAAAG4ArwABwALAAAhESMRIxEhEQEzESMBfOY8AV7+3ubmAUD+wAK8/UQBfAEEAAAAEADGAAEAAAAAAAAAUgAAAAEAAAAAAAEABABSAAEAAAAAAAIABwBWAAEAAAAAAAMAEABdAAEAAAAAAAQADABtAAEAAAAAAAUACwB5AAEAAAAAAAYADACEAAEAAAAAAAoAagCQAAMAAQQJAAAApAD6AAMAAQQJAAEACAGeAAMAAQQJAAIADgGmAAMAAQQJAAMAIAG0AAMAAQQJAAQAGAHUAAMAAQQJAAUAFgHsAAMAAQQJAAYAGAICAAMAAQQJAAoA1AIaVGFmaSBzY3JpcHQgYnkgTXVzYSBELiBBYmR1bGxhaGkuIEZvbnQgZHJhd24gZnJvbSB0aGUgc2NyaXB0J3MgY29uc3RydWN0aW9uIHJ1bGVzLlRhZmlSZWd1bGFyVGFmaS1SZWd1bGFyLTAuMVRhZmkgUmVndWxhclZlcnNpb24gMC4xVGFmaS1SZWd1bGFyRHJhd3MgSGF1c2EgKE1PUEFOTEEgTGF0aW4gc3BlbGxpbmcpIGFzIFRhZmkuIERpZ3JhcGhzIHNoIHRzIGRoIGJoIGdiIGtwIGdoIG5oICd5ICd3IGpvaW4gaW50byBvbmUgbGV0dGVyLgBUAGEAZgBpACAAcwBjAHIAaQBwAHQAIABiAHkAIABNAHUAcwBhACAARAAuACAAQQBiAGQAdQBsAGwAYQBoAGkALgAgAEYAbwBuAHQAIABkAHIAYQB3AG4AIABmAHIAbwBtACAAdABoAGUAIABzAGMAcgBpAHAAdAAnAHMAIABjAG8AbgBzAHQAcgB1AGMAdABpAG8AbgAgAHIAdQBsAGUAcwAuAFQAYQBmAGkAUgBlAGcAdQBsAGEAcgBUAGEAZgBpAC0AUgBlAGcAdQBsAGEAcgAtADAALgAxAFQAYQBmAGkAIABSAGUAZwB1AGwAYQByAFYAZQByAHMAaQBvAG4AIAAwAC4AMQBUAGEAZgBpAC0AUgBlAGcAdQBsAGEAcgBEAHIAYQB3AHMAIABIAGEAdQBzAGEAIAAoAE0ATwBQAEEATgBMAEEAIABMAGEAdABpAG4AIABzAHAAZQBsAGwAaQBuAGcAKQAgAGEAcwAgAFQAYQBmAGkALgAgAEQAaQBnAHIAYQBwAGgAcwAgAHMAaAAgAHQAcwAgAGQAaAAgAGIAaAAgAGcAYgAgAGsAcAAgAGcAaAAgAG4AaAAgACcAeQAgACcAdwAgAGoAbwBpAG4AIABpAG4AdABvACAAbwBuAGUAIABsAGUAdAB0AGUAcgAuAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAdQAAACwAOAA7AEQBAgEDAQQARQEFAF4AYAA+AEAARgEGAQcAHQAPAEcBCAC4AQkBCgBIAQsAswAgAAQASQBKAQwBDQEOACEASwAQAEwBDwBNAE4BEABPAB8AUAERAPAAUQESARMBFAEVARYBFwEYARkBGgEbARwAUgEdAFMACwAMAR4BHwEgASEBIgEjASQBJQEmAScBKAEpASoBKwEsAS0BLgEvATABMQEyATMBNAE1ATYBNwE4ATkAEQAOAFQAIgAFALQAtQC2AFUAVgE6AAMAVwE7AFgBPABZAFoBPQBbAFwBPgBdAT8BQAlhY3V0ZWNvbWIEYWxpZgphcG9zdHJvcGhlAmJoCWNhcm9uY29tYg5jaXJjdW1mbGV4Y29tYgJkaAxkb3RiZWxvd2NvbWIHZG90Y29tYgVlX2RvdAJnYgJnaAlncmF2ZWNvbWIFaV9kb3QCa3AKbWFjcm9uY29tYgJuaARudW0wBG51bTEEbnVtMgRudW0zBG51bTQEbnVtNQRudW02BG51bTcEbnVtOARudW05BW9fZG90B3BjXzAwRTAHcGNfMDBFMQdwY18wMEUyB3BjXzAwRTgHcGNfMDBFOQdwY18wMEVBB3BjXzAwRUMHcGNfMDBFRAdwY18wMEVFB3BjXzAwRjIHcGNfMDBGMwdwY18wMEY0B3BjXzAwRjkHcGNfMDBGQQdwY18wMEZCB3BjXzAxMDEHcGNfMDExMwdwY18wMTE3B3BjXzAxMUIHcGNfMDEyQgdwY18wMTREB3BjXzAxNkIHcGNfMDFDRQdwY18wMUQwB3BjXzAxRDIHcGNfMDFENAdwY18wMjI3B3BjXzAyMkYCc2gCdHMFdV9kb3QCd3cCeXkDendqBHp3bmoAAAABAAAADgAcAAoAAQAmAAJERkxUACpsYXRuACoAA2NhbHQAIGxpZ2EAIHJsaWcAIAAEAAAAAQAeAAoAAAAAAAEAAAAA//8AAwAAAAEAAgABAFIADABGAB4AIgAmAEwAKgAuADIANgA6AD4AQgABAFAAAQBSAAEAVAABAFYAAQBYAAEAWgABAFwAAQBeAAEAYAABAGIAAgBkAGoAAgBqAHAAAQAMAAcACAATABgAHgAlACgALwA7AGUAaABqAAkAAgAjABQAAgAjABkAAgAWACYAAgAWACkAAgA9ADAAAgAjADwAAgAWAGYAAgAjAGkAAgBlAGsAAgAWAHEAAgBwAG4AAgBtAB8AAgAIACAAAgAj) format("truetype"); font-display: block; }
+:root {
+  --bg: #f3f5f2;
+  --surface: #ffffff;
+  --fg: #141a16;
+  --muted: #5b665e;
+  --line: #d5ddd7;
+  --accent: #007a4a;
+  --accent-ink: #ffffff;
+  --focus: #0a5cff;
+  --display: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --tafi: "Tafi", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1411; --surface: #182019; --fg: #e8eee9; --muted: #9aa79e; --line: #2c372f;
+  --accent: #2fb57a; --accent-ink: #06130c; --focus: #7aa7ff; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f1411; --surface: #182019; --fg: #e8eee9; --muted: #9aa79e; --line: #2c372f;
+  --accent: #2fb57a; --accent-ink: #06130c; --focus: #7aa7ff; color-scheme: dark; }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 640px; margin: 0 auto; padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 18px; }
+header { display: grid; gap: 2px; }
+.mark { font-family: var(--tafi); font-size: 40px; line-height: 1.2; color: var(--accent); }
+h1 { font-family: var(--display); font-size: 1.5rem; margin: 0; text-wrap: balance; }
+.lede { color: var(--muted); margin: 0; max-width: 60ch; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
+label, .label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+textarea { width: 100%; box-sizing: border-box; min-height: 92px; resize: vertical; font: inherit; font-size: 16px;
+  color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+.live { font-family: var(--tafi); font-size: 34px; line-height: 1.55; overflow-wrap: anywhere; min-height: 1.5em; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+.swatch { border: 2px solid var(--line); border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 0.85rem; cursor: pointer;
+  display: flex; align-items: center; gap: 8px; background: var(--bg); color: var(--fg); }
+.swatch[aria-pressed="true"] { border-color: var(--accent); }
+.chip { width: 22px; height: 22px; border-radius: 4px; display: grid; place-items: center; font-family: var(--tafi); font-size: 14px; line-height: 1; }
+input[type="range"] { flex: 1; min-width: 120px; accent-color: var(--accent); }
+.check { display: flex; gap: 8px; align-items: center; font-size: 0.9rem; }
+.picture img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); display: block; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+button.primary, button.secondary { font: inherit; font-weight: 600; border-radius: 10px; padding: 12px 16px; cursor: pointer; border: 1px solid transparent; }
+button.primary { background: var(--accent); color: var(--accent-ink); flex: 1 1 200px; }
+button.secondary { background: transparent; color: var(--fg); border-color: var(--line); }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.status { font-size: 0.9rem; color: var(--muted); min-height: 1.4em; margin: 0; }
+.hint { font-size: 0.85rem; color: var(--muted); margin: 0; }
+code { font-size: 0.9em; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="mark" aria-hidden="true">tafi</div>
+    <h1>Tafi Image Maker</h1>
+    <p class="lede">Type Hausa, see it in Tafi, and share it as a picture. WhatsApp can't show the Tafi font, but it shows pictures to everyone.</p>
+  </header>
+
+  <section class="panel">
+    <label for="text">Hausa (Boko spelling)</label>
+    <textarea id="text" spellcheck="false" autocapitalize="sentences">Na dhawki alqawari ga Nijeriya qassa ta.</textarea>
+    <p class="hint">Write <code>sh ts dh bh 'y 'w</code> as two letters and they join into one Tafi letter. <code>q</code> is ƙ.</p>
+    <div class="label">In Tafi</div>
+    <div class="live" id="live" lang="ha"></div>
+  </section>
+
+  <section class="panel">
+    <div class="label">Card style</div>
+    <div class="swatches" id="swatches"></div>
+    <div class="row">
+      <label for="size" style="text-transform:none;letter-spacing:0;font-size:0.9rem;font-weight:500;color:var(--fg)">Letter size</label>
+      <input type="range" id="size" min="48" max="140" step="4" value="88">
+    </div>
+    <label class="check" style="text-transform:none;letter-spacing:0;font-weight:500;color:var(--fg)">
+      <input type="checkbox" id="caption" checked> Show the Hausa text under the Tafi
+    </label>
+  </section>
+
+  <section class="panel picture">
+    <div class="label">Picture</div>
+    <img id="preview" alt="Your text written in Tafi">
+    <div class="actions">
+      <button class="primary" id="share">Share picture</button>
+      <button class="secondary" id="copy">Copy Hausa text</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+    <p class="hint" id="share-hint">Share picture opens your phone's share menu: pick WhatsApp. If it doesn't, press and hold the picture, then tap Share.</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  const STYLES = [
+    { id: "paper", name: "Paper", bg: "#ffffff", ink: "#111111", sub: "#5f6661" },
+    { id: "night", name: "Night", bg: "#111613", ink: "#f2f5f3", sub: "#9aa59e" },
+    { id: "green", name: "Green", bg: "#007a4a", ink: "#ffffff", sub: "#cfe9dc" },
+    { id: "sand",  name: "Sand",  bg: "#e9dcc3", ink: "#2b2116", sub: "#6e5f4b" },
+  ];
+  const $ = (id) => document.getElementById(id);
+  const text = $("text"), live = $("live"), size = $("size"), caption = $("caption"),
+        preview = $("preview"), status = $("status");
+  let style = STYLES[0];
+  let currentBlob = null;
+  let previewUrl = null;
+
+  // remembered draft and choices (per viewer only)
+  try {
+    const saved = JSON.parse(localStorage.getItem("tafi-image-maker") || "null");
+    if (saved) {
+      if (typeof saved.text === "string" && saved.text) text.value = saved.text;
+      if (saved.size) size.value = saved.size;
+      if (typeof saved.caption === "boolean") caption.checked = saved.caption;
+      style = STYLES.find((s) => s.id === saved.style) || style;
+    }
+  } catch (e) { /* storage unavailable */ }
+  function remember() {
+    try {
+      localStorage.setItem("tafi-image-maker", JSON.stringify(
+        { text: text.value, size: size.value, caption: caption.checked, style: style.id }));
+    } catch (e) { /* ignore */ }
+  }
+
+  // style buttons
+  const swatches = $("swatches");
+  STYLES.forEach((s) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "swatch";
+    b.setAttribute("aria-pressed", String(s === style));
+    const chip = document.createElement("span");
+    chip.className = "chip";
+    chip.style.background = s.bg;
+    chip.style.color = s.ink;
+    chip.style.border = "1px solid rgba(0,0,0,.15)";
+    chip.textContent = "b";
+    b.append(chip, document.createTextNode(s.name));
+    b.addEventListener("click", () => {
+      style = s;
+      swatches.querySelectorAll(".swatch").forEach((x) => x.setAttribute("aria-pressed", "false"));
+      b.setAttribute("aria-pressed", "true");
+      schedule();
+    });
+    swatches.append(b);
+  });
+
+  // wrap one paragraph into lines that fit `width` (keeps whole words; breaks very long words)
+  function wrap(ctx, para, width) {
+    const words = para.split(/\s+/).filter(Boolean);
+    const lines = [];
+    let line = "";
+    for (const w of words) {
+      const test = line ? line + " " + w : w;
+      if (ctx.measureText(test).width <= width || !line) {
+        if (!line && ctx.measureText(w).width > width) {
+          let part = "";
+          for (const ch of w) {
+            if (ctx.measureText(part + ch).width > width && part) { lines.push(part); part = ch; }
+            else part += ch;
+          }
+          line = part;
+        } else line = test;
+      } else { lines.push(line); line = w; }
+    }
+    if (line) lines.push(line);
+    return lines.length ? lines : [""];
+  }
+
+  function render() {
+    const value = text.value.trim() || " ";
+    live.textContent = value;
+    const W = 1080, pad = 84, fs = Number(size.value), lh = Math.round(fs * 1.55);
+    const capFs = 34, capLh = 46;
+    const measure = document.createElement("canvas").getContext("2d");
+    measure.font = fs + "px Tafi";
+    const tafiLines = value.split(/\n/).flatMap((p) => wrap(measure, p, W - 2 * pad));
+    measure.font = capFs + "px Inter, 'Segoe UI', system-ui, sans-serif";
+    const capLines = caption.checked ? value.split(/\n/).flatMap((p) => wrap(measure, p, W - 2 * pad)) : [];
+    const H = Math.max(560, pad * 2 + tafiLines.length * lh + (capLines.length ? 40 + capLines.length * capLh : 0) + 40);
+
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = style.bg; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = style.ink;
+    ctx.font = fs + "px Tafi";
+    ctx.textBaseline = "alphabetic";
+    let y = pad + Math.round(fs * 0.78);
+    for (const l of tafiLines) { ctx.fillText(l, pad, y); y += lh; }
+    if (capLines.length) {
+      y += 40 - lh + capLh;
+      ctx.fillStyle = style.sub;
+      ctx.font = capFs + "px Inter, 'Segoe UI', system-ui, sans-serif";
+      for (const l of capLines) { ctx.fillText(l, pad, y); y += capLh; }
+    }
+    // small wordmark
+    ctx.fillStyle = style.sub;
+    ctx.font = "34px Tafi";
+    const mark = "tafi";
+    ctx.fillText(mark, W - pad - ctx.measureText(mark).width, H - 36);
+
+    c.toBlob((blob) => {
+      if (!blob) return;
+      currentBlob = blob;
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = URL.createObjectURL(blob);
+      preview.src = previewUrl;
+    }, "image/png");
+  }
+
+  let timer = null;
+  function schedule() { clearTimeout(timer); timer = setTimeout(() => { render(); remember(); }, 120); }
+  text.addEventListener("input", schedule);
+  size.addEventListener("input", schedule);
+  caption.addEventListener("change", schedule);
+
+  // draw once the Tafi font is ready (canvas needs it loaded)
+  live.textContent = text.value;
+  const ready = document.fonts && document.fonts.load ? document.fonts.load("40px Tafi") : Promise.resolve();
+  ready.then(() => (document.fonts ? document.fonts.ready : null)).then(render, render);
+
+  // share / save
+  let downloads = null;
+  if (window.claude && typeof window.claude.use === "function") {
+    window.claude.use("downloads").then((d) => { downloads = d; }, () => { downloads = null; });
+  }
+  function fileName() {
+    const words = text.value.trim().split(/\s+/).slice(0, 3).join("-").replace(/[^A-Za-z0-9-]/g, "");
+    return "tafi-" + (words || "hoto") + ".png";
+  }
+  $("share").addEventListener("click", () => {
+    if (!currentBlob) { status.textContent = "The picture is still being drawn. Try again in a moment."; return; }
+    if (!downloads) {
+      // Outside Claude: use the browser's own share menu where it allows files.
+      const file = new File([currentBlob], fileName(), { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file] }).then(
+          () => { status.textContent = "Shared."; },
+          (e) => { status.textContent = e && e.name === "AbortError" ? "Not shared." : "Press and hold the picture above, then tap Share."; });
+      } else {
+        status.textContent = "Press and hold the picture above, then tap Share and pick WhatsApp.";
+      }
+      return;
+    }
+    status.textContent = "";
+    downloads.save({ filename: fileName(), data: currentBlob }).then(
+      (r) => { status.textContent = r && r.status === "delivered" ? "Sent." : "Picture ready. Pick WhatsApp to send it."; },
+      (err) => {
+        const code = err && err.code;
+        if (code === "declined") status.textContent = "Not shared.";
+        else if (code === "rate_limited") status.textContent = "A share menu is already open. Close it and try again.";
+        else if (code === "host_unavailable") status.textContent = "This app can't save files. Press and hold the picture to save it, or open this page in a browser.";
+        else status.textContent = "Sharing didn't work here. Press and hold the picture above to save or share it.";
+      });
+  });
+
+  $("copy").addEventListener("click", () => {
+    const t = text.value;
+    const done = () => { status.textContent = "Hausa text copied."; };
+    try {
+      navigator.clipboard.writeText(t).then(done, () => { text.select(); status.textContent = "Text selected. Use Copy from your phone's menu."; });
+    } catch (e) { text.select(); status.textContent = "Text selected. Use Copy from your phone's menu."; }
+  });
+})();
+</script>
