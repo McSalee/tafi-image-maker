@@ -10,7 +10,7 @@
 <style>
 /* Koyon Tafi. Dark charcoal + coral (Allon Tafi is a dark board traced in red).
    Tabs: Lessons | Chart | Write | Review. A lesson opens to its interactive tool, cards, flashcards and a quiz. */
-@font-face { font-family: "TafiL"; src: url(data:font/ttf;base64,AAEAAAALAIAAAwAwR1NVQgJSAI8AAB6QAAABEE9TLzJQbRqPAAABOAAAAGBjbWFwMUU2+QAAA3wAAAKCZ2x5ZpzmEA8AAAb0AAARJGhlYWQtvV4CAAAAvAAAADZoaGVhA+ABuQAAAPQAAAAkaG10eOcBHsgAAAGYAAAB4mxvY2EPFBNpAAAGAAAAAPRtYXhwAIUAJwAAARgAAAAgbmFtZQR6OuwAABgYAAADtHBvc3Rwq6zcAAAbzAAAAsIAAQAAAAEAAOG0GH9fDzz1AAMD6AAAAADnPsYsAAAAAOc/VOT+cP9WAbgCvAAAAAMAAgAAAAAAAAABAAADtv7UAAACEv5wAFoBuAABAAAAAAAAAAAAAAAAAAAAeAABAAAAeQAUAAUAEAAEAAIAAAAAAAAAAAAAAAAAAgABAAMCEAGQAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoAAAfwAAAAAAAAAAAAAAAFRBRkkAAAAgIB0DhP8GAGQDtgEsAAAAAAAAAAABXgK8AAAAIAACAhIAWgISAFoCEgBaAhIAWgISAFoAAP6OAhIAWgISAFoCEgBaAhIAWgISAHgCEgDrAhIAWgISAFoCEgBaAhIAWgISAIICEgBaAAD+egAA/noCEgBaAhIAWgISAFoCEgBaAhIAeAAA/s8AAP7KAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAAD+jgISAFoCEgBaAhIAggISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAAD+cAISAG4CEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgCCAhIAggISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAggISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgEsAAACEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoAAAAAAAAAAAAAAAIAAAADAAAAFAADAAEAAAAUAAQCbgAAAGQAQAAFACQAIgAvADkAPwBfAH0AoADXAOIA6gDuAPQA9wD7AQEBEwEXARsBKwFEAU0BawGBAYoBmQG0Ac4B0AHSAdQCJwIvAlMCVwK8AwIDBAMHAwwDIx5jHrkezR7lIA0gECAUIBkgHf//AAAAIAAnADAAOgBBAGEAoADXAOAA6ADsAPIA9wD5AQEBEwEXARsBKwFDAU0BawGBAYoBmAGzAc4B0AHSAdQCJwIvAlMCVwK8AwADBAMHAwwDIx5iHrgeyh7kIAwgECATIBggHP//AAAAAAAEAAAAAAAA/8r/Wv9j/17/Xf9a/yH/Vv9R/0D/Pf86/ysAAP8K/u3+i/6NAAAAAP6L/or+if6I/jb+L/25/cD9SwAA/Sz9E/0G/PYAAAAAAAAAAAAA4BcAAAAA4EgAAQBkAGgAAAB2AIAAvAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANoAAAAAAAAAAADUANYAAAAAAAAAAAAAAAAAAAAAAAAAxgAAAAAAAAAAAMIAxADGAMwAzgAAAM4A0AAAAAAAagAfAGMABwBBAEIAMQBgABUAJwBfABgAFAAUAC4AHgAlAGIABgAJABEAFgB1ACAAIQAmAAEAKgArAC0ALwAyAHIAQABhAGcAaABrAAIAcABxAAMAdAB2AA8ACgAQAAgAbwAEAAkAEQAWABsAIAAhACYAKAAqACsALQAvADIAPgBAAGEAZwBoAGsAbQBwAHEAcwB0AHYADQALAA4AMwAzAGEAYQB1AHUAJAAFABMAaQBpABwAHAApACkAPwA/AG4AbgB4AHcAJwAdAGYABwAAAAAAFAAuAEcAYQBwAH4AkACfALIAxwDUAN8A9wERASwBPQFPAWUBeQGNAa4BxQHbAfEB/gIKAhcCKAI3AkMCVgJwAoQCmAKuAsgC1QLoAwEDDQMfAy8DSANfA3gDjgOgA7kDxgPnBAAEFwQqBDYETwRnBHwElAStBMIE3AT1BQgFFwUxBUMFVAVgBWwFeAWEBZAFnAWoBbQFwAXMBdgF5AXwBfwGCAYUBiAGLAY4BkQGUAZcBmgGdAaABowGmAakBroGzAblBwMHFgcnBzkHSAdhB3kHkQeRB6YHvgfPB+EH7QgGCB0INwhKCGIIeQiSCJIIkgACAFoAAAG4ArwAAwAHAAAzESERJxEhEVoBXij+8gK8/UQoAmz9lAAAAgBaAAABuAK8AAcACwAAEzUhESE1IREBNSEVWgFe/qIBIv7eAV4CgDz+hDwBBP2APDwAAAIAWgAAAbgCvAAHAAsAABMRMxEzETMRATUhFVo85jz+ogFeAUABfP7AAUD+hP7APDwAAwBaAAABuAK8AAMABwALAAAzNSEVATUhFQE1IRVaAV7+ogFe/qIBXjw8AUA8PAFAPDwAAAEAWgAAAbgBXgAFAAAzETMRIRVaPAEiAV7+3jwAAAH+jgGu/2oCqAADAAABNzMH/o6WRpYBrvr6AAABAFoAAAG4ArwABwAAMxEzESEVIRFaPAEi/t4CvP7APP7AAAABAFoBkAG4ArwABQAAEzUhESM1WgFePAKAPP7U8AABAFoB4AGGArwACAAAEzUXNTMXIycVWjwK5kaqAeDcOTnco6MAAAEAWgAAAbgCvAAJAAAzESEVIREhFSERWgFe/t4BIv7eArw8/vw8/sAAAAEAeAAAAaQBXgADAAATMxMjeEbmRgFe/qIAAQDrAAABJwD6AAMAADM1MxXrPPr6AAEAWgAAAbgCvAALAAAhESMRIxEhFSERIREBfOY8AV7+3gEiAUD+wAK8PP78/oQAAAEAWgAAAbgCvAALAAAzASE1MwEzASEVIwFaAQD/ABgBAEb/AAEAGP8AAUA8AUD+wDz+wAABAFoAAAG4ArwACwAAIQEjNSEBMwEzFSEBAXL/ABgBAP8ARgEAGP8AAQABQDwBQP7APP7AAAABAFoAAAGQArwABwAAMxEhFSMRMxVaATb6+gK8PP28PAAAAQCCAAABuAK8AAcAABM1IREhNTMRggE2/sr6AoA8/UQ8AkQAAQBaAAABuAK8AAkAABM1IREhESMRIRFaAV7+3jwBIgKAPP6E/sABfAEEAAAC/noBrv9+AqgAAwAHAAABMxcHNzczB/56RjwjIzxGXwKonlxcnvoAAf56Aa7/fgKoAAcAAAE3FzcXIycH/npfIyNfRjw8Aa76XFz6np4AAAUAWgAAAbgB4AADAAcACwAPABMAADM1MxUzNTMVJTUzFTM1MxUlNTMVWlC+UP6iUL5Q/qJQUFBQUMhQUFBQyFBQAAMAWgAAAbgBBAADAAcACwAANzUhFQU1MxUzNTMVWgFe/qJQvlDIPDzIUFBQUAACAFoAAAG4ArwABQAJAAAzESERIRERMxEjWgFe/t7m5gK8/oT+wAF8AQQAAAIAWgAAAbgCvAAFAAkAADMRMxEhEScRIxFaPAEiPOYCvP7A/oQ8AQT+/AAAAQB4AAABpAFeAAMAADMTMwN45kbmAV7+ogAB/s//Vv8f/6YAAwAABTUzFf7PUKpQUAAB/soB9P8kAk4AAwAAATUzFf7KWgH0WloAAAEAWgAAAbgBXgAHAAAzESEVIRUhFVoBXv7eASIBXjzmPAABAFoAAAG4AV4ABQAAMxEhFSERWgFe/t4BXjz+3gABAFoAqgG4AOYAAwAANzUhFVoBXqo8PAACAFoAZAG4AUAAAwAHAAA3NSEVJTUhFVoBXv6iAV5kPDygPDwAAAMAWgAAAbgCCAAFAAkADQAANxEzESEVBTUzFTM1MxVaPAEi/qJQvlCqAV7+3jyqUFBQUAABAFoAAAG4ArwACQAAMxEzETMRMxEhEVo85jz+3gK8/sABQP6E/sAAAQBaAAABuAK8AAkAADMRMxEhFSERIRVaPAEi/t4BIgK8/sA8/vw8AAIAWgAAAbgCvAAFAAkAADMRIRUhEQM1IRVaAV7+3jwBXgF8PP7AAoA8PAAAAgBaAAABuAK8AAcACwAAEzUhESE1IREBNSEVWgFe/qIBIv7eAV4BQDz+hDwBBAFAPDwAAAH+jgGu/2oCqAADAAABMxcj/o5GlkYCqPoAAQBaAAABuAFeAAYAABM1IRUBIwFaAV7+6EYBGAEiPDz+3gEiAAABAFoAAAG4ArwACwAAEzUhESERIRUhESERWgFe/t4BIv6iASICgDz+hP78PAF8AQQAAAEAggCqAZAA5gADAAA3NSEVggEOqjw8AAEAWgAAAbgBXgAHAAATNSERITUhNVoBXv6iASIBIjz+ojzmAAEAWgAAAbgBXgAFAAATNSERIxFaAV48ASI8/qIBIgAAAgBaAAABuAK8AAcACwAAMxEhESERIRUBMxEjWgFe/t4BIv7e5uYCvP6E/vw8AXwBBAABAFoAAAG4ArwACwAAMxEzETMRMxEhESEVWjzmPP7eASICvP7AAUD+hP78PAAAAgBaAAABuAK8AAcACwAAMxEhFSERIRUBNSEVWgFe/t4BIv6iAV4BfDz+/DwCgDw8AAABAFoAAAG4ArwACQAAExEzESERITUhEVo8ASL+ogEiAUABfP7A/oQ8AQQAAAEAWgAAAbgBXgAGAAATNSEVIQEjWgFe/ugBGEYBIjw8/t4AAAEAWgAAAbgCvAALAAATESEVIREhESE1IRFaAV7+3gEi/qIBIgFAAXw8/vz+hDwBBAAAAf5wAmL/fgKZAAMAAAE1IRX+cAEOAmI3NwAEAG4APAGkAfQAAwAHAAsADwAANzcXBzc3FyMDMxcHMyc3M254I1VVI3hG8EZVI0YjVUY83ECcnEDcAbicQECcAAACAFoAAAG4ArwABwALAAATESERITUhETURIxFaAV7+ogEi5gFAAXz9RDwBBDwBBP78AAIAWgAAAbgCvAAFAAkAABMRMxEhFQE1IRVaPAEi/qIBXgFAAXz+wDz+wDw8AAACAFoAAAG4ArwAAwAHAAAzESERJxEjEVoBXjzmArz9RDwCRP28AAEAWgAAAJYCvAADAAAzETMRWjwCvP1EAAEAWgAAAbgCvAALAAATNSERIREhFSERIRFaAV7+3gEi/qIBIgKAPP6E/vw8AXwBBAAAAQBaAAABuAK8AAsAABM1IREhNSERITUhEVoBXv6iASL+3gEiAoA8/UQ8AQQ8AQQAAQBaAAABuAK8AAkAACERIREzETMRMxEBfP7ePOY8AUABfP7AAUD9RAAAAQBaAAABuAK8AAsAADM1IREhESEVIREhEVoBIv7eAV7+3gEiPAEEAXw8/vz+hAAAAgBaAAABuAK8AAcACwAAMxEhFSERIREnESMRWgFe/t4BIjzmArw8/vz+hDwBBP78AAABAFoAAAG4ArwACQAAEzUhESMRITUhEVoBXjz+3gEiAoA8/UQBQDwBBAADAFoAAAG4ArwAAwAHAAsAADMRIREnESMRExEjEVoBXjzm5uYCvP1EPAEE/vwBQAEE/vwAAgBaAAABuAK8AAcACwAAMzUhESERIREDESMRWgEi/t4BXjzmPAEEAXz9RAF8AQT+/AACAFoAAAG4AV4AAwAHAAAzESERJTM1I1oBXv7e5uYBXv6iPOYAAAEAWgAAAbgBXgAFAAAzNSERMxFaASI8PAEi/qIAAAMAWgAAAbgCvAADAAcACwAAMxEhEScRIxEDNSEVWgFePOY8AV4BfP6EPAEE/vwCRDw8AAABAIIAAAGQArwABQAAATMDEyMDAUpGyMhGyAK8/qL+ogFeAAABAIIAAAGQArwABQAAEzMTAyMTgkbIyEbIArz+ov6iAV7//wBaAAABuAKoACYABAAAAAcAJAISAAD//wBaAAABuAKoACYABAAAAAcABQISAAD//wBaAAABuAKoACYABAAAAAcAEwISAAD//wBaAAABuAKoACYAGwAAAAcAJAISAAD//wBaAAABuAKoACYAGwAAAAcABQISAAD//wBaAAABuAKoACYAGwAAAAcAEwISAAD//wBaAAABuAKoACYAKAAAAAcAJAISAAD//wBaAAABuAKoACYAKAAAAAcABQISAAD//wBaAAABuAKoACYAKAAAAAcAEwISAAD//wBaAAABuAKoACYAPgAAAAcAJAISAAD//wBaAAABuAKoACYAPgAAAAcABQISAAD//wBaAAABuAKoACYAPgAAAAcAEwISAAD//wBaAAABuAKoACYAbQAAAAcAJAISAAD//wBaAAABuAKoACYAbQAAAAcABQISAAD//wBaAAABuAKoACYAbQAAAAcAEwISAAD//wBaAAABuAKZACYABAAAAAcAMAISAAD//wBaAAABuAKZACYAGwAAAAcAMAISAAD//wBaAAABuAJOACYAGwAAAAcAGgISAAD//wBaAAABuAKoACYAGwAAAAcAEgISAAD//wBaAAABuAKZACYAKAAAAAcAMAISAAD//wBaAAABuAKZACYAPgAAAAcAMAISAAD//wBaAAABuAKZACYAbQAAAAcAMAISAAD//wBaAAABuAKoACYABAAAAAcAEgISAAD//wBaAAABuAKoACYAKAAAAAcAEgISAAD//wBaAAABuAKoACYAPgAAAAcAEgISAAD//wBaAAABuAKoACYAbQAAAAcAEgISAAD//wBaAAABuAJOACYABAAAAAcAGgISAAD//wBaAAABuAJOACYAPgAAAAcAGgISAAAAAwBaAAABuAEYAAMABwALAAAzNTMVMzUzFSU1MxVaUL5Q/qJQUFBQUMhQUAABAFoAAAG4AV4ABwAAMxEhESMRIxFaAV485gFe/qIBIv7eAAACAFoAAAG4ArwABwALAAAzESEVIREhEScRIxFaAV7+3gEiPOYCvDz+/P6EPAEE/vwAAAMAWgAAAbgCCAAHAAsADwAAEzUhESE1ITUBNTMVMzUzFVoBXv6iASL+3lC+UAHMPP6iPOb+NFBQUFAAAAIAggGQAZACvAADAAcAABMRMxEzETMRgjyWPAGQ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) format("truetype"); font-display: block; }
+@font-face { font-family: "TafiL"; src: url(data:font/ttf;base64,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Arz+ov6iAV7//wBaAAABuAKoACYABAAAAAcAJAISAAD//wBaAAABuAKoACYABAAAAAcABQISAAD//wBaAAABuAKoACYABAAAAAcAEwISAAD//wBaAAABuAKoACYAGwAAAAcAJAISAAD//wBaAAABuAKoACYAGwAAAAcABQISAAD//wBaAAABuAKoACYAGwAAAAcAEwISAAD//wBaAAABuAKoACYAKAAAAAcAJAISAAD//wBaAAABuAKoACYAKAAAAAcABQISAAD//wBaAAABuAKoACYAKAAAAAcAEwISAAD//wBaAAABuAKoACYAPgAAAAcAJAISAAD//wBaAAABuAKoACYAPgAAAAcABQISAAD//wBaAAABuAKoACYAPgAAAAcAEwISAAD//wBaAAABuAKoACYAbQAAAAcAJAISAAD//wBaAAABuAKoACYAbQAAAAcABQISAAD//wBaAAABuAKoACYAbQAAAAcAEwISAAD//wBaAAABuAKZACYABAAAAAcAMAISAAD//wBaAAABuAKZACYAGwAAAAcAMAISAAD//wBaAAABuAJOACYAGwAAAAcAGgISAAD//wBaAAABuAKoACYAGwAAAAcAEgISAAD//wBaAAABuAKZACYAKAAAAAcAMAISAAD//wBaAAABuAKZACYAPgAAAAcAMAISAAD//wBaAAABuAKZACYAbQAAAAcAMAISAAD//wBaAAABuAKoACYABAAAAAcAEgISAAD//wBaAAABuAKoACYAKAAAAAcAEgISAAD//wBaAAABuAKoACYAPgAAAAcAEgISAAD//wBaAAABuAKoACYAbQAAAAcAEgISAAD//wBaAAABuAJOACYABAAAAAcAGgISAAD//wBaAAABuAJOACYAPgAAAAcAGgISAAAAAwBaAAABuAEYAAMABwALAAAzNTMVMzUzFSU1MxVaUL5Q/qJQUFBQUMhQUAABAFoAAAG4AV4ABwAAMxEhESMRIxFaAV485gFe/qIBIv7eAAACAFoAAAG4ArwABwALAAAzESEVIREhEScRIxFaAV7+3gEiPOYCvDz+/P6EPAEE/vwAAAMAWgAAAbgCCAAHAAsADwAAEzUhESE1ITUBNTMVMzUzFVoBXv6iASL+3lC+UAHMPP6iPOb+NFBQUFAAAAIAggGQAZACvAADAAcAABMRMxEzETMRgjyWPAGQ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) format("truetype"); font-display: block; }
 :root {
   --bg: #16171a; --bg2: #202126; --surface: rgba(255,255,255,0.055); --surface-solid: #24252a; --raise: rgba(255,255,255,0.09);
   --fg: #f4f1ef; --muted: #a9a6a4; --line: rgba(255,255,255,0.12);
@@ -194,28 +194,111 @@ a { color: var(--accent); font-weight: 700; }
 .result .score { font-family: var(--display); font-size: 2.6rem; font-weight: 800; }
 .result .stars { font-size: 2rem; }
 ul.clean { margin: 0; padding-left: 20px; } ul.clean li { margin: 4px 0; }
+/* ---------- Duolingo-style shell: top stats, bottom tabs, lesson path, full-screen lessons */
+body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+.topbar { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.topbar .mark { font-family: var(--tafi); font-size: 30px; color: var(--accent); line-height: 1; }
+.topbar h1 { font-size: 1.2rem; }
+.stat { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; font-family: var(--display); font-size: 1rem; padding: 6px 10px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); }
+.stat.fire { color: #ff9b2f; } .stat.xp { color: #ffc02e; }
+.stat.dim { color: var(--muted); }
+nav.bottomnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: grid; grid-template-columns: repeat(4, 1fr);
+  background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line); padding: 6px max(8px, env(safe-area-inset-left, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)); }
+nav.bottomnav button { font: inherit; background: none; border: 2px solid transparent; border-radius: 14px; color: var(--muted); cursor: pointer; padding: 4px 0; display: grid; justify-items: center; gap: 0; font-size: 0.72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; max-width: 120px; margin: 0 auto; width: 100%; }
+nav.bottomnav button .i { font-size: 22px; line-height: 1.2; filter: grayscale(1); opacity: .75; }
+nav.bottomnav button[aria-selected="true"] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+nav.bottomnav button[aria-selected="true"] .i { filter: none; opacity: 1; }
+body.inlesson nav.bottomnav, body.inlesson .topbar { display: none; }
+body.inlesson { padding-bottom: 0; }
+/* path */
+.unit { border-radius: 18px; padding: 16px 18px; margin: 18px 0 6px; color: #fff; background: linear-gradient(135deg, var(--accent), #ff8a5c); box-shadow: 0 6px 0 rgba(0,0,0,.25); }
+.unit.u2 { background: linear-gradient(135deg, #f0832b, #ffb547); }
+.unit.u3 { background: linear-gradient(135deg, #d9344f, #ff5a3c); }
+.unit .k { font-size: 0.75rem; font-weight: 800; letter-spacing: .1em; opacity: .9; }
+.unit .t { font-family: var(--display); font-weight: 800; font-size: 1.2rem; }
+.path { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 18px 0 8px; }
+.node-wrap { position: relative; display: grid; justify-items: center; transition: transform .2s; }
+.node { width: 76px; height: 70px; border-radius: 50%; border: 0; cursor: pointer; font: inherit; position: relative;
+  background: var(--off); color: var(--muted); box-shadow: 0 8px 0 rgba(0,0,0,.28); display: grid; place-items: center; transition: transform .08s, box-shadow .08s; }
+.node:active { transform: translateY(6px); box-shadow: 0 2px 0 rgba(0,0,0,.28); }
+.node .ic { font-family: var(--tafi); font-feature-settings: "liga" 1, "calt" 1; font-size: 26px; line-height: 1; max-width: 62px; overflow: hidden; white-space: nowrap; }
+.node .ic.sym { font-family: var(--body); font-weight: 800; font-size: 22px; }
+.node.done { background: var(--accent); color: #fff; box-shadow: 0 8px 0 #b8341f; }
+.node.gold { background: linear-gradient(145deg, #ffd34d, #ffae1a); color: #5a3a00; box-shadow: 0 8px 0 #c47f00; }
+.node.current { background: var(--accent); color: #fff; box-shadow: 0 8px 0 #b8341f, 0 0 0 8px var(--accent-soft); animation: bob 1.6s ease-in-out infinite; }
+@keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@media (prefers-reduced-motion: reduce) { .node.current { animation: none; } }
+.bubble { position: absolute; top: -40px; background: var(--surface-solid); color: var(--accent); border: 2px solid var(--line); font-weight: 800; font-size: 0.82rem; letter-spacing: .06em; padding: 5px 12px; border-radius: 12px; white-space: nowrap; z-index: 2; }
+.bubble::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 12px; height: 12px; background: var(--surface-solid); border-right: 2px solid var(--line); border-bottom: 2px solid var(--line); transform: translateX(-50%) rotate(45deg); }
+.node-name { font-size: 0.74rem; font-weight: 700; color: var(--muted); margin-top: 12px; text-align: center; max-width: 130px; line-height: 1.2; }
+.node-stars { font-size: 0.8rem; color: #ffc02e; letter-spacing: 1px; }
+.node-stars .off { color: var(--off); }
+.pop { width: min(320px, 92vw); background: var(--accent); color: #fff; border-radius: 18px; padding: 14px 16px; margin-top: 14px; text-align: left; box-shadow: 0 10px 30px -10px rgba(0,0,0,.6); position: relative; z-index: 3; }
+.pop.u2 { background: #f0832b; } .pop.u3 { background: #d9344f; }
+.pop::before { content: ""; position: absolute; top: -8px; left: 50%; width: 16px; height: 16px; background: inherit; transform: translateX(-50%) rotate(45deg); }
+.pop .t { font-family: var(--display); font-weight: 800; font-size: 1.1rem; }
+.pop .d { opacity: .9; font-size: 0.9rem; margin-bottom: 10px; }
+.pop button { width: 100%; font: inherit; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; border-radius: 14px; padding: 11px; border: 0; cursor: pointer; margin-top: 8px; }
+.pop .go { background: #fff; color: var(--accent); box-shadow: 0 4px 0 rgba(0,0,0,.2); }
+.pop .alt { background: rgba(255,255,255,.18); color: #fff; }
+/* lesson mode */
+.lessontop { display: flex; align-items: center; gap: 12px; padding: 6px 0 14px; position: sticky; top: 0; z-index: 6; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.lessontop .x { font: inherit; font-size: 26px; line-height: 1; background: none; border: 0; color: var(--muted); cursor: pointer; padding: 4px 6px; }
+.lessontop .bar { flex: 1; height: 16px; background: var(--off); border-radius: 99px; overflow: hidden; }
+.lessontop .bar > div { height: 100%; background: linear-gradient(180deg, #ff8a6c, var(--accent)); border-radius: 99px; transition: width .4s; box-shadow: inset 0 -4px 0 rgba(0,0,0,.12); }
+.lessontop .side { font-weight: 800; font-family: var(--display); color: var(--accent); min-width: 40px; text-align: right; }
+.qtitle { font-family: var(--display); font-weight: 800; font-size: 1.35rem; margin: 4px 0 12px; }
+.lesson-body { padding-bottom: 150px; }
+.checkbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 12; padding: 14px max(16px, env(safe-area-inset-left, 0px)) calc(16px + env(safe-area-inset-bottom, 0px));
+  border-top: 2px solid var(--line); background: var(--bg); transition: background .2s; }
+.checkbar .in { max-width: 720px; margin: 0 auto; display: grid; gap: 10px; }
+.checkbar.good { background: color-mix(in srgb, var(--good) 22%, var(--bg)); border-color: transparent; }
+.checkbar.bad { background: color-mix(in srgb, var(--bad) 22%, var(--bg)); border-color: transparent; }
+.checkbar .msg { font-family: var(--display); font-weight: 800; font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
+.checkbar.good .msg { color: var(--good); } .checkbar.bad .msg { color: var(--bad); }
+.checkbar .det { font-weight: 600; color: var(--fg); }
+.checkbar .det .tf { font-family: var(--tafi); font-weight: 400; font-size: 1.4em; }
+.checkbar .det .board { margin: 6px 0 0; }
+.bigbtn { width: 100%; font: inherit; font-weight: 800; font-size: 1.02rem; letter-spacing: .05em; text-transform: uppercase; border: 0; border-radius: 16px; padding: 14px; cursor: pointer;
+  background: var(--accent); color: #fff; box-shadow: 0 5px 0 #b8341f; transition: transform .06s, box-shadow .06s; }
+.bigbtn:active { transform: translateY(4px); box-shadow: 0 1px 0 #b8341f; }
+.bigbtn:disabled { background: var(--off); color: var(--muted); box-shadow: 0 5px 0 rgba(0,0,0,.25); cursor: default; }
+.checkbar.good .bigbtn { background: #2fbf71; box-shadow: 0 5px 0 #1f8a50; }
+.checkbar.bad .bigbtn { background: #ff5b4f; box-shadow: 0 5px 0 #c23a30; }
+.opt { box-shadow: 0 4px 0 var(--line); transition: transform .06s; }
+.opt:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }
+.opt.sel { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); box-shadow: 0 4px 0 var(--accent); }
+.done-screen { text-align: center; padding: 30px 0 140px; }
+.done-screen .trophy { font-size: 72px; line-height: 1; animation: pop .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes pop { from { transform: scale(.3); } to { transform: scale(1); } }
+.done-screen h2 { font-size: 1.7rem; color: #ffc02e; margin: 12px 0 18px; }
+.statboxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 auto 16px; max-width: 420px; }
+.statbox { border-radius: 14px; border: 2px solid; overflow: hidden; }
+.statbox .h { font-size: 0.72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fff; padding: 4px; }
+.statbox .v { font-family: var(--display); font-weight: 800; font-size: 1.3rem; padding: 10px 4px; }
+.statbox.y { border-color: #ffc02e; } .statbox.y .h { background: #ffc02e; color: #3a2600; } .statbox.y .v { color: #ffc02e; }
+.statbox.g { border-color: #2fbf71; } .statbox.g .h { background: #2fbf71; } .statbox.g .v { color: #2fbf71; }
+.statbox.b { border-color: #4aa3ff; } .statbox.b .h { background: #4aa3ff; } .statbox.b .v { color: #4aa3ff; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
+  <header class="topbar">
     <div class="mark" aria-hidden="true">tafi</div>
-    <div class="grow">
-      <h1>Koyon Tafi</h1>
-      <div class="muted small">Learn to read and write Hausa in Tafi, step by step.</div>
-    </div>
+    <div class="grow"><h1>Koyon Tafi</h1></div>
+    <div id="stats" style="display:flex;gap:6px"></div>
     <button class="theme-btn" id="theme" aria-label="Switch light or dark">◐</button>
   </header>
 
-  <nav class="tabs" role="tablist">
-    <button role="tab" data-tab="lessons" aria-selected="true">Lessons</button>
-    <button role="tab" data-tab="chart" aria-selected="false">Chart</button>
-    <button role="tab" data-tab="write" aria-selected="false">Write</button>
-    <button role="tab" data-tab="review" aria-selected="false">Review</button>
-  </nav>
-
   <main id="view"></main>
 </div>
+<nav class="bottomnav" role="tablist">
+  <button role="tab" data-tab="lessons" aria-selected="true"><span class="i">🏠</span>Learn</button>
+  <button role="tab" data-tab="chart" aria-selected="false"><span class="i">🔤</span>Chart</button>
+  <button role="tab" data-tab="write" aria-selected="false"><span class="i">✏️</span>Write</button>
+  <button role="tab" data-tab="review" aria-selected="false"><span class="i">🔁</span>Review</button>
+</nav>
 
 <script>
 "use strict";
@@ -445,8 +528,8 @@ for (const tx of byId.read.texts) for (const ln of tx.lines) byId.read.items.pus
 
 /* ============================================================ progress (this device only; same key as before) */
 const KEY = "koyon-tafi-v1";
-let P = { best: {}, stats: {}, speed: 0 };
-try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.best) P = { best: s.best || {}, stats: s.stats || {}, speed: s.speed || 0 }; } catch (e) {}
+let P = { best: {}, stats: {}, speed: 0, xp: 0, streak: 0, last: "" };
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.best) P = { best: s.best || {}, stats: s.stats || {}, speed: s.speed || 0, xp: s.xp || 0, streak: s.streak || 0, last: s.last || "" }; } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
 function mark(L, item, ok) {
   if (!L || !L.id) return;
@@ -520,30 +603,78 @@ function showLetter(l, extra) {
 
 /* ============================================================ tabs */
 let tab = "lessons";
-document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => { tab = b.dataset.tab; render(); }));
+document.querySelectorAll("nav.bottomnav button").forEach(b => b.addEventListener("click", () => { tab = b.dataset.tab; render(); }));
 function render() {
-  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
+  exitLesson();
+  document.querySelectorAll("nav.bottomnav button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
   $view.replaceChildren(); window.scrollTo(0, 0);
   ({ lessons: renderHome, chart: renderChart, write: renderWrite, review: renderReview })[tab]();
+  paintStats();
+}
+function enterLesson() { document.body.classList.add("inlesson"); }
+function exitLesson() { document.body.classList.remove("inlesson"); document.querySelectorAll(".checkbar").forEach(x => x.remove()); }
+
+/* ---------- streak and XP (kept with the stars, same storage key) */
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+const yesterday = () => { const d = new Date(Date.now() - 864e5); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+function earn(xp) {
+  P.xp = (P.xp || 0) + xp;
+  const t = today();
+  if (P.last !== t) { P.streak = P.last === yesterday() ? (P.streak || 0) + 1 : 1; P.last = t; }
+  save(); paintStats();
+}
+function streakNow() { return P.last === today() || P.last === yesterday() ? (P.streak || 0) : 0; }
+function paintStats() {
+  const s = document.getElementById("stats"); if (!s) return;
+  const st = streakNow();
+  s.replaceChildren(el("span", { class: "stat fire" + (P.last === today() ? "" : " dim"), title: "Days in a row" }, "🔥 " + st),
+                    el("span", { class: "stat xp", title: "Total XP" }, "⚡ " + (P.xp || 0)));
 }
 
-/* ============================================================ home */
+/* ============================================================ home: the lesson path */
+const UNITS = [
+  { level: "Beginner", k: "UNIT 1", t: "Tafi basics: board, cube and letters", cls: "" },
+  { level: "Intermediate", k: "UNIT 2", t: "Numbers, words and signs", cls: "u2" },
+  { level: "Advanced", k: "UNIT 3", t: "Read, write and master Tafi", cls: "u3" },
+];
+const OFFSETS = [0, 52, 84, 52, 0, -52, -84, -52];
+let openPop = null;
 function renderHome() {
-  const done = LESSONS.filter(L => (P.best[L.id] || 0) >= 1).length;
   const next = LESSONS.find(L => !(P.best[L.id] >= 1));
-  $view.append(el("div", { class: "panel" },
-    el("div", { class: "small muted" }, `${done} of ${LESSONS.length} lessons passed`),
-    el("div", { class: "progress" }, el("div", { style: `width:${Math.round(done / LESSONS.length * 100)}%` })),
-    el("div", { class: "small muted" }, next ? "Next up: " + next.title : "All done! Keep practising in Review and the Speed round.")));
-  let level = "";
-  for (const L of LESSONS) {
-    if (L.level !== level) { level = L.level; $view.append(el("div", { class: "level" }, level)); }
-    $view.append(el("button", { class: "lesson" + (L === next ? " next" : ""), onclick: () => openLesson(L) },
-      el("div", { class: "ic" + (L.sym ? " sym" : ""), "aria-hidden": "true" }, L.icon),
-      el("div", {}, el("div", { class: "t" }, L.title, L.isNew && !P.best[L.id] ? el("span", { class: "new" }, "NEW") : null), el("div", { class: "d" }, L.desc)),
-      starsEl(P.best[L.id] || 0)));
+  openPop = null;
+  for (const U of UNITS) {
+    $view.append(el("div", { class: "unit " + U.cls }, el("div", { class: "k" }, U.k), el("div", { class: "t" }, U.t)));
+    const path = el("div", { class: "path" });
+    LESSONS.filter(L => L.level === U.level).forEach((L, i) => {
+      const stars = P.best[L.id] || 0;
+      const state = L === next ? "current" : stars === 3 ? "gold" : stars >= 1 ? "done" : "";
+      const wrap = el("div", { class: "node-wrap", style: `transform:translateX(${OFFSETS[i % OFFSETS.length]}px)` });
+      const node = el("button", { class: "node " + state, "aria-label": L.title + (stars ? `, ${stars} stars` : ""), "aria-expanded": "false" },
+        el("span", { class: "ic" + (L.sym ? " sym" : "") }, state === "gold" ? "👑" : L.icon));
+      if (state === "gold") node.querySelector(".ic").classList.add("sym");
+      if (L === next) wrap.append(el("div", { class: "bubble" }, stars ? "CONTINUE" : "START"));
+      const ns = el("div", { class: "node-stars", "aria-hidden": "true" }); for (let s = 0; s < 3; s++) ns.append(el("span", { class: s < stars ? "" : "off" }, "★"));
+      wrap.append(node, el("div", { class: "node-name" }, L.title), ns);
+      node.addEventListener("click", () => togglePop(L, wrap, node, U));
+      path.append(wrap);
+      if (L === next) setTimeout(() => wrap.scrollIntoView({ block: "center", behavior: "smooth" }), 60);
+    });
+    $view.append(path);
   }
-  $view.append(el("p", { class: "small muted", style: "margin-top:16px" }, "Based on Engr. Musa D. Abdullahi's Darasun Tafi and Tafi Writing Book. Your stars are saved on this device only."));
+  $view.append(el("p", { class: "small muted", style: "margin-top:20px;text-align:center" }, "Based on Engr. Musa D. Abdullahi's Darasun Tafi and Tafi Writing Book. Your progress is saved on this device."));
+}
+function togglePop(L, wrap, node, U) {
+  if (openPop) { openPop.pop.remove(); openPop.node.setAttribute("aria-expanded", "false"); openPop.wrap.style.transform = openPop.tx; const same = openPop.node === node; openPop = null; if (same) return; }
+  const tx = wrap.style.transform; wrap.style.transform = "none";
+  const stars = P.best[L.id] || 0;
+  const pop = el("div", { class: "pop " + U.cls, role: "dialog", "aria-label": L.title },
+    el("div", { class: "t" }, L.title), el("div", { class: "d" }, L.desc + (stars ? ` · ${"★".repeat(stars)}` : "")));
+  if (L.kind === "speed") pop.append(...[el("button", { class: "go", onclick: speedRound }, "Start ⚡"), P.speed ? el("div", { class: "d", style: "margin:8px 0 0" }, "Your best: " + P.speed) : null].filter(Boolean));
+  else if (L.kind === "mixed") pop.append(el("button", { class: "go", onclick: () => quiz(L) }, "Start the test +20 XP"));
+  else pop.append(el("button", { class: "go", onclick: () => quiz(L) }, stars ? "Practise again +10 XP" : "Start +10 XP"), el("button", { class: "alt", onclick: () => openLesson(L) }, "📖 Learn first"));
+  wrap.append(pop); node.setAttribute("aria-expanded", "true");
+  openPop = { pop, node, wrap, tx };
+  pop.querySelector("button").focus({ preventScroll: true });
 }
 
 /* ============================================================ lesson page */
@@ -883,121 +1014,160 @@ function oneQuestion(L, item, type) {
   return { L, item, type };
 }
 
+function lessonShell(onClose, side) {
+  enterLesson(); window.scrollTo(0, 0);
+  const bar = el("div", {}), sideEl = el("span", { class: "side" }, side || "");
+  const top = el("div", { class: "lessontop" },
+    el("button", { class: "x", "aria-label": "Close lesson", onclick: onClose }, "✕"), el("div", { class: "bar", role: "progressbar" }, bar), sideEl);
+  const body = el("div", { class: "lesson-body" });
+  const cb = el("div", { class: "checkbar" }), inner = el("div", { class: "in" }); cb.append(inner);
+  $view.replaceChildren(top, body);
+  document.querySelectorAll(".checkbar").forEach(x => x.remove());
+  document.body.append(cb);
+  return { bar, body, cb, inner, sideEl };
+}
+
 function quiz(L, gen, back) {
   const n = L.n || 10;
   gen = gen || (() => makeQuestions(L, n));
-  back = back || (() => openLesson(L));
-  const qs = gen();
-  let i = 0, score = 0;
-  const wrongs = [];
-  const panel = el("div", { class: "panel" });
-  $view.replaceChildren(el("button", { class: "link", onclick: back }, "← " + L.title), panel);
-  window.scrollTo(0, 0);
-  function next() { i++; i < qs.length ? ask() : finish(); }
+  back = back || (() => { tab = "lessons"; render(); });
+  const qs = gen(), total = qs.length;
+  let i = 0, firstOk = 0, finished = 0;
+  const t0 = Date.now(), wrongs = [];
+  const quit = () => { if (i === 0 || confirm("Quit this lesson? You will lose this lesson's progress.")) { exitLesson(); back(); } };
+  const S = lessonShell(quit);
+  const setBar = () => { S.bar.style.width = (finished / total * 100) + "%"; };
+  setBar();
+
   function ask() {
     const q = qs[i];
-    panel.replaceChildren(el("div", { class: "qhead" }, el("span", {}, `Question ${i + 1} of ${qs.length}`), el("span", {}, `Score ${score}`)),
-      el("div", { class: "progress" }, el("div", { style: `width:${i / qs.length * 100}%` })));
-    const prompt = el("div", { class: "prompt" });
-    const fb = el("p", { class: "feedback", "aria-live": "polite" });
-    const nextBtn = el("button", { class: "primary hide", style: "width:100%;margin-top:12px", onclick: next }, i + 1 < qs.length ? "Next →" : "See my score");
-    let answered = false;
-    const done = (ok, showBoard) => {
-      if (answered) return; answered = true;
-      ok ? score++ : wrongs.push(q);
-      mark(q.L, q.base || q.item, ok);
-      fb.className = "feedback " + (ok ? "good" : "bad");
-      fb.replaceChildren(ok ? pick(["Correct! ", "Madalla! ", "Yawwa! ", "Well done! "]) : "Not quite. ");
-      if (!ok) {
-        if (q.type === "l2t") fb.append("Answer: ", tafi(q.answer, "tf"));
-        else if (["type", "spell"].includes(q.type)) fb.append("Answer: " + q.item.l);
-        else if (["trace", "build"].includes(q.type)) fb.append("This is " + lab(q.item.l) + ":");
-        else fb.append("Answer: " + q.answer);
-      }
-      if (showBoard || (!ok && ["trace", "build", "digits"].includes(q.type) && segsOf(q.item.l))) { const b = makeBoard({ cls: "sm", hook: false }); fb.append(b); b.animate(segsOf(q.item.l), 160); }
-      if (q.item.m && !["mean"].includes(q.type) && ["word", "sentence"].includes(q.L.kind)) fb.append(el("div", { class: "muted small" }, "“" + q.item.m + "”"));
-      nextBtn.classList.remove("hide"); nextBtn.focus();
-    };
+    let ready = false, checker = null;
+    S.body.replaceChildren();
+    S.cb.className = "checkbar";
+    const checkBtn = el("button", { class: "bigbtn", disabled: "" }, "Check");
+    const skip = el("button", { class: "secondary", style: "display:none" });
+    S.inner.replaceChildren(checkBtn);
+    const setReady = r => { ready = r; r ? checkBtn.removeAttribute("disabled") : checkBtn.setAttribute("disabled", ""); };
     const T = q.type;
-    if (T === "l2t") prompt.append(el("div", { class: "word" }, q.item.label), el("div", { class: "ask" }, "Which one is this in Tafi?"));
-    else if (T === "digits") prompt.append(tafi(q.item.t, "big"), el("div", { class: "ask" }, "Which vowel is on top, and which digit is underneath?"));
-    else if (T === "trace") prompt.append(el("div", { class: "word" }, VOWEL_SEGS[q.item.l] ? "vowel " + q.item.l : NUMERAL_SEGS[q.item.l] ? "numeral " + q.item.l : lab(q.item.l)), el("div", { class: "ask" }, "Draw it on Allon Tafi: tap the bars"));
+    const titles = { t2l: "What is this?", l2t: "Pick the right Tafi", mean: "What does it mean?", type: "Write this in Boko", trace: "Draw it on Allon Tafi", build: "Build this letter", spell: "Spell it in Tafi", digits: "How is this letter built?" };
+    S.body.append(el("div", { class: "qtitle" }, (q.retry ? "Again: " : "") + (titles[T] || "Answer")));
+    const prompt = el("div", { class: "prompt" });
+    if (T === "l2t") prompt.append(el("div", { class: "word" }, q.item.label));
+    else if (T === "trace") prompt.append(el("div", { class: "word" }, VOWEL_SEGS[q.item.l] ? "vowel " + q.item.l : NUMERAL_SEGS[q.item.l] ? "numeral " + q.item.l : lab(q.item.l)), el("div", { class: "ask" }, "Tap the bars to light them"));
     else if (T === "build") prompt.append(el("div", { class: "word" }, lab(q.item.l) + `  (“${sayName(q.item.l)}”)`), el("div", { class: "ask" }, "Pick the vowel on top and the digit underneath"));
-    else if (T === "spell") prompt.append(el("div", { class: "word" }, q.item.l), q.item.m ? el("div", { class: "ask" }, "“" + q.item.m + "”: tap the Tafi letters in order") : el("div", { class: "ask" }, "Tap the Tafi letters in order"));
-    else prompt.append(tafi(q.item.t, "big" + (isLong(q.item.t) ? " long" : "")),
-      el("div", { class: "ask" }, T === "mean" ? "What does it mean?" : T === "type" ? (/^[0-9]+$/.test(q.item.l) ? "Type this number" : "Type it in Boko (q = ƙ, bh = ɓ, dh = ɗ, 'y = ƴ)") : "What is this?"));
-    panel.append(prompt);
+    else if (T === "spell") prompt.append(...[el("div", { class: "word" }, q.item.l), q.item.m ? el("div", { class: "ask" }, "“" + q.item.m + "”") : null].filter(Boolean));
+    else if (T === "digits") prompt.append(tafi(q.item.t, "big"), el("div", { class: "ask" }, "Which vowel is on top, and which digit is underneath?"));
+    else prompt.append(...[tafi(q.item.t, "big" + (isLong(q.item.t) ? " long" : "")),
+      T === "type" ? el("div", { class: "ask" }, /^[0-9]+$/.test(q.item.l) ? "Type this number" : "q = ƙ, bh = ɓ, dh = ɗ, 'y = ƴ") : null].filter(Boolean));
+    S.body.append(prompt);
 
     if (T === "type") {
       const inp = el("input", { type: "text", autocomplete: "off", autocapitalize: "none", spellcheck: "false", inputmode: /^[0-9]+$/.test(q.item.l) ? "numeric" : "text", "aria-label": "Your answer" });
-      const go = el("button", { class: "primary" }, "Check");
-      const check = () => { if (!inp.value.trim() || answered) return; inp.disabled = true; go.disabled = true; done(norm(inp.value) === norm(q.item.l)); };
-      go.addEventListener("click", check);
-      inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); answered ? next() : check(); } });
-      panel.append(el("div", { class: "typein" }, inp, go));
-      setTimeout(() => inp.focus(), 50);
+      inp.addEventListener("input", () => setReady(!!inp.value.trim()));
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); checkBtn.click(); } });
+      checker = () => { inp.disabled = true; return norm(inp.value) === norm(q.item.l); };
+      S.body.append(el("div", { class: "typein" }, inp));
+      setTimeout(() => inp.focus(), 60);
     } else if (T === "trace") {
-      const board = makeBoard({ interactive: true, cls: "big" });
-      panel.append(el("div", { class: "boardrow" }, board), el("div", { class: "btns", style: "justify-content:center" },
-        el("button", { class: "secondary", onclick: () => !answered && board.clear() }, "Clear"),
-        el("button", { class: "primary", onclick: () => done(uniq(board.get()) === segsOf(q.item.l)) }, "Check")));
+      const board = makeBoard({ interactive: true, cls: "big", onChange: s => setReady(!!s) });
+      checker = () => uniq(board.get()) === segsOf(q.item.l);
+      S.body.append(el("div", { class: "boardrow" }, board), el("div", { class: "btns", style: "justify-content:center" }, el("button", { class: "secondary", onclick: () => { board.clear(); setReady(false); } }, "Clear")));
     } else if (T === "build") {
       let top = 0, bot = 0;
       const prev = makeBoard({ hook: false });
       const tp = el("div", { class: "shapes" }), bp = el("div", { class: "shapes" });
-      const upd = () => { prev.set((top ? UPPER[top] : "") + (bot ? LOWER[bot] : "")); tp.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", String(k + 1 === top))); bp.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", String(k + 1 === bot))); };
+      const upd = () => { prev.set((top ? UPPER[top] : "") + (bot ? LOWER[bot] : "")); tp.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", String(k + 1 === top))); bp.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", String(k + 1 === bot))); setReady(!!(top && bot)); };
       for (let d = 1; d <= 6; d++) {
-        tp.append(el("button", { class: "shape", onclick: () => { if (!answered) { top = d; upd(); } } }, cellSVG(topShape(d)), el("span", { class: "k" }, VOWELS[d - 1])));
-        bp.append(el("button", { class: "shape", onclick: () => { if (!answered) { bot = d; upd(); } } }, cellSVG(botShape(d)), el("span", { class: "k" }, String(d))));
+        tp.append(el("button", { class: "shape", onclick: () => { top = d; upd(); } }, cellSVG(topShape(d)), el("span", { class: "k" }, VOWELS[d - 1])));
+        bp.append(el("button", { class: "shape", onclick: () => { bot = d; upd(); } }, cellSVG(botShape(d)), el("span", { class: "k" }, String(d))));
       }
       const [r, c] = posOf(q.item.l);
-      panel.append(el("div", { class: "boardrow" }, prev), el("div", { class: "lbl top-c" }, "Top: vowel"), tp, el("div", { class: "lbl bot-c" }, "Bottom: digit"), bp,
-        el("button", { class: "primary", style: "width:100%", onclick: () => { if (top && bot) done(top === c && bot === r); } }, "Check"));
+      checker = () => top === c && bot === r;
+      S.body.append(el("div", { class: "boardrow" }, prev), el("div", { class: "lbl top-c" }, "Top: vowel"), tp, el("div", { class: "lbl bot-c" }, "Bottom: digit"), bp);
       upd();
     } else if (T === "spell") {
       const want = tokens(q.item.t);
       const extra = shuffle(["b","d","k","m","s","t","a","e","i","o","u","sh","ts","r","n"].filter(x => !want.includes(x))).slice(0, 2);
       const built = el("div", { class: "built", lang: "ha" });
-      let got = [];
+      const got = [];
+      const refresh = () => { built.textContent = got.map(g => g.t).join(""); setReady(got.length > 0); };
       const tiles = el("div", { class: "tiles" });
-      const refresh = () => { built.textContent = got.map(g => g.t).join(""); };
-      shuffle(want.concat(extra)).forEach(t => { const b = el("button", { class: "tile", lang: "ha" }, t); b.addEventListener("click", () => { if (answered) return; got.push({ t, b }); b.disabled = true; refresh(); }); tiles.append(b); });
-      panel.append(built, tiles, el("div", { class: "btns", style: "justify-content:center" },
-        el("button", { class: "secondary", onclick: () => { if (answered) return; const g = got.pop(); if (g) { g.b.disabled = false; refresh(); } } }, "⌫ Undo"),
-        el("button", { class: "primary", onclick: () => { if (got.length) done(got.map(g => g.t).join("") === want.join("")); } }, "Check")));
+      shuffle(want.concat(extra)).forEach(t => { const b = el("button", { class: "tile", lang: "ha" }, t); b.addEventListener("click", () => { got.push({ t, b }); b.disabled = true; refresh(); }); tiles.append(b); });
+      checker = () => got.map(g => g.t).join("") === want.join("");
+      S.body.append(built, tiles, el("div", { class: "btns", style: "justify-content:center" }, el("button", { class: "secondary", onclick: () => { const g = got.pop(); if (g) { g.b.disabled = false; refresh(); } } }, "⌫ Undo")));
     } else {
       const opts = el("div", { class: "opts" });
+      let chosen = null;
       for (const o of q.options) {
         const b = el("button", { class: "opt" + (T === "l2t" ? " tf" : ""), lang: T === "l2t" ? "ha" : null }, o);
-        b.addEventListener("click", () => {
-          if (answered) return;
-          const ok = o === q.answer;
-          b.classList.add(ok ? "right" : "wrong");
-          if (!ok) [...opts.children].forEach(x => { if (x.textContent === q.answer) x.classList.add("right"); });
-          done(ok, T === "digits" && ok);
-        });
+        b.addEventListener("click", () => { if (S.cb.classList.contains("good") || S.cb.classList.contains("bad")) return; opts.querySelectorAll(".opt").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); chosen = { o, b }; setReady(true); });
         opts.append(b);
       }
-      panel.append(opts);
+      checker = () => {
+        const ok = chosen.o === q.answer;
+        chosen.b.classList.remove("sel"); chosen.b.classList.add(ok ? "right" : "wrong");
+        if (!ok) [...opts.children].forEach(x => { if (x.textContent === q.answer) x.classList.add("right"); });
+        return ok;
+      };
+      S.body.append(opts);
     }
-    panel.append(fb, nextBtn);
+
+    checkBtn.addEventListener("click", () => {
+      if (!ready) return;
+      const ok = checker();
+      if (!q.retry) { mark(q.L, q.base || q.item, ok); if (ok) firstOk++; }
+      if (ok || q.retry) finished++;
+      if (!ok && !q.retry) { wrongs.push(q); qs.push({ ...oneQuestion(q.L, q.item, T === "type" && q.base ? "t2l" : T), retry: true, base: q.base }); }
+      setBar();
+      showResult(q, ok);
+    });
   }
+
+  function showResult(q, ok) {
+    S.cb.className = "checkbar " + (ok ? "good" : "bad");
+    const det = el("div", { class: "det" });
+    const T = q.type;
+    if (!ok) {
+      if (T === "l2t") det.append("Correct answer: ", tafi(q.answer, "tf"));
+      else if (["type", "spell"].includes(T)) det.append("Correct answer: " + q.item.l);
+      else if (["trace", "build", "digits"].includes(T)) det.append("This is " + lab(q.item.l) + (T === "digits" ? ": " + q.answer : ""));
+      else det.append("Correct answer: " + q.answer);
+      if (["trace", "build", "digits"].includes(T) && segsOf(q.item.l)) { const b = makeBoard({ cls: "sm", hook: false }); det.append(b); b.animate(segsOf(q.item.l), 150); }
+      if (!q.retry) det.append(el("div", { class: "small", style: "opacity:.8;margin-top:4px" }, "You'll see this one again before the end."));
+    } else if (q.item.m && ["word", "sentence"].includes(q.L.kind) && T !== "mean") det.append("“" + q.item.m + "”");
+    const msg = el("div", { class: "msg" }, ok ? "✔ " + pick(["Excellent!", "Madalla!", "Yawwa!", "Nice!", "Great job!"]) : "✖ " + (q.retry ? "Not this time" : "Not quite"));
+    const cont = el("button", { class: "bigbtn" }, "Continue");
+    cont.addEventListener("click", () => { i++; i < qs.length ? ask() : finish(); });
+    S.inner.replaceChildren(...[msg, det.childNodes.length ? det : null, cont].filter(Boolean));
+    if (!ok && navigator.vibrate) try { navigator.vibrate(60); } catch (e) {}
+    cont.focus({ preventScroll: true });
+  }
+
   function finish() {
-    const stars = starsFor(score, qs.length);
-    if (L.id && stars > (P.best[L.id] || 0)) { P.best[L.id] = stars; save(); }
-    panel.replaceChildren(el("div", { class: "result" },
-      el("div", { class: "score" }, `${score} / ${qs.length}`), starsEl(stars),
-      el("p", { class: "muted", style: "margin-top:8px" }, stars === 3 ? "Excellent! Madalla!" : stars >= 1 ? "Well done. Try again for more stars." : "Keep going. Look at the cards and flashcards, then try again.")));
+    const stars = starsFor(firstOk, total);
+    if (L.id && stars > (P.best[L.id] || 0)) P.best[L.id] = stars;
+    const xp = firstOk + (L.kind === "mixed" ? 10 : 5);
+    earn(xp);
+    const secs = Math.round((Date.now() - t0) / 1000);
+    S.bar.style.width = "100%";
+    const scr = el("div", { class: "done-screen" },
+      el("div", { class: "trophy", "aria-hidden": "true" }, stars === 3 ? "🏆" : stars >= 1 ? "🎉" : "💪"),
+      el("h2", {}, stars >= 1 ? "Lesson complete!" : "Good effort!"), starsEl(stars),
+      el("div", { class: "statboxes", style: "margin-top:16px" },
+        el("div", { class: "statbox y" }, el("div", { class: "h" }, "Total XP"), el("div", { class: "v" }, "⚡ " + xp)),
+        el("div", { class: "statbox g" }, el("div", { class: "h" }, "Accuracy"), el("div", { class: "v" }, "🎯 " + Math.round(firstOk / total * 100) + "%")),
+        el("div", { class: "statbox b" }, el("div", { class: "h" }, "Time"), el("div", { class: "v" }, "⏱ " + Math.floor(secs / 60) + ":" + String(secs % 60).padStart(2, "0")))),
+      el("p", { class: "muted" }, stars === 3 ? "Perfect! Madalla!" : stars >= 1 ? "Well done. Practise again for more stars." : "Look at “Learn first”, then try again."));
     if (wrongs.length) {
-      const list = el("div", { class: "cards wide" });
+      const list = el("div", { class: "cards wide", style: "text-align:left" });
       for (const q of wrongs) list.append(el("div", { class: "card", style: "cursor:default" }, tafi(q.item.t, "g"), el("div", { class: "l" }, q.item.label)));
-      panel.append(el("h3", {}, "Look at these again"), list);
+      scr.append(el("h3", { style: "text-align:left" }, "Your mistakes"), list);
     }
-    const nextL = LESSONS[LESSONS.indexOf(L) + 1];
-    panel.append(el("div", { class: "btns" },
-      el("button", { class: "primary", onclick: () => quiz(L, gen, back) }, "Try again"),
-      nextL && L.id && stars >= 1 ? el("button", { class: "secondary", onclick: () => openLesson(nextL) }, "Next lesson →") : null,
-      el("button", { class: "secondary", onclick: () => { tab = "lessons"; render(); } }, "All lessons")));
+    S.body.replaceChildren(scr);
+    S.cb.className = "checkbar";
+    const nextL = L.id ? LESSONS[LESSONS.indexOf(L) + 1] : null;
+    S.inner.replaceChildren(el("button", { class: "bigbtn", onclick: () => { exitLesson(); back(); } }, "Continue"),
+      el("button", { class: "secondary", onclick: () => quiz(L, gen, back) }, "Practise again"));
   }
   ask();
 }
@@ -1006,31 +1176,39 @@ function quiz(L, gen, back) {
 function speedRound() {
   const pool = ["vowels", "cons1", "cons2", "special", "numbers"].flatMap(id => byId[id].items.map(item => ({ L: byId[id], item })));
   let score = 0, left = 60, timer = null;
-  const panel = el("div", { class: "panel" });
-  $view.replaceChildren(el("button", { class: "link", onclick: () => { clearInterval(timer); openLesson(byId.speed); } }, "← Speed round"), panel);
-  const clock = el("span", { class: "timer" }, "60");
-  const sc = el("span", { style: "font-weight:800" }, "0");
+  const S = lessonShell(() => { clearInterval(timer); exitLesson(); tab = "lessons"; render(); }, "60");
+  S.cb.remove();
+  S.bar.style.width = "100%"; S.bar.style.transition = "width 1s linear";
+  const sc = el("div", { class: "qtitle" }, "Score 0");
   const prompt = el("div", { class: "prompt" }), opts = el("div", { class: "opts" });
-  panel.append(el("div", { class: "qhead" }, el("span", {}, "Time ", clock), el("span", {}, "Score ", sc)), prompt, opts);
+  S.body.append(sc, prompt, opts);
   const nextQ = () => {
     const { L, item } = pick(pool), q = oneQuestion(L, item, "t2l");
     prompt.replaceChildren(tafi(item.t, "big"));
     opts.replaceChildren(...q.options.map(o => el("button", { class: "opt", onclick: e => {
+      if (left <= 0) return;
       const ok = o === q.answer; e.currentTarget.classList.add(ok ? "right" : "wrong");
-      if (ok) { score++; sc.textContent = score; } mark(L, item, ok);
+      if (ok) { score++; sc.textContent = "Score " + score; } mark(L, item, ok);
       setTimeout(() => left > 0 && nextQ(), ok ? 180 : 600);
     } }, o)));
   };
   timer = setInterval(() => {
-    left--; clock.textContent = left;
+    left--; S.sideEl.textContent = String(left); S.bar.style.width = (left / 60 * 100) + "%";
     if (left <= 0) {
       clearInterval(timer);
       const stars = score >= 20 ? 3 : score >= 14 ? 2 : score >= 8 ? 1 : 0;
       if (stars > (P.best.speed || 0)) P.best.speed = stars;
-      const best = score > (P.speed || 0); if (best) P.speed = score; save();
-      panel.replaceChildren(el("div", { class: "result" }, el("div", { class: "score" }, String(score)), el("div", { class: "muted" }, "letters in 60 seconds"), starsEl(stars),
-        el("p", { class: "muted", style: "margin-top:8px" }, best ? "New best score!" : `Your best: ${P.speed}`)),
-        el("div", { class: "btns" }, el("button", { class: "primary", onclick: speedRound }, "Play again"), el("button", { class: "secondary", onclick: () => { tab = "lessons"; render(); } }, "All lessons")));
+      const best = score > (P.speed || 0); if (best) P.speed = score;
+      earn(score);
+      S.body.replaceChildren(el("div", { class: "done-screen" }, el("div", { class: "trophy" }, best ? "🏆" : "⚡"), el("h2", {}, best ? "New best score!" : "Time's up!"), starsEl(stars),
+        el("div", { class: "statboxes", style: "margin-top:16px" },
+          el("div", { class: "statbox y" }, el("div", { class: "h" }, "Total XP"), el("div", { class: "v" }, "⚡ " + score)),
+          el("div", { class: "statbox g" }, el("div", { class: "h" }, "Letters"), el("div", { class: "v" }, String(score))),
+          el("div", { class: "statbox b" }, el("div", { class: "h" }, "Best"), el("div", { class: "v" }, String(P.speed))))));
+      const cb = el("div", { class: "checkbar" }, el("div", { class: "in" },
+        el("button", { class: "bigbtn", onclick: () => { exitLesson(); tab = "lessons"; render(); } }, "Continue"),
+        el("button", { class: "secondary", onclick: speedRound }, "Play again")));
+      document.body.append(cb);
     }
   }, 1000);
   nextQ();
