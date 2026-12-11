@@ -51,6 +51,22 @@ a { color: var(--accent); }
     </ol>
   </div>
 
+  <div class="panel" id="shortcut">
+    <b>iPhone: if Safari says “JavaScript is not allowed to be used this way”</b>
+    <p class="muted" style="margin:6px 0 10px">Use the Shortcuts app instead. It adds <b>Show in Tafi</b> to Safari's Share menu.</p>
+    <p><button class="bm" id="copy2" type="button" style="border:0;font:inherit;font-weight:700;cursor:pointer">Copy the shortcut code</button> <span id="copied2" class="muted"></span></p>
+    <textarea id="codebox2" readonly rows="3" style="width:100%;box-sizing:border-box;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:8px" aria-label="Shortcut code"></textarea>
+    <ol>
+      <li>Tap <b>Copy the shortcut code</b> above.</li>
+      <li>Open the <b>Shortcuts</b> app (it comes with the iPhone). Tap <b>+</b> at the top right.</li>
+      <li>Tap <b>Add Action</b> (or the search bar), type <b>Run JavaScript</b>, and tap <b>Run JavaScript on Web Page</b>.</li>
+      <li>Tap inside the code box of that action, select all the code that is there and delete it, then <b>Paste</b>.</li>
+      <li>At the top, tap the shortcut's name, choose <b>Rename</b> and call it <b>Show in Tafi</b>.</li>
+      <li>Tap the <b>ⓘ</b> (or the settings icon) at the bottom and turn on <b>Show in Share Sheet</b>. Tap <b>Done</b>.</li>
+      <li>In Safari, open a Hausa page, tap <b>Share</b>, scroll down and tap <b>Show in Tafi</b>. The first time, tap <b>Allow</b>.</li>
+    </ol>
+  </div>
+
   <div class="panel">
     <b>Good to know</b>
     <ul class="muted">
@@ -80,6 +96,13 @@ box.value = bm.href;
 document.getElementById("copy").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(box.value); copied.textContent = "Copied ✓"; }
   catch (e) { box.focus(); box.select(); box.setSelectionRange(0, box.value.length); copied.textContent = "Now tap Copy"; }
+});
+// Shortcuts app version: same code, plus completion() which "Run JavaScript on Web Page" needs to finish.
+const box2 = document.getElementById("codebox2"), copied2 = document.getElementById("copied2");
+box2.value = code.replace("if(o){o.remove();return}", "if(o){o.remove();completion();return}").replace(/\}\)\(\)$/, ";completion()})()");
+document.getElementById("copy2").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(box2.value); copied2.textContent = "Copied ✓"; }
+  catch (e) { box2.focus(); box2.select(); box2.setSelectionRange(0, box2.value.length); copied2.textContent = "Now tap Copy"; }
 });
 </script>
 </body>
