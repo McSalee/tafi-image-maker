@@ -37,6 +37,20 @@ a { color: var(--accent); }
     </ol>
   </div>
 
+  <div class="panel" id="iphone">
+    <b>On iPhone or iPad (Safari)</b>
+    <p class="muted" style="margin:6px 0 10px">Safari on iPhone can't drag buttons, so you make an ordinary bookmark and then paste the code into it. You only do this once.</p>
+    <p><button class="bm" id="copy" type="button" style="border:0;font:inherit;font-weight:700;cursor:pointer">Copy the code</button> <span id="copied" class="muted"></span></p>
+    <textarea id="codebox" readonly rows="3" style="width:100%;box-sizing:border-box;font-size:12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:8px" aria-label="Bookmark code"></textarea>
+    <ol>
+      <li>Tap <b>Copy the code</b> above.</li>
+      <li>Tap the <b>Share</b> button (square with an arrow) and choose <b>Add Bookmark</b>. Name it <b>Show in Tafi</b> and tap <b>Save</b>.</li>
+      <li>Tap the <b>Bookmarks</b> button (open book), then <b>Edit</b>, then tap <b>Show in Tafi</b>.</li>
+      <li>Tap the address under the name, delete it all, then <b>Paste</b> the code. Tap <b>Done</b>.</li>
+      <li>Open a Hausa page, for example <a href="https://www.bbc.com/hausa" target="_blank" rel="noopener">BBC Hausa</a>. Tap the address bar, type <b>Show in Tafi</b>, and tap the bookmark when it appears under <i>Bookmarks</i>. Or open it from the Bookmarks list.</li>
+    </ol>
+  </div>
+
   <div class="panel">
     <b>Good to know</b>
     <ul class="muted">
@@ -60,6 +74,13 @@ const code = `(()=>{const id='tafi-view';const o=document.getElementById(id);if(
 const bm = document.getElementById("bm");
 bm.href = "javascript:" + encodeURIComponent(code);
 bm.addEventListener("click", e => { e.preventDefault(); alert("Drag this button to your bookmarks bar instead of clicking it."); });
+// iPhone: the same bookmark as text to paste into a Safari bookmark's address.
+const box = document.getElementById("codebox"), copied = document.getElementById("copied");
+box.value = bm.href;
+document.getElementById("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(box.value); copied.textContent = "Copied ✓"; }
+  catch (e) { box.focus(); box.select(); box.setSelectionRange(0, box.value.length); copied.textContent = "Now tap Copy"; }
+});
 </script>
 </body>
 </html>
