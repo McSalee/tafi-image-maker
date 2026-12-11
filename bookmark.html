@@ -37,6 +37,32 @@ a { color: var(--accent); }
     </ol>
   </div>
 
+  <div class="panel" id="extension">
+    <b>Windows: the Show in Tafi extension (works on X too)</b>
+    <p class="muted" style="margin:6px 0 10px">An extension is trusted by the browser, so sites like X can't block it. The font is packed inside it.</p>
+    <p><a class="bm" href="show-in-tafi-extension.zip" download>Download the extension</a></p>
+    <ol>
+      <li>Open your <b>Downloads</b> folder, right-click <b>show-in-tafi-extension.zip</b> and choose <b>Extract All…</b>, then <b>Extract</b>. You get a folder called <b>show-in-tafi</b>.</li>
+      <li>In Chrome type <b>chrome://extensions</b> in the address bar (in Edge: <b>edge://extensions</b>) and press Enter.</li>
+      <li>Turn on <b>Developer mode</b> (top right in Chrome, on the left in Edge).</li>
+      <li>Click <b>Load unpacked</b> and choose the <b>show-in-tafi</b> folder (the one that has manifest.json inside).</li>
+      <li>Click the puzzle-piece icon next to the address bar and <b>pin</b> Show in Tafi.</li>
+      <li>On any page, click the orange <b>Tafi icon</b> or press <kbd>Alt</kbd> + <kbd>T</kbd>. It shows <b>ON</b>. Click again to switch back.</li>
+    </ol>
+    <p class="muted">Keep the show-in-tafi folder: the browser loads the extension from it.</p>
+  </div>
+
+  <div class="panel" id="userscripts">
+    <b>iPhone: the free Userscripts app (may work on X)</b>
+    <p class="muted" style="margin:6px 0 10px">A Safari extension from the App Store that runs small scripts. This script has the font packed inside it.</p>
+    <ol>
+      <li>Install <b>Userscripts</b> from the App Store (free) and open it once. If it asks for a folder, pick any folder in <b>On My iPhone</b>.</li>
+      <li>Go to <b>Settings → Apps → Safari → Extensions → Userscripts</b>, turn it <b>on</b>, and allow it on websites.</li>
+      <li>In Safari open <a href="show-in-tafi.user.js">show-in-tafi.user.js</a>. Tap the <b>aA</b> (or puzzle) button in the address bar, tap <b>Userscripts</b>, then <b>Install</b>.</li>
+      <li>Open any page: it is in Tafi. To switch it off or on, tap <b>aA → Userscripts</b> and flip the <b>Show in Tafi</b> switch.</li>
+    </ol>
+  </div>
+
   <div class="panel" id="iphone">
     <b>On iPhone or iPad (Safari)</b>
     <p class="muted" style="margin:6px 0 10px">Safari on iPhone can't drag buttons, so you make an ordinary bookmark and then paste the code into it. You only do this once.</p>
