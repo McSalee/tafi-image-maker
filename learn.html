@@ -10,7 +10,7 @@
 <style>
 /* Koyon Tafi. Dark charcoal + coral (Allon Tafi is a dark board traced in red).
    Tabs: Lessons | Chart | Write | Review. A lesson opens to its interactive tool, cards, flashcards and a quiz. */
-@font-face { font-family: "TafiL"; src: url(data:font/ttf;base64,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Arz+ov6iAV7//wBaAAABuAKoACYABAAAAAcAJAISAAD//wBaAAABuAKoACYABAAAAAcABQISAAD//wBaAAABuAKoACYABAAAAAcAEwISAAD//wBaAAABuAKoACYAGwAAAAcAJAISAAD//wBaAAABuAKoACYAGwAAAAcABQISAAD//wBaAAABuAKoACYAGwAAAAcAEwISAAD//wBaAAABuAKoACYAKAAAAAcAJAISAAD//wBaAAABuAKoACYAKAAAAAcABQISAAD//wBaAAABuAKoACYAKAAAAAcAEwISAAD//wBaAAABuAKoACYAPgAAAAcAJAISAAD//wBaAAABuAKoACYAPgAAAAcABQISAAD//wBaAAABuAKoACYAPgAAAAcAEwISAAD//wBaAAABuAKoACYAbQAAAAcAJAISAAD//wBaAAABuAKoACYAbQAAAAcABQISAAD//wBaAAABuAKoACYAbQAAAAcAEwISAAD//wBaAAABuAKZACYABAAAAAcAMAISAAD//wBaAAABuAKZACYAGwAAAAcAMAISAAD//wBaAAABuAJOACYAGwAAAAcAGgISAAD//wBaAAABuAKoACYAGwAAAAcAEgISAAD//wBaAAABuAKZACYAKAAAAAcAMAISAAD//wBaAAABuAKZACYAPgAAAAcAMAISAAD//wBaAAABuAKZACYAbQAAAAcAMAISAAD//wBaAAABuAKoACYABAAAAAcAEgISAAD//wBaAAABuAKoACYAKAAAAAcAEgISAAD//wBaAAABuAKoACYAPgAAAAcAEgISAAD//wBaAAABuAKoACYAbQAAAAcAEgISAAD//wBaAAABuAJOACYABAAAAAcAGgISAAD//wBaAAABuAJOACYAPgAAAAcAGgISAAAAAwBaAAABuAEYAAMABwALAAAzNTMVMzUzFSU1MxVaUL5Q/qJQUFBQUMhQUAABAFoAAAG4AV4ABwAAMxEhESMRIxFaAV485gFe/qIBIv7eAAACAFoAAAG4ArwABwALAAAzESEVIREhEScRIxFaAV7+3gEiPOYCvDz+/P6EPAEE/vwAAAMAWgAAAbgCCAAHAAsADwAAEzUhESE1ITUBNTMVMzUzFVoBXv6iASL+3lC+UAHMPP6iPOb+NFBQUFAAAAIAggGQAZACvAADAAcAABMRMxEzETMRgjyWPAGQASz+1AEs/tQAAQBaAZABuAK8AAcAABMRMxUzNTMRWjzmPAGQASzw8P7UAAEAWgGQAbgCvAAHAAATESERIzUjFVoBXjzmAZABLP7U8PAAAAEAWgGQAbgCvAAFAAATETMVIRVaPAEiAZABLPA8AAIAWgAAAbgCvAAHAAsAABM1IREhESEZAiMRWgFe/qIBIuYCgDz9RAF8AQT9vAEE/vwAAgBaAAABuAK8AAcACwAAMxEzETMRMxEnESMRWjzmPDzmArz+wAFA/UQ8AQT+/AAAAQBaAAABuAK8AAsAABMRMxEzETMRITUhEVo85jz+ogEiAUABfP7AAUD9RDwBBAAAAQBaAAABuAK8AAkAACERIxEjETMRIREBfOY8PAEiAUD+wAK8/sD+hAAAAQBaAAABuAK8AAsAABM1IREjESMRIxEhEVoBXjzmPAEiAoA8/UQBQP7AAXwBBAAAAQBaAAABuAFeAAcAADMRMxEzETMRWjzmPAFe/t4BIv6iAAIAWgAAAbgBXgADAAcAADMRMxEzETMRWjzmPAFe/qIBXv6iAAEAWgAAAbgAPAADAAAzNSEVWgFePDwAAAIAWgAAAbgCvAAHAAsAACERIxEjESERATUhFQF85jwBXv6iAV4BQP7AAXz+hAKAPDwAAQBaAAABuAK8AAsAACERIxEjETMRMxEzEQF85jw85jwBQP7AArz+wAFA/UQAAAMAWgAAAbgCvAADAAcACwAAMxEhEScRIxETESMRWgFePObm5gK8/UQ8AQT+/AFAAQT+/AACAFoAAAG4AV4AAwAHAAAzNSEVATUhFVoBXv6iAV48PAEiPDwAAAEAWgAAAbgCvAALAAATNSERITUhESE1IRFaAV7+ogEi/t4BIgKAPP1EPAEEPAEEAAEAWgAAAbgCvAALAAAzESEVIREhFSERIRVaAV7+3gEi/t4BIgK8PP78PP78PAACAFoAAAG4ArwABwALAAAhESMRIxEhEQEzESMBfOY8AV7+3ubmAUD+wAK8/UQBfAEEAAAAEADGAAEAAAAAAAAAUgAAAAEAAAAAAAEABABSAAEAAAAAAAIABwBWAAEAAAAAAAMAEABdAAEAAAAAAAQAEABtAAEAAAAAAAUACwB9AAEAAAAAAAYACACIAAEAAAAAAAoAagCQAAMAAQQJAAAApAD6AAMAAQQJAAEACAGeAAMAAQQJAAIADgGmAAMAAQQJAAMAIAG0AAMAAQQJAAQAIAHUAAMAAQQJAAUAFgH0AAMAAQQJAAYAEAIKAAMAAQQJAAoA1AIaVGFmaSBzY3JpcHQgYnkgTXVzYSBELiBBYmR1bGxhaGkuIEZvbnQgZHJhd24gZnJvbSB0aGUgc2NyaXB0J3MgY29uc3RydWN0aW9uIHJ1bGVzLlRhZmlSZWd1bGFyVGFmaS1SZWd1bGFyLTAuOFRhZmkgUmVndWxhciAwLjhWZXJzaW9uIDAuOFRhZmktdjA4RHJhd3MgSGF1c2EgKE1PUEFOTEEgTGF0aW4gc3BlbGxpbmcpIGFzIFRhZmkuIERpZ3JhcGhzIHNoIHRzIGRoIGJoIGdiIGtwIGdoIG5oICd5ICd3IGpvaW4gaW50byBvbmUgbGV0dGVyLgBUAGEAZgBpACAAcwBjAHIAaQBwAHQAIABiAHkAIABNAHUAcwBhACAARAAuACAAQQBiAGQAdQBsAGwAYQBoAGkALgAgAEYAbwBuAHQAIABkAHIAYQB3AG4AIABmAHIAbwBtACAAdABoAGUAIABzAGMAcgBpAHAAdAAnAHMAIABjAG8AbgBzAHQAcgB1AGMAdABpAG8AbgAgAHIAdQBsAGUAcwAuAFQAYQBmAGkAUgBlAGcAdQBsAGEAcgBUAGEAZgBpAC0AUgBlAGcAdQBsAGEAcgAtADAALgA4AFQAYQBmAGkAIABSAGUAZwB1AGwAYQByACAAMAAuADgAVgBlAHIAcwBpAG8AbgAgADAALgA4AFQAYQBmAGkALQB2ADAAOABEAHIAYQB3AHMAIABIAGEAdQBzAGEAIAAoAE0ATwBQAEEATgBMAEEAIABMAGEAdABpAG4AIABzAHAAZQBsAGwAaQBuAGcAKQAgAGEAcwAgAFQAYQBmAGkALgAgAEQAaQBnAHIAYQBwAGgAcwAgAHMAaAAgAHQAcwAgAGQAaAAgAGIAaAAgAGcAYgAgAGsAcAAgAGcAaAAgAG4AaAAgACcAeQAgACcAdwAgAGoAbwBpAG4AIABpAG4AdABvACAAbwBuAGUAIABsAGUAdAB0AGUAcgAuAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeQAAACwAOAA7AEQBAgEDAQQAQQBFAD8AXwEFAF4AYAA+AEAARgEGAQcAHQAPAEcBCAC4AQkBCgBIAQsAswAgAAQASQBKAQwBDQEOACEASwAQAEwBDwBNAE4BEABPAB8AUAERAPAAUQESARMBFAEVARYBFwEYARkBGgEbARwAUgEdAFMACwAMAR4BHwEgASEBIgEjASQBJQEmAScBKAEpASoBKwEsAS0BLgEvATABMQEyATMBNAE1ATYBNwE4ATkAEQAOAFQAIgAFALQAtQC2AFUAVgE6AAMAVwE7AFgBPABCAFkAWgE9AFsAXAE+AF0BPwFACWFjdXRlY29tYgRhbGlmCmFwb3N0cm9waGUCYmgJY2Fyb25jb21iDmNpcmN1bWZsZXhjb21iAmRoDGRvdGJlbG93Y29tYgdkb3Rjb21iBWVfZG90AmdiAmdoCWdyYXZlY29tYgVpX2RvdAJrcAptYWNyb25jb21iAm5oBG51bTAEbnVtMQRudW0yBG51bTMEbnVtNARudW01BG51bTYEbnVtNwRudW04BG51bTkFb19kb3QHcGNfMDBFMAdwY18wMEUxB3BjXzAwRTIHcGNfMDBFOAdwY18wMEU5B3BjXzAwRUEHcGNfMDBFQwdwY18wMEVEB3BjXzAwRUUHcGNfMDBGMgdwY18wMEYzB3BjXzAwRjQHcGNfMDBGOQdwY18wMEZBB3BjXzAwRkIHcGNfMDEwMQdwY18wMTEzB3BjXzAxMTcHcGNfMDExQgdwY18wMTJCB3BjXzAxNEQHcGNfMDE2QgdwY18wMUNFB3BjXzAxRDAHcGNfMDFEMgdwY18wMUQ0B3BjXzAyMjcHcGNfMDIyRgJzaAJ0cwV1X2RvdAJ3dwJ5eQN6d2oEenduagAAAAEAAAAOABwACgABACYAAkRGTFQAKmxhdG4AKgADY2FsdAAgbGlnYQAgcmxpZwAgAAQAAAABAB4ACgAAAAAAAQAAAAD//wADAAAAAQACAAEAUgAMAEYAHgAiACYATAAqAC4AMgA2ADoAPgBCAAEAUAABAFIAAQBUAAEAVgABAFgAAQBaAAEAXAABAF4AAQBgAAEAYgACAGQAagACAGoAcAABAAwABwAJABYAGwAhACgAKwAyAD4AaABrAG0ADAACACYAFwACACYAHAACABkAKQACABkALAACAEAAMwACACYAPwACABkAaQACACYAbAACAGgAbgACABkAdQACAHQAcgACAHEAIgACAAkAIwACACY=) format("truetype"); font-display: block; }
+@font-face { font-family: "TafiL"; src: url(data:font/ttf;base64,AAEAAAALAIAAAwAwR1NVQgJSAI8AAB6QAAABEE9TLzJQbRqPAAABOAAAAGBjbWFwMUU2+QAAA3wAAAKCZ2x5ZpzmEA8AAAb0AAARJGhlYWQtwQa2AAAAvAAAADZoaGVhA+ABuQAAAPQAAAAkaG10eOcBHsgAAAGYAAAB4mxvY2EPFBNpAAAGAAAAAPRtYXhwAIUAJwAAARgAAAAgbmFtZQR6OuwAABgYAAADtHBvc3Rwq6zcAAAbzAAAAsIAAQAAAAEAAOGsxxdfDzz1AAMD6AAAAADnPsYsAAAAAOdC/Zj+cP9WAbgCvAAAAAMAAgAAAAAAAAABAAADtv7UAAACEv5wAFoBuAABAAAAAAAAAAAAAAAAAAAAeAABAAAAeQAUAAUAEAAEAAIAAAAAAAAAAAAAAAAAAgABAAMCEAGQAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoAAAfwAAAAAAAAAAAAAAAFRBRkkAAAAgIB0DhP8GAGQDtgEsAAAAAAAAAAABXgK8AAAAIAACAhIAWgISAFoCEgBaAhIAWgISAFoAAP6OAhIAWgISAFoCEgBaAhIAWgISAHgCEgDrAhIAWgISAFoCEgBaAhIAWgISAIICEgBaAAD+egAA/noCEgBaAhIAWgISAFoCEgBaAhIAeAAA/s8AAP7KAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAAD+jgISAFoCEgBaAhIAggISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAAD+cAISAG4CEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgCCAhIAggISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAggISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgEsAAACEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoCEgBaAhIAWgISAFoAAAAAAAAAAAAAAAIAAAADAAAAFAADAAEAAAAUAAQCbgAAAGQAQAAFACQAIgAvADkAPwBfAH0AoADXAOIA6gDuAPQA9wD7AQEBEwEXARsBKwFEAU0BawGBAYoBmQG0Ac4B0AHSAdQCJwIvAlMCVwK8AwIDBAMHAwwDIx5jHrkezR7lIA0gECAUIBkgHf//AAAAIAAnADAAOgBBAGEAoADXAOAA6ADsAPIA9wD5AQEBEwEXARsBKwFDAU0BawGBAYoBmAGzAc4B0AHSAdQCJwIvAlMCVwK8AwADBAMHAwwDIx5iHrgeyh7kIAwgECATIBggHP//AAAAAAAEAAAAAAAA/8r/Wv9j/17/Xf9a/yH/Vv9R/0D/Pf86/ysAAP8K/u3+i/6NAAAAAP6L/or+if6I/jb+L/25/cD9SwAA/Sz9E/0G/PYAAAAAAAAAAAAA4BcAAAAA4EgAAQBkAGgAAAB2AIAAvAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANoAAAAAAAAAAADUANYAAAAAAAAAAAAAAAAAAAAAAAAAxgAAAAAAAAAAAMIAxADGAMwAzgAAAM4A0AAAAAAAagAfAGMABwBBAEIAMQBgABUAJwBfABgAFAAUAC4AHgAlAGIABgAJABEAFgB1ACAAIQAmAAEAKgArAC0ALwAyAHIAQABhAGcAaABrAAIAcABxAAMAdAB2AA8ACgAQAAgAbwAEAAkAEQAWABsAIAAhACYAKAAqACsALQAvADIAPgBAAGEAZwBoAGsAbQBwAHEAcwB0AHYADQALAA4AMwAzAGEAYQB1AHUAJAAFABMAaQBpABwAHAApACkAPwA/AG4AbgB4AHcAJwAdAGYABwAAAAAAFAAuAEcAYQBwAH4AkACfALIAxwDUAN8A9wERASwBPQFPAWUBeQGNAa4BxQHbAfEB/gIKAhcCKAI3AkMCVgJwAoQCmAKuAsgC1QLoAwEDDQMfAy8DSANfA3gDjgOgA7kDxgPnBAAEFwQqBDYETwRnBHwElAStBMIE3AT1BQgFFwUxBUMFVAVgBWwFeAWEBZAFnAWoBbQFwAXMBdgF5AXwBfwGCAYUBiAGLAY4BkQGUAZcBmgGdAaABowGmAakBroGzAblBwMHFgcnBzkHSAdhB3kHkQeRB6YHvgfPB+EH7QgGCB0INwhKCGIIeQiSCJIIkgACAFoAAAG4ArwAAwAHAAAzESERJxEhEVoBXij+8gK8/UQoAmz9lAAAAgBaAAABuAK8AAcACwAAEzUhESE1IREBNSEVWgFe/qIBIv7eAV4CgDz+hDwBBP2APDwAAAIAWgAAAbgCvAAHAAsAABMRMxEzETMRATUhFVo85jz+ogFeAUABfP7AAUD+hP7APDwAAwBaAAABuAK8AAMABwALAAAzNSEVATUhFQE1IRVaAV7+ogFe/qIBXjw8AUA8PAFAPDwAAAEAWgAAAbgBXgAFAAAzETMRIRVaPAEiAV7+3jwAAAH+jgGu/2oCqAADAAABNzMH/o6WRpYBrvr6AAABAFoAAAG4ArwABwAAMxEzESEVIRFaPAEi/t4CvP7APP7AAAABAFoBkAG4ArwABQAAEzUhESM1WgFePAKAPP7U8AABAFoB4AGGArwACAAAEzUXNTMXIycVWjwK5kaqAeDcOTnco6MAAAEAWgAAAbgCvAAJAAAzESEVIREhFSERWgFe/t4BIv7eArw8/vw8/sAAAAEAeAAAAaQBXgADAAATMxMjeEbmRgFe/qIAAQDrAAABJwD6AAMAADM1MxXrPPr6AAEAWgAAAbgCvAALAAAhESMRIxEhFSERIREBfOY8AV7+3gEiAUD+wAK8PP78/oQAAAEAWgAAAbgCvAALAAAzASE1MwEzASEVIwFaAQD/ABgBAEb/AAEAGP8AAUA8AUD+wDz+wAABAFoAAAG4ArwACwAAIQEjNSEBMwEzFSEBAXL/ABgBAP8ARgEAGP8AAQABQDwBQP7APP7AAAABAFoAAAGQArwABwAAMxEhFSMRMxVaATb6+gK8PP28PAAAAQCCAAABuAK8AAcAABM1IREhNTMRggE2/sr6AoA8/UQ8AkQAAQBaAAABuAK8AAkAABM1IREhESMRIRFaAV7+3jwBIgKAPP6E/sABfAEEAAAC/noBrv9+AqgAAwAHAAABMxcHNzczB/56RjwjIzxGXwKonlxcnvoAAf56Aa7/fgKoAAcAAAE3FzcXIycH/npfIyNfRjw8Aa76XFz6np4AAAUAWgAAAbgB4AADAAcACwAPABMAADM1MxUzNTMVJTUzFTM1MxUlNTMVWlC+UP6iUL5Q/qJQUFBQUMhQUFBQyFBQAAMAWgAAAbgBBAADAAcACwAANzUhFQU1MxUzNTMVWgFe/qJQvlDIPDzIUFBQUAACAFoAAAG4ArwABQAJAAAzESERIRERMxEjWgFe/t7m5gK8/oT+wAF8AQQAAAIAWgAAAbgCvAAFAAkAADMRMxEhEScRIxFaPAEiPOYCvP7A/oQ8AQT+/AAAAQB4AAABpAFeAAMAADMTMwN45kbmAV7+ogAB/s//Vv8f/6YAAwAABTUzFf7PUKpQUAAB/soB9P8kAk4AAwAAATUzFf7KWgH0WloAAAEAWgAAAbgBXgAHAAAzESEVIRUhFVoBXv7eASIBXjzmPAABAFoAAAG4AV4ABQAAMxEhFSERWgFe/t4BXjz+3gABAFoAqgG4AOYAAwAANzUhFVoBXqo8PAACAFoAZAG4AUAAAwAHAAA3NSEVJTUhFVoBXv6iAV5kPDygPDwAAAMAWgAAAbgCCAAFAAkADQAANxEzESEVBTUzFTM1MxVaPAEi/qJQvlCqAV7+3jyqUFBQUAABAFoAAAG4ArwACQAAMxEzETMRMxEhEVo85jz+3gK8/sABQP6E/sAAAQBaAAABuAK8AAkAADMRMxEhFSERIRVaPAEi/t4BIgK8/sA8/vw8AAIAWgAAAbgCvAAFAAkAADMRIRUhEQM1IRVaAV7+3jwBXgF8PP7AAoA8PAAAAgBaAAABuAK8AAcACwAAEzUhESE1IREBNSEVWgFe/qIBIv7eAV4BQDz+hDwBBAFAPDwAAAH+jgGu/2oCqAADAAABMxcj/o5GlkYCqPoAAQBaAAABuAFeAAYAABM1IRUBIwFaAV7+6EYBGAEiPDz+3gEiAAABAFoAAAG4ArwACwAAEzUhESERIRUhESERWgFe/t4BIv6iASICgDz+hP78PAF8AQQAAAEAggCqAZAA5gADAAA3NSEVggEOqjw8AAEAWgAAAbgBXgAHAAATNSERITUhNVoBXv6iASIBIjz+ojzmAAEAWgAAAbgBXgAFAAATNSERIxFaAV48ASI8/qIBIgAAAgBaAAABuAK8AAcACwAAMxEhESERIRUBMxEjWgFe/t4BIv7e5uYCvP6E/vw8AXwBBAABAFoAAAG4ArwACwAAMxEzETMRMxEhESEVWjzmPP7eASICvP7AAUD+hP78PAAAAgBaAAABuAK8AAcACwAAMxEhFSERIRUBNSEVWgFe/t4BIv6iAV4BfDz+/DwCgDw8AAABAFoAAAG4ArwACQAAExEzESERITUhEVo8ASL+ogEiAUABfP7A/oQ8AQQAAAEAWgAAAbgBXgAGAAATNSEVIQEjWgFe/ugBGEYBIjw8/t4AAAEAWgAAAbgCvAALAAATESEVIREhESE1IRFaAV7+3gEi/qIBIgFAAXw8/vz+hDwBBAAAAf5wAmL/fgKZAAMAAAE1IRX+cAEOAmI3NwAEAG4APAGkAfQAAwAHAAsADwAANzcXBzc3FyMDMxcHMyc3M254I1VVI3hG8EZVI0YjVUY83ECcnEDcAbicQECcAAACAFoAAAG4ArwABwALAAATESERITUhETURIxFaAV7+ogEi5gFAAXz9RDwBBDwBBP78AAIAWgAAAbgCvAAFAAkAABMRMxEhFQE1IRVaPAEi/qIBXgFAAXz+wDz+wDw8AAACAFoAAAG4ArwAAwAHAAAzESERJxEjEVoBXjzmArz9RDwCRP28AAEAWgAAAJYCvAADAAAzETMRWjwCvP1EAAEAWgAAAbgCvAALAAATNSERIREhFSERIRFaAV7+3gEi/qIBIgKAPP6E/vw8AXwBBAAAAQBaAAABuAK8AAsAABM1IREhNSERITUhEVoBXv6iASL+3gEiAoA8/UQ8AQQ8AQQAAQBaAAABuAK8AAkAACERIREzETMRMxEBfP7ePOY8AUABfP7AAUD9RAAAAQBaAAABuAK8AAsAADM1IREhESEVIREhEVoBIv7eAV7+3gEiPAEEAXw8/vz+hAAAAgBaAAABuAK8AAcACwAAMxEhFSERIREnESMRWgFe/t4BIjzmArw8/vz+hDwBBP78AAABAFoAAAG4ArwACQAAEzUhESMRITUhEVoBXjz+3gEiAoA8/UQBQDwBBAADAFoAAAG4ArwAAwAHAAsAADMRIREnESMRExEjEVoBXjzm5uYCvP1EPAEE/vwBQAEE/vwAAgBaAAABuAK8AAcACwAAMzUhESERIREDESMRWgEi/t4BXjzmPAEEAXz9RAF8AQT+/AACAFoAAAG4AV4AAwAHAAAzESERJTM1I1oBXv7e5uYBXv6iPOYAAAEAWgAAAbgBXgAFAAAzNSERMxFaASI8PAEi/qIAAAMAWgAAAbgCvAADAAcACwAAMxEhEScRIxEDNSEVWgFePOY8AV4BfP6EPAEE/vwCRDw8AAABAIIAAAGQArwABQAAATMDEyMDAUpGyMhGyAK8/qL+ogFeAAABAIIAAAGQArwABQAAEzMTAyMTgkbIyEbIArz+ov6iAV7//wBaAAABuAKoACYABAAAAAcAJAISAAD//wBaAAABuAKoACYABAAAAAcABQISAAD//wBaAAABuAKoACYABAAAAAcAEwISAAD//wBaAAABuAKoACYAGwAAAAcAJAISAAD//wBaAAABuAKoACYAGwAAAAcABQISAAD//wBaAAABuAKoACYAGwAAAAcAEwISAAD//wBaAAABuAKoACYAKAAAAAcAJAISAAD//wBaAAABuAKoACYAKAAAAAcABQISAAD//wBaAAABuAKoACYAKAAAAAcAEwISAAD//wBaAAABuAKoACYAPgAAAAcAJAISAAD//wBaAAABuAKoACYAPgAAAAcABQISAAD//wBaAAABuAKoACYAPgAAAAcAEwISAAD//wBaAAABuAKoACYAbQAAAAcAJAISAAD//wBaAAABuAKoACYAbQAAAAcABQISAAD//wBaAAABuAKoACYAbQAAAAcAEwISAAD//wBaAAABuAKZACYABAAAAAcAMAISAAD//wBaAAABuAKZACYAGwAAAAcAMAISAAD//wBaAAABuAJOACYAGwAAAAcAGgISAAD//wBaAAABuAKoACYAGwAAAAcAEgISAAD//wBaAAABuAKZACYAKAAAAAcAMAISAAD//wBaAAABuAKZACYAPgAAAAcAMAISAAD//wBaAAABuAKZACYAbQAAAAcAMAISAAD//wBaAAABuAKoACYABAAAAAcAEgISAAD//wBaAAABuAKoACYAKAAAAAcAEgISAAD//wBaAAABuAKoACYAPgAAAAcAEgISAAD//wBaAAABuAKoACYAbQAAAAcAEgISAAD//wBaAAABuAJOACYABAAAAAcAGgISAAD//wBaAAABuAJOACYAPgAAAAcAGgISAAAAAwBaAAABuAEYAAMABwALAAAzNTMVMzUzFSU1MxVaUL5Q/qJQUFBQUMhQUAABAFoAAAG4AV4ABwAAMxEhESMRIxFaAV485gFe/qIBIv7eAAACAFoAAAG4ArwABwALAAAzESEVIREhEScRIxFaAV7+3gEiPOYCvDz+/P6EPAEE/vwAAAMAWgAAAbgCCAAHAAsADwAAEzUhESE1ITUBNTMVMzUzFVoBXv6iASL+3lC+UAHMPP6iPOb+NFBQUFAAAAIAggGQAZACvAADAAcAABMRMxEzETMRgjyWPAGQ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) format("truetype"); font-display: block; }
 :root {
   /* Warm cream + chocolate brown, orange call-to-action, green and yellow accents (light is the default) */
   --bg: #f4efe6; --bg2: #efe7da; --surface: #fffaf2; --surface-solid: #fffaf2; --raise: #f8f2e8;
@@ -548,10 +548,45 @@ const LESSONS = [
   { id: "speed", level: "Advanced", title: "Speed round", desc: "How many letters in 60 seconds?", icon: "60s", sym: true, kind: "speed", isNew: true,
     intro: ["Name as many letters as you can in one minute. 20 or more gives three stars."], items: [], q: [] },
   { id: "final", level: "Advanced", title: "Final test", desc: "A mix of everything", icon: "★", sym: true, kind: "mixed", intro: ["Twenty questions from every lesson. Get 18 or more for three stars."], items: [], q: [], n: 20 },
+  /* ---------- Unit 4: Tafi in daily life (added Dec 2026; new ids only, so older progress is kept) */
+  { id: "daily", level: "Everyday", title: "Daily practice", desc: "5 minutes a day keeps Tafi fresh", icon: "📅", sym: true, kind: "daily", isNew: true,
+    intro: ["Eight quick questions every day. Letters and words you got wrong before come back first, the rest is a mix of what you've learned.", "Do it once a day to keep your 🔥 streak going."],
+    items: [], q: [], n: 8 },
+  { id: "name", level: "Everyday", title: "Write your name", desc: "Your name in Tafi, letter by letter", icon: "suna", kind: "word", widget: "name", isNew: true,
+    intro: ["Type your name and see it in Tafi. Tap each letter to watch it traced on Allon Tafi.", "Names start with a capital letter. Capital consonants look the same; capital vowels <b>A I U</b> have their own shapes (Lesson “Capital letters”). Write ɓ ɗ ƙ ƴ as <b>bh dh q 'y</b>, and ai, au as <b>ay, aw</b>: Zaynab, Hawwa."],
+    items: words([["Musa","name"],["Amina","name"],["Ibrahim","name"],["Fatima","name"],["Usman","name"],["Halima","name"],["Abubakar","name"],["Hadiza","name"],["Sani","name"],["Bilkisu","name"],["Garba","name"],["Zaynab","name"],["Yusuf","name"],["Maryam","name"],["Salisu","name"],["Hawwa","name"]]),
+    q: ["t2l", "spell", "type"] },
+  { id: "greet", level: "Everyday", title: "Greetings", desc: "Sannu, ina kwana, na gode…", icon: "sannu", kind: "word", isNew: true,
+    intro: ["Everyday greetings in Tafi spelling. Remember: <b>ay</b> and <b>aw</b> where Boko writes ai and au, so <i>sai</i> is <b>say</b> and <i>aiki</i> is <b>ayki</b>."],
+    items: words([["sannu","hello"],["ina kwana?","good morning"],["ina wuni?","good afternoon"],["barka da safiya","good morning (greeting)"],["barka da yamma","good evening"],["lafiya lau","very well"],["yaya gida?","how is the family?"],["yaya jiki?","how are you feeling?"],["yaya ayki?","how is work?"],["sannu da ayki","well done (at work)"],["barka da zuwa","welcome"],["na gode","thank you"],["madalla","excellent, thanks"],["say an jima","see you later"],["say gobe","see you tomorrow"],["a huta lafiya","rest well"],["allah ya kiyaye","may God protect"],["mu kwana lafiya","good night"]]),
+    q: ["t2l", "mean", "type"] },
+  { id: "time", level: "Everyday", title: "Months & time", desc: "Janairu… Disamba, yau, gobe, jiya", icon: "yaw", kind: "word", isNew: true,
+    intro: ["The days of the week are in the lesson “Body, days & colours”. Here are the months and words for time.", "<b>yau</b> (today) is written <b>yaw</b> in Tafi spelling."],
+    items: words([["janairu","January"],["fabrairu","February"],["maris","March"],["afrilu","April"],["mayu","May"],["yuni","June"],["yuli","July"],["agusta","August"],["satumba","September"],["oktoba","October"],["nuwamba","November"],["disamba","December"],["yaw","today"],["gobe","tomorrow"],["jiya","yesterday"],["jibi","the day after tomorrow"],["safiya","morning"],["yamma","evening"],["dare","night"],["mako","week"],["wata","month"],["shekara","year"],["awa","hour"],["qarfe biyu","two o'clock"]]),
+    q: ["t2l", "mean", "spell", "type"] },
+  { id: "money", level: "Everyday", title: "Big numbers & money", desc: "Prices, dates and phone numbers", icon: "₦", sym: true, kind: "number", isNew: true,
+    intro: ["Tafi numbers are written digit by digit, so any big number is easy once you know 0 to 9: a price like 2500, a year like 2026, a phone number like 0803.", "<b>dhari</b> = hundred, <b>dubu</b> = thousand. <i>Nawa ne?</i> = How much is it?"],
+    items: [["10","goma"],["20","ashirin"],["50","hamsin"],["100","dhari"],["200","dhari biyu"],["500","dhari biyar"],["1000","dubu"],["2000","dubu biyu"],["2500","dubu biyu da dhari biyar"],["5000","dubu biyar"],["10000","dubu goma"],["2026","dubu biyu da ashirin da shidda"]].map(([n, m]) => it(n, n, n, m)),
+    q: ["t2l", "l2t", "typenum"] },
+  { id: "proverbs", level: "Everyday", title: "Proverbs", desc: "Karin magana in Tafi", icon: "karin", kind: "sentence", isNew: true,
+    intro: ["Short Hausa proverbs (karin magana) to read in Tafi. Read each one slowly, then say what it means."],
+    items: words([["sannu-sannu ba ta hana zuwa.","slowly but surely, you still arrive"],["hannu dhaya ba ya dhawkar jinka.","one hand can't lift a roof (we need each other)"],["ilimi gishirin zaman duniya.","knowledge is the salt of life"],["haquri maganin duniya.","patience is the cure for life's troubles"],["rashin sani ya fi dare duhu.","not knowing is darker than night"],["ruwa ba ya tsami banza.","water doesn't go sour for nothing (there's always a reason)"],["komay nisan jifa, qasa zay fadho.","however far you throw, it falls to the ground"],["zomo ba ya kamuwa daga zawne.","you can't catch a rabbit sitting down"]]),
+    q: ["mean", "type"] },
+  { id: "stories", level: "Everyday", title: "Short stories", desc: "Read three little stories", icon: "labari", kind: "reading", widget: "reading", isNew: true,
+    intro: ["Three very short stories, each a bit harder than the last. Read each line in Tafi first, then tap it to check the Boko."],
+    texts: [
+      { title: "1. Musa da karensa", lines: ["musa yana da kare.", "kowace safiya suna tafiya gona.", "karen yana son ruwa sosay.", "musa yana son karensa."] },
+      { title: "2. A kasuwa", lines: ["yaw ranar kasuwa ce.", "amina ta tafi kasuwa da uwarta.", "sun sayi shinkafa da kifi.", "kifin naira dhari biyar ne.", "sun dawo gida da farin ciki."] },
+      { title: "3. Koyon tafi", lines: ["ina koyon rubutun tafi.", "kowace rana ina karanta kalmomi.", "yanzu ina iya rubuta sunana.", "gobe zan rubuta wa abokina wasiqa.", "rubutun tafi yana da sawqi!"] },
+    ],
+    items: [], q: ["t2l"] },
+  { id: "cert", level: "Everyday", title: "Your certificate", desc: "Finish the Final test, get your certificate", icon: "🎓", sym: true, kind: "cert", widget: "cert", isNew: true,
+    intro: ["When you have passed the <b>Final test</b>, write your name here and get a certificate with your name in Tafi. Save it or share it."],
+    items: [], q: [] },
 ];
 const byId = Object.fromEntries(LESSONS.map(L => [L.id, L]));
 // reading lesson: each line becomes an item so it can be quizzed and reviewed
-for (const tx of byId.read.texts) for (const ln of tx.lines) byId.read.items.push(it(ln, ln, ln, tx.title));
+for (const R of LESSONS) if (R.texts) for (const tx of R.texts) for (const ln of tx.lines) R.items.push(it(ln, ln, ln, tx.title));
 
 /* ============================================================ progress (this device only; same key as before) */
 const KEY = "koyon-tafi-v1";
@@ -658,12 +693,14 @@ const UNITS = [
   { level: "Beginner", k: "Unit 1", t: "Tafi basics", em: "board, cube & letters" },
   { level: "Intermediate", k: "Unit 2", t: "Numbers, words", em: "& signs" },
   { level: "Advanced", k: "Unit 3", t: "Read, write &", em: "master Tafi" },
+  { level: "Everyday", k: "Unit 4", t: "Tafi in", em: "daily life" },
 ];
 const DECK_COLORS = ["orange", "green", "yellow", "brown"];
 const PREVIEW = {
   how: "b d f", allon: "1 2 3", cuboid: "c h j", vowels: "a e i o u", cons1: "b c d f", cons2: "l m n s", special: "bh dh q 'y",
   syll: "ba be bi", words1: "ruwa", numbers: "2026", words2: "qasa", body: "kay", signs: ". , ? !", caps: "A E I O U",
   sent: "zo nan.", read: "sha-biyar", tones: "à á ā", other: "gb kp", speed: "60", final: "★",
+  daily: "🔥", name: "Musa", greet: "sannu", time: "yaw gobe", money: "2500", proverbs: "haquri", stories: "labari", cert: "🎓",
 };
 let flippedCard = null;
 function renderHome() {
@@ -690,6 +727,8 @@ function renderHome() {
         el("div", { class: "fc-desc" }, L.desc));
       if (L.kind === "speed") back.append(el("button", { class: "fc-go", onclick: e => { e.stopPropagation(); speedRound(); } }, "Start ⚡"));
       else if (L.kind === "mixed") back.append(el("button", { class: "fc-go", onclick: e => { e.stopPropagation(); quiz(L); } }, "Start test"));
+      else if (L.kind === "daily") back.append(el("button", { class: "fc-go", onclick: e => { e.stopPropagation(); quiz(L); } }, "Start today's practice"));
+      else if (L.kind === "cert") back.append(el("button", { class: "fc-go", onclick: e => { e.stopPropagation(); openLesson(L); } }, "Open 🎓"));
       else back.append(el("button", { class: "fc-go", onclick: e => { e.stopPropagation(); quiz(L); } }, stars ? "Practise +10 XP" : "Start +10 XP"),
         el("button", { class: "fc-learn", onclick: e => { e.stopPropagation(); openLesson(L); } }, "📖 Learn"));
       inner.append(cover, back);
@@ -718,13 +757,15 @@ function openLesson(L) {
   for (const line of L.intro) p.append(el("p", { html: line }));
   const btns = el("div", { class: "btns" });
   if (L.kind === "speed") btns.append(el("button", { class: "primary", onclick: speedRound }, "Start ▶"), P.speed ? el("span", { class: "muted small", style: "align-self:center" }, `Your best: ${P.speed}`) : null);
+  else if (L.kind === "daily") btns.append(el("button", { class: "primary", onclick: () => quiz(L) }, "Start today's practice ▶"));
+  else if (L.kind === "cert") { /* the certificate maker is the whole lesson */ }
   else {
     if (L.kind !== "mixed") btns.append(el("button", { class: "secondary", onclick: () => flashcards(L) }, "Flashcards"));
     btns.append(el("button", { class: "primary", onclick: () => quiz(L) }, L.kind === "mixed" ? "Start the test" : "Practice quiz"));
   }
   p.append(btns);
   $view.append(p);
-  const W = { builder: builderWidget, allon: allonWidget, cuboid: cuboidWidget, vowels: vowelsWidget, sets: setsWidget, syllables: syllablesWidget, numbers: numbersWidget, reading: readingWidget }[L.widget];
+  const W = { builder: builderWidget, allon: allonWidget, cuboid: cuboidWidget, vowels: vowelsWidget, sets: setsWidget, syllables: syllablesWidget, numbers: numbersWidget, reading: readingWidget, name: nameWidget, cert: certWidget }[L.widget];
   if (W) $view.append(W(L));
   if (L.items.length && !["reading"].includes(L.kind) && L.widget !== "syllables") {
     const wide = ["word", "sentence"].includes(L.kind);
@@ -738,7 +779,7 @@ function openLesson(L) {
     $view.append(el("div", { class: "panel" }, el("h3", {}, wide ? "Read these (tap one)" : "Tap any card to see it traced"), cards));
   }
   $view.append(el("div", { class: "btns", style: "justify-content:center;margin-bottom:8px" },
-    L.kind === "speed" ? null : el("button", { class: "primary", onclick: () => quiz(L) }, L.kind === "mixed" ? "Start the test" : "Practice quiz ▶")));
+    ["speed", "cert", "daily"].includes(L.kind) ? null : el("button", { class: "primary", onclick: () => quiz(L) }, L.kind === "mixed" ? "Start the test" : "Practice quiz ▶")));
 }
 function bigCard(item) {
   const sheet = el("div", { class: "sheet" }, tafi(item.t, "g"), el("div", { class: "nm", style: "font-family:var(--display);font-weight:800;font-size:1.3rem;margin-top:6px" }, item.label), item.m ? el("p", { class: "muted" }, item.m) : null);
@@ -997,6 +1038,87 @@ function readingWidget(L) {
   return box;
 }
 
+/* ---------- widget: your name */
+function nameWidget(L) {
+  const box = el("div", { class: "panel" }, el("h3", {}, "Your name in Tafi"));
+  let saved = ""; try { saved = localStorage.getItem(KEY + "-name") || ""; } catch (e) {}
+  const inp = el("input", { type: "text", autocomplete: "off", autocapitalize: "words", spellcheck: "false", placeholder: "Type your name", "aria-label": "Your name", maxlength: "40" });
+  inp.value = saved;
+  const big = el("div", { class: "live", lang: "ha", style: "font-size:48px;text-align:center" });
+  const tiles = el("div", { class: "cards", style: "margin-top:10px" });
+  const hint = el("p", { class: "small muted", style: "margin-top:8px" });
+  const upd = () => {
+    const v = inp.value.trim();
+    try { localStorage.setItem(KEY + "-name", v); } catch (e) {}
+    big.textContent = v;
+    tiles.replaceChildren();
+    for (const t of (v.match(/sh|ts|dh|bh|gb|kp|gh|nh|'y|'w|[^\s]/gi) || [])) {
+      const l = /^[AIU]$/.test(t) ? t : t.toLowerCase();
+      const s = segsOf(l);
+      tiles.append(el("button", { class: "card", onclick: () => s ? showLetter(l) : null }, tafi(t, "g"), el("div", { class: "l" }, s ? lab(l) : t)));
+    }
+    hint.textContent = v ? "Tap a letter to watch it traced. Now copy it by hand on paper three times." : "";
+  };
+  inp.addEventListener("input", upd);
+  box.append(el("div", { class: "typein" }, inp), big, hint, tiles,
+    el("p", { class: "small", style: "margin-top:12px" }, "Want it as a picture? ", el("a", { href: "./" }, "Open the image maker")));
+  upd();
+  return box;
+}
+
+/* ---------- widget: certificate (drawn on a canvas, saved as a picture) */
+function certWidget(L) {
+  const box = el("div", { class: "panel" }, el("h3", {}, "🎓 Certificate"));
+  const done = LESSONS.filter(x => P.best[x.id] >= 1 && x.kind !== "cert").length, all = LESSONS.filter(x => x.kind !== "cert").length;
+  if (!(P.best.final >= 1)) {
+    box.append(el("p", {}, `You've finished ${done} of ${all} lessons.`), el("p", { class: "muted" }, "Pass the Final test (Lesson " + (LESSONS.indexOf(byId.final) + 1) + ") with at least one star, then come back here for your certificate."),
+      el("div", { class: "btns" }, el("button", { class: "primary", onclick: () => openLesson(byId.final) }, "Go to the Final test")));
+    return box;
+  }
+  let saved = ""; try { saved = localStorage.getItem(KEY + "-name") || ""; } catch (e) {}
+  const inp = el("input", { type: "text", autocomplete: "off", autocapitalize: "words", spellcheck: "false", placeholder: "Your full name", "aria-label": "Your name", maxlength: "40" });
+  inp.value = saved;
+  const cv = el("canvas", { width: "1200", height: "850", style: "width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin-top:10px", "aria-label": "Your certificate" });
+  const draw = async () => {
+    const name = inp.value.trim() || "Sunanka";
+    try { localStorage.setItem(KEY + "-name", inp.value.trim()); } catch (e) {}
+    try { await document.fonts.load('80px "TafiL"', name); await document.fonts.load('800 60px "Fraunces"'); } catch (e) {}
+    const c = cv.getContext("2d"), W = 1200, H = 850;
+    c.fillStyle = "#fffaf2"; c.fillRect(0, 0, W, H);
+    c.strokeStyle = "#ff7a1a"; c.lineWidth = 18; c.strokeRect(30, 30, W - 60, H - 60);
+    c.strokeStyle = "#2f9e44"; c.lineWidth = 4; c.strokeRect(62, 62, W - 124, H - 124);
+    c.textAlign = "center"; c.fillStyle = "#2b1d14";
+    c.font = '700 34px "Fraunces", Georgia, serif'; c.fillText("Koyon Tafi", W / 2, 150);
+    c.font = '800 64px "Fraunces", Georgia, serif'; c.fillText("Takardar Shaida", W / 2, 230);
+    c.font = '500 26px "Inter", "Segoe UI", sans-serif'; c.fillStyle = "#7a6a5d"; c.fillText("Certificate of learning · This certifies that", W / 2, 290);
+    const fit = (txt, font, max, size) => { let s = size; do { c.font = font.replace("SIZE", s); s -= 4; } while (c.measureText(txt).width > max && s > 20); };
+    c.fillStyle = "#ff7a1a"; fit(name, 'SIZEpx "TafiL"', W - 220, 110); c.fillText(name, W / 2, 430);
+    c.fillStyle = "#2b1d14"; fit(name, '800 SIZEpx "Fraunces", Georgia, serif', W - 220, 52); c.fillText(name, W / 2, 510);
+    c.font = '500 28px "Inter", "Segoe UI", sans-serif';
+    c.fillText("can read and write Hausa in the Tafi script", W / 2, 580);
+    c.fillStyle = "#7a6a5d"; c.font = '500 24px "Inter", "Segoe UI", sans-serif';
+    c.fillText(`${done} lesson${done === 1 ? "" : "s"} completed · ⚡ ${P.xp || 0} XP · ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`, W / 2, 630);
+    c.font = 'italic 22px "Inter", "Segoe UI", sans-serif';
+    c.fillText("Tafi script by Engr. Musa D. Abdullahi", W / 2, 740);
+    c.fillStyle = "#ff7a1a"; c.font = '64px "TafiL"'; c.fillText("tafi", W / 2, 700);
+  };
+  let timer = null;
+  inp.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(draw, 250); });
+  const fileName = () => "Tafi-certificate-" + (inp.value.trim() || "me").replace(/[^A-Za-z0-9'-]+/g, "-") + ".png";
+  const saveBtn = el("button", { class: "primary", onclick: () => cv.toBlob(b => {
+    const a = el("a", { href: URL.createObjectURL(b), download: fileName() }); document.body.append(a); a.click(); a.remove();
+    if (!(P.best.cert >= 3)) { P.best.cert = 3; save(); }
+  }) }, "⬇ Save picture");
+  const row = el("div", { class: "btns" }, saveBtn);
+  if (navigator.canShare) row.append(el("button", { class: "secondary", onclick: () => cv.toBlob(async b => {
+    const f = new File([b], fileName(), { type: "image/png" });
+    if (navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: "My Tafi certificate" }); if (!(P.best.cert >= 3)) { P.best.cert = 3; save(); } } catch (e) {} }
+  }) }, "Share"));
+  box.append(el("p", { class: "small muted" }, "Madalla! You passed the Final test. Write your name the way you want it on the certificate."), el("div", { class: "typein" }, inp), cv, row);
+  draw();
+  return box;
+}
+
 /* ============================================================ flashcards */
 function flashcards(L) {
   let deck = shuffle(L.items), i = 0, flipped = false;
@@ -1032,6 +1154,22 @@ function canAsk(item, type) {
 }
 function makeQuestions(L, n) {
   const out = [];
+  if (L.kind === "daily") {
+    // missed items first (up to half), then a mix from lessons already started (or the first lessons)
+    const weak = [];
+    for (const [k, st] of Object.entries(P.stats)) {
+      const id = k.slice(0, k.indexOf("|")), l = k.slice(k.indexOf("|") + 1), S = byId[id];
+      const item = S && S.items.find(x => x.l === l);
+      if (item && st.w > 0 && S.q.length) weak.push({ S, item, score: st.w * 2 - st.r });
+    }
+    weak.sort((a, b) => b.score - a.score);
+    for (const w of weak.slice(0, Math.floor(n / 2))) { const types = w.S.q.filter(t => t !== "typenum" && canAsk(w.item, t)); out.push(oneQuestion(w.S, w.item, types.length ? pick(types) : "t2l")); }
+    let pool = LESSONS.filter(x => x.items.length && x.q.length && P.best[x.id] >= 1);
+    if (pool.length < 2) pool = ["vowels", "cons1", "special", "words1"].map(id => byId[id]);
+    let guard = 0;
+    while (out.length < n && guard++ < 200) { const S = pick(pool), item = pick(S.items), type = pick(S.q); if (type !== "typenum" && canAsk(item, type)) out.push(oneQuestion(S, item, type)); }
+    return shuffle(out);
+  }
   if (L.kind === "mixed") {
     const pool = LESSONS.filter(x => x.items.length && x.q.length && !["mixed", "speed"].includes(x.kind));
     while (out.length < n) { const S = pick(pool), item = pick(S.items), type = pick(S.q); if (canAsk(item, type)) out.push(oneQuestion(S, item, type)); }
@@ -1201,7 +1339,7 @@ function quiz(L, gen, back) {
   function finish() {
     const stars = starsFor(firstOk, total);
     if (L.id && stars > (P.best[L.id] || 0)) P.best[L.id] = stars;
-    const xp = firstOk + (L.kind === "mixed" ? 10 : 5);
+    const xp = firstOk + (["mixed", "daily"].includes(L.kind) ? 10 : 5);
     earn(xp);
     const secs = Math.round((Date.now() - t0) / 1000);
     S.bar.style.width = "100%";

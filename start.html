@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ha">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fara a nan · Tafi</title>
+<meta name="description" content="Start here: learn Tafi, get the Tafi keyboard and show websites in Tafi. Steps for iPhone, Android and computer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+@font-face { font-family: "TafiWeb"; src: url("Tafi.ttf") format("truetype"); }
+:root {
+  --bg: #f4efe6; --bg2: #efe7da; --surface: #fffaf2; --raise: #f8f2e8; --fg: #2b1d14; --muted: #7a6a5d; --line: #e5dacb;
+  --accent: #ff7a1a; --accent-soft: #ffe9d6; --accent-shadow: #d1600b; --green: #2f9e44; --green-soft: #e2f2e5; --gold: #f6c21c; --brown: #6b4423;
+  --display: "Fraunces", Georgia, serif; --body: "Inter", "Segoe UI", system-ui, sans-serif; color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: linear-gradient(180deg, var(--bg2), var(--bg) 380px) no-repeat, var(--bg); color: var(--fg); font: 16px/1.55 var(--body); -webkit-text-size-adjust: 100%; }
+.wrap { max-width: 640px; margin: 0 auto; padding: 18px max(16px, env(safe-area-inset-left, 0px)) 60px; }
+header { display: flex; align-items: center; gap: 12px; }
+.mark { font-family: "TafiWeb"; font-feature-settings: "liga" 1, "calt" 1; font-size: 34px; color: var(--accent); line-height: 1; }
+h1 { font-family: var(--display); font-weight: 800; font-size: 1.6rem; margin: 0; flex: 1; }
+h2 { font-family: var(--display); font-weight: 800; font-size: 1.2rem; margin: 0; }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; background: var(--surface); }
+.lang button { font: inherit; font-weight: 700; font-size: .85rem; border: 0; background: none; padding: 7px 12px; cursor: pointer; color: var(--muted); }
+.lang button[aria-pressed="true"] { background: var(--fg); color: #fff; }
+.hello { background: var(--brown); color: #fff; border-radius: 20px; padding: 18px; margin: 16px 0 10px; }
+.hello .big { font-family: var(--display); font-weight: 800; font-size: 1.35rem; }
+.hello p { margin: 4px 0 0; opacity: .9; }
+.devices { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.devices button { font: inherit; font-weight: 700; font-size: .85rem; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; border-radius: 99px; padding: 6px 12px; cursor: pointer; }
+.devices button[aria-pressed="true"] { background: #fff; color: var(--brown); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; margin: 12px 0; overflow: hidden; }
+.card > .head { display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center; width: 100%; padding: 14px; font: inherit; color: inherit; background: none; border: 0; text-align: left; cursor: pointer; }
+.card .num { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; }
+.c1 .num { background: var(--accent-soft); } .c2 .num { background: var(--green-soft); } .c3 .num { background: #fff3c4; } .c4 .num { background: #f0e2d6; }
+.card .sub { color: var(--muted); font-size: .88rem; }
+.card .chev { font-size: 20px; color: var(--muted); transition: transform .2s; }
+.card.open .chev { transform: rotate(90deg); }
+.card .body { display: none; padding: 0 14px 16px; }
+.card.open .body { display: block; }
+.pic { background: var(--raise); border: 1px solid var(--line); border-radius: 16px; min-height: 150px; display: grid; place-items: center; text-align: center; padding: 16px; gap: 10px; }
+.pic .emo { font-size: 46px; line-height: 1; }
+.chip { display: inline-block; background: var(--fg); color: #fff; font-weight: 700; border-radius: 10px; padding: 7px 12px; font-size: .9rem; box-shadow: 0 0 0 4px rgba(255,122,26,.35); }
+.chip.light { background: #fff; color: var(--fg); border: 1px solid var(--line); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; }
+.chips .arr { color: var(--muted); font-weight: 800; }
+.stepno { display: flex; align-items: center; justify-content: space-between; margin: 12px 0 6px; font-size: .85rem; color: var(--muted); font-weight: 700; }
+.dots { display: flex; gap: 5px; } .dots i { width: 8px; height: 8px; border-radius: 99px; background: var(--line); } .dots i.on { background: var(--accent); width: 20px; }
+.text { font-size: 1.05rem; margin: 6px 0 4px; }
+.note { color: var(--muted); font-size: .9rem; margin: 4px 0; }
+.nav { display: flex; gap: 8px; margin-top: 14px; }
+.btn { font: inherit; font-weight: 800; border-radius: 14px; padding: 12px 16px; cursor: pointer; border: 2px solid var(--line); background: var(--surface); color: var(--fg); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn.go { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 4px 0 var(--accent-shadow); }
+.btn.act { background: var(--green); border-color: var(--green); color: #fff; box-shadow: 0 4px 0 #237a34; width: 100%; margin-top: 10px; }
+.btn.grow { flex: 1; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+.tabs { display: flex; gap: 6px; margin: 2px 0 10px; flex-wrap: wrap; }
+.tabs button { font: inherit; font-weight: 700; font-size: .85rem; border: 1px solid var(--line); background: var(--raise); color: var(--fg); border-radius: 99px; padding: 6px 12px; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.done { background: var(--green-soft); border-radius: 14px; padding: 12px; margin-top: 10px; font-weight: 600; }
+.warn { background: var(--accent-soft); border-radius: 14px; padding: 10px 12px; font-size: .92rem; margin: 0 0 10px; }
+footer { color: var(--muted); font-size: .85rem; text-align: center; margin-top: 26px; }
+a { color: var(--accent-shadow); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mark" aria-hidden="true">tafi</div>
+    <h1 id="title">Fara a nan</h1>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-l="ha">Hausa</button><button data-l="en">English</button>
+    </div>
+  </header>
+  <div class="hello">
+    <div class="big" id="hello"></div>
+    <p id="hello2"></p>
+    <div class="devices" role="group" aria-label="Device"></div>
+  </div>
+  <div id="cards"></div>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+"use strict";
+/* Start here: works out the device, then shows only the steps for it, one at a time.
+   Nothing is sent anywhere; the device check happens in this browser. */
+const T = {
+  ha: {
+    title: "Fara a nan", foot: "Rubutun Tafi na Injiniya Musa D. Abdullahi ne.",
+    hello: { ios: "Barka! Kana amfani da iPhone 📱", android: "Barka! Kana amfani da Android 📱", pc: "Barka! Kana amfani da kwamfuta 💻" },
+    hello2: "Ga matakai uku masu sauƙi. Za ka iya farawa da kowane.", notMine: "Ba wannan ba ne?",
+    dev: { ios: "iPhone", android: "Android", pc: "Kwamfuta" },
+    step: (i, n) => `Mataki ${i} cikin ${n}`, back: "← Baya", next: "Gaba →", finish: "Na gama ✓",
+    allDone: "Madalla! Ka gama wannan ɓangaren. 🎉",
+  },
+  en: {
+    title: "Start here", foot: "The Tafi script is by Engr. Musa D. Abdullahi.",
+    hello: { ios: "Welcome! You're on an iPhone 📱", android: "Welcome! You're on Android 📱", pc: "Welcome! You're on a computer 💻" },
+    hello2: "Three easy parts. Start with any of them.", notMine: "Not right?",
+    dev: { ios: "iPhone", android: "Android", pc: "Computer" },
+    step: (i, n) => `Step ${i} of ${n}`, back: "← Back", next: "Next →", finish: "I'm done ✓",
+    allDone: "Well done! You've finished this part. 🎉",
+  },
+};
+const LEARN = { emo: "📚", ha: ["Koyi Tafi", "Darussa da wasanni, daga farko har ƙarshe"], en: ["Learn Tafi", "Lessons and games, from beginner to advanced"] };
+const KEYB = { emo: "⌨️", ha: ["Allon rubutun Tafi", "Rubuta Tafi a wayarka ko kwamfuta"], en: ["The Tafi keyboard", "Type Tafi on your phone or computer"] };
+const SHOW = { emo: "🌐", ha: ["Nuna shafuka da Tafi", "Kowane shafin intanet ya koma Tafi"], en: ["Show websites in Tafi", "Turn any web page into Tafi"] };
+const IMG = { emo: "🖼️", ha: ["Yi hoto da Tafi", "Rubuta saƙo, ka aika shi a WhatsApp a matsayin hoto"], en: ["Make a Tafi picture", "Write a message and send it on WhatsApp as a picture"] };
+
+const KMP = "tafi_hausa.kmp", USERJS = "show-in-tafi.user.js", EXT = "show-in-tafi-extension.zip";
+// step: { emo, chips: [labels to tap, in the order you tap them], ha, en, note?: {ha,en}, act?: {href|copy, ha, en} }
+const S = (emo, chips, ha, en, more = {}) => ({ emo, chips, ha, en, ...more });
+const act = (href, ha, en, extra = {}) => ({ href, ha, en, ...extra });
+
+const KEYBOARD = {
+  ios: [
+    S("📲", ["App Store", "Keyman"], "Sauke manhajar Keyman kyauta daga App Store.", "Install the free Keyman app from the App Store.",
+      { act: act("https://keyman.com/iphone-and-ipad/", "Buɗe shafin Keyman", "Open the Keyman page") }),
+    S("⬇️", ["Download"], "Danna maɓallin ƙasa a cikin Safari. Idan ya tambaya, danna Download.", "Tap the button below in Safari. If it asks, tap Download.",
+      { act: act(KMP, "Sauke allon Tafi", "Download the Tafi keyboard", { download: true }) }),
+    S("📂", ["⬇ Downloads", "tafi_hausa.kmp", "Share ⬆", "Keyman", "Install"], "A Safari danna alamar ⬇ (Downloads), danna tafi_hausa.kmp, sai Share ⬆ ka zaɓi Keyman. Danna Install.", "In Safari tap the ⬇ (Downloads) icon, tap tafi_hausa.kmp, then Share ⬆ and choose Keyman. Tap Install.",
+      { note: { ha: "Idan bai yi ba: aika fayil ɗin wa kanka a WhatsApp, ka buɗe shi, Share ⬆ → Keyman.", en: "If that doesn't work: send the file to yourself on WhatsApp, open it, then Share ⬆ → Keyman." } }),
+    S("⚙️", ["Settings", "General", "Keyboard", "Keyboards", "Add New Keyboard", "Keyman"], "Buɗe Settings → General → Keyboard → Keyboards → Add New Keyboard, ka zaɓi Keyman.", "Open Settings → General → Keyboard → Keyboards → Add New Keyboard and choose Keyman."),
+    S("🌐", ["hold 🌐", "Keyman", "Tafi (Hausa)"], "A kowace manhaja, riƙe alamar 🌐 a allon rubutu ka zaɓi Keyman. Maɓallan za su bayyana da Tafi.", "In any app, hold the 🌐 key on the keyboard and choose Keyman. The keys show Tafi.",
+      { note: { ha: "A WhatsApp saƙon zai bayyana da haruffan Boko. A cikin manhajar Keyman kuwa zai bayyana da Tafi.", en: "In WhatsApp the message shows in normal letters. Inside the Keyman app it shows in Tafi." } }),
+  ],
+  android: [
+    S("📲", ["Play Store", "Keyman"], "Sauke manhajar Keyman kyauta daga Play Store.", "Install the free Keyman app from the Play Store.",
+      { act: act("https://play.google.com/store/apps/details?id=com.tavultesoft.kmapro", "Buɗe Keyman a Play Store", "Open Keyman in the Play Store") }),
+    S("⬇️", ["Download"], "Danna maɓallin ƙasa don sauke allon Tafi.", "Tap the button below to download the Tafi keyboard.",
+      { act: act(KMP, "Sauke allon Tafi", "Download the Tafi keyboard", { download: true }) }),
+    S("📂", ["Keyman", "Settings", "Install keyboard", "Install from local file", "tafi_hausa.kmp"], "Buɗe Keyman → Settings → Install keyboard → Install from local file, ka zaɓi tafi_hausa.kmp a cikin Downloads.", "Open Keyman → Settings → Install keyboard → Install from local file, and pick tafi_hausa.kmp in Downloads."),
+    S("✅", ["Enable Keyman", "Turn on"], "Keyman zai tambaye ka ka kunna shi a matsayin allon rubutu. Kunna shi.", "Keyman asks you to turn it on as a keyboard. Turn it on."),
+    S("🌐", ["🌐", "Tafi (Hausa)"], "Lokacin rubutu, danna alamar 🌐 ka zaɓi Tafi (Hausa).", "When typing, tap the 🌐 key and choose Tafi (Hausa).",
+      { note: { ha: "A WhatsApp saƙon zai bayyana da haruffan Boko. A cikin manhajar Keyman kuwa zai bayyana da Tafi.", en: "In WhatsApp the message shows in normal letters. Inside the Keyman app it shows in Tafi." } }),
+  ],
+  pc: [
+    S("💻", ["keyman.com", "Download"], "Sauke Keyman na Windows kyauta daga keyman.com, ka girka shi.", "Download the free Keyman for Windows from keyman.com and install it.",
+      { act: act("https://keyman.com/windows/", "Buɗe shafin Keyman", "Open the Keyman page") }),
+    S("⬇️", ["Download"], "Sauke allon rubutun Tafi.", "Download the Tafi keyboard.", { act: act(KMP, "Sauke allon Tafi", "Download the Tafi keyboard", { download: true }) }),
+    S("📂", ["Downloads", "tafi_hausa.kmp", "Install"], "Danna tafi_hausa.kmp sau biyu a cikin Downloads, sai Install.", "Double-click tafi_hausa.kmp in Downloads, then click Install."),
+    S("⌨️", ["⊞ Windows + Space", "Tafi (Hausa)"], "Danna Windows + Space ka zaɓi Tafi (Hausa). A Word, zaɓi font ɗin Tafi don ganin Tafi.", "Press Windows + Space and choose Tafi (Hausa). In Word, choose the Tafi font to see Tafi."),
+  ],
+};
+
+const userscriptSteps = {
+  ios: [
+    S("🔑", ["Keyman", "🌐 Browser"], "Hanya mafi sauƙi: buɗe manhajar Keyman ka danna burauzar ta. Kowane shafi zai bayyana da Tafi.", "Easiest way: open the Keyman app and tap its browser. Every page shows in Tafi.",
+      { note: { ha: "Kana son Tafi a cikin Safari? Ci gaba zuwa mataki na gaba.", en: "Want Tafi in Safari too? Go to the next step." } }),
+    S("📲", ["App Store", "Userscripts"], "Sauke manhajar Userscripts kyauta daga App Store, ka buɗe ta sau ɗaya.", "Install the free Userscripts app from the App Store and open it once.",
+      { note: { ha: "Idan ta tambaye ka folda, zaɓi kowace folda a On My iPhone.", en: "If it asks for a folder, pick any folder in On My iPhone." } }),
+    S("⚙️", ["Settings", "Apps", "Safari", "Extensions", "Userscripts", "On"], "Buɗe Settings → Apps → Safari → Extensions → Userscripts. Kunna shi, ka bari ya yi aiki a duk shafuka.", "Open Settings → Apps → Safari → Extensions → Userscripts. Turn it on and allow it on all websites."),
+    S("📜", ["aA", "Userscripts", "Install"], "Danna maɓallin ƙasa a Safari. Sai ka danna aA → Userscripts → Install. Idan ya tambaya ko ka amince, ka ce eh.", "Tap the button below in Safari. Then tap aA → Userscripts → Install. If it asks whether you trust it, say yes.",
+      { act: act(USERJS, "Buɗe rubutun Show in Tafi", "Open the Show in Tafi script") }),
+    S("🔁", ["aA", "Userscripts", "Show in Tafi ⏻"], "Shi ke nan! Don kashe ko kunna shi: aA → Userscripts → Show in Tafi.", "That's it! To switch it off or on: aA → Userscripts → Show in Tafi."),
+  ],
+  android: [
+    S("🔑", ["Keyman", "🌐 Browser"], "Hanya mafi sauƙi: buɗe manhajar Keyman ka danna burauzar ta. Kowane shafi zai bayyana da Tafi.", "Easiest way: open the Keyman app and tap its browser. Every page shows in Tafi.",
+      { note: { ha: "Kana son Tafi a burauza ta gaske? Ci gaba zuwa mataki na gaba.", en: "Want Tafi in a normal browser too? Go to the next step." } }),
+    S("🦊", ["Play Store", "Firefox"], "Sauke Firefox kyauta daga Play Store, ka buɗe wannan shafin a cikinsa.", "Install Firefox from the Play Store and open this page in it.",
+      { act: act("https://play.google.com/store/apps/details?id=org.mozilla.firefox", "Buɗe Firefox a Play Store", "Open Firefox in the Play Store") }),
+    S("🧩", ["⋮", "Add-ons", "Violentmonkey", "Add"], "A Firefox danna ⋮ → Add-ons, ka nemo Violentmonkey ka danna Add.", "In Firefox tap ⋮ → Add-ons, find Violentmonkey and tap Add.",
+      { act: act("https://addons.mozilla.org/android/addon/violentmonkey/", "Buɗe Violentmonkey", "Open Violentmonkey") }),
+    S("📜", ["Install", "Confirm"], "Danna maɓallin ƙasa a Firefox. Violentmonkey zai nuna Install: danna shi.", "Tap the button below in Firefox. Violentmonkey shows Install: tap it.",
+      { act: act(USERJS, "Buɗe rubutun Show in Tafi", "Open the Show in Tafi script") }),
+    S("🔁", ["⋮", "Add-ons", "Violentmonkey", "⏻"], "Shi ke nan! Buɗe kowane shafi. Don kashe shi: ⋮ → Add-ons → Violentmonkey.", "That's it! Open any page. To switch it off: ⋮ → Add-ons → Violentmonkey."),
+  ],
+  pcFirefox: [
+    S("🧩", ["Add to Firefox"], "Sauke Violentmonkey kyauta a Firefox.", "Add the free Violentmonkey add-on to Firefox.",
+      { act: act("https://addons.mozilla.org/firefox/addon/violentmonkey/", "Buɗe Violentmonkey", "Open Violentmonkey") }),
+    S("📜", ["Install"], "Danna maɓallin ƙasa. Violentmonkey zai nuna Install: danna shi.", "Click the button below. Violentmonkey shows Install: click it.",
+      { act: act(USERJS, "Buɗe rubutun Show in Tafi", "Open the Show in Tafi script") }),
+    S("🔁", ["Violentmonkey icon", "Show in Tafi ⏻"], "Shi ke nan! Don kashe ko kunna shi, danna alamar Violentmonkey.", "That's it! To switch it off or on, click the Violentmonkey icon."),
+  ],
+};
+function extensionSteps(br) {
+  const page = br === "edge" ? "edge://extensions" : br === "brave" ? "brave://extensions" : br === "opera" ? "opera://extensions" : "chrome://extensions";
+  return [
+    S("⬇️", ["Download"], "Sauke ƙarin Show in Tafi.", "Download the Show in Tafi extension.", { act: act(EXT, "Sauke ƙarin", "Download the extension", { download: true }) }),
+    S("📦", ["Downloads", "right-click", "Extract All…", "Extract"], "A cikin Downloads, danna show-in-tafi-extension.zip da dama (right-click) → Extract All… → Extract.", "In Downloads, right-click show-in-tafi-extension.zip → Extract All… → Extract."),
+    S("🧩", [page], `Kwafi adireshin ƙasa, ka liƙa shi a sama inda ake rubuta adireshin shafi, ka danna Enter.`, `Copy the address below, paste it into the address bar and press Enter.`,
+      { act: { copy: page, ha: "Kwafi " + page, en: "Copy " + page } }),
+    S("🔧", ["Developer mode ⏻"], "Kunna Developer mode.", "Turn on Developer mode."),
+    S("📁", ["Load unpacked", "show-in-tafi-extension", "show-in-tafi", "Select Folder"], "Danna Load unpacked. Buɗe show-in-tafi-extension, sai ka danna show-in-tafi SAU ƊAYA, ka danna Select Folder.", "Click Load unpacked. Open show-in-tafi-extension, click show-in-tafi ONCE, then click Select Folder.",
+      { note: { ha: "Ba za ka ga fayiloli a ciki ba. Haka ya kamata. Kada ka goge foldar show-in-tafi.", en: "You won't see any files inside. That's normal. Don't delete the show-in-tafi folder." } }),
+    S("📌", ["🧩", "📌 Show in Tafi", "Alt + T"], "Danna alamar 🧩 ka liƙa (pin) Show in Tafi. A kowane shafi, danna alamar Tafi ko Alt + T.", "Click the 🧩 icon and pin Show in Tafi. On any page, click the Tafi icon or press Alt + T."),
+  ];
+}
+
+/* ---------------------------------------------------------------- device */
+const ua = navigator.userAgent;
+const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+let device = new URLSearchParams(location.search).get("d") || (isIOS ? "ios" : /Android/.test(ua) ? "android" : "pc");
+if (!["ios", "android", "pc"].includes(device)) device = "pc";
+const browser = /Firefox|FxiOS/.test(ua) ? "firefox" : /CriOS|EdgiOS|OPiOS/.test(ua) ? "other-ios" : /Edg\//.test(ua) ? "edge" : /OPR\//.test(ua) ? "opera" : navigator.brave ? "brave" : /Chrome\//.test(ua) ? "chrome" : "safari";
+let lang = "ha"; try { lang = localStorage.getItem("tafi-start-lang") || "ha"; } catch (e) {}
+
+/* ---------------------------------------------------------------- render */
+const $ = s => document.querySelector(s);
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids) if (k != null) e.append(k.nodeType ? k : document.createTextNode(k));
+  return e;
+}
+const openCards = new Set();
+const stepAt = {};
+
+function stepper(key, steps, intro) {
+  const box = el("div");
+  const n = steps.length;
+  let i = Math.min(stepAt[key] || 0, n);
+  const draw = () => {
+    stepAt[key] = i;
+    box.replaceChildren();
+    if (intro) box.append(intro);
+    if (i >= n) {
+      box.append(el("div", { class: "done" }, T[lang].allDone), el("div", { class: "nav" }, el("button", { class: "btn", onclick: () => { i = 0; draw(); } }, lang === "ha" ? "↺ Sake dubawa" : "↺ See the steps again")));
+      return;
+    }
+    const s = steps[i];
+    const chips = el("div", { class: "chips" });
+    s.chips.forEach((c, k) => { if (k) chips.append(el("span", { class: "arr" }, "›")); chips.append(el("span", { class: "chip" + (k < s.chips.length - 1 ? " light" : "") }, c)); });
+    const dots = el("div", { class: "dots", "aria-hidden": "true" }); for (let k = 0; k < n; k++) dots.append(el("i", { class: k === i ? "on" : "" }));
+    box.append(el("div", { class: "stepno" }, el("span", {}, T[lang].step(i + 1, n)), dots),
+      el("div", { class: "pic", "aria-hidden": "true" }, el("div", { class: "emo" }, s.emo), chips),
+      el("p", { class: "text" }, s[lang]));
+    if (s.note) box.append(el("p", { class: "note" }, s.note[lang]));
+    if (s.act) {
+      if (s.act.copy) {
+        const b = el("button", { class: "btn act", onclick: async () => {
+          try { await navigator.clipboard.writeText(s.act.copy); } catch (e) { const t = el("textarea", {}, s.act.copy); document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+          b.textContent = lang === "ha" ? "An kwafa ✓" : "Copied ✓";
+        } }, s.act[lang]);
+        box.append(b);
+      } else box.append(el("a", { class: "btn act", href: s.act.href, download: s.act.download || null, target: /^https?:/.test(s.act.href) ? "_blank" : null, rel: "noopener" }, s.act[lang]));
+    }
+    box.append(el("div", { class: "nav" },
+      el("button", { class: "btn", disabled: i === 0, onclick: () => { i--; draw(); } }, T[lang].back),
+      el("button", { class: "btn go grow", onclick: () => { i++; draw(); } }, i === n - 1 ? T[lang].finish : T[lang].next)));
+  };
+  draw();
+  return box;
+}
+
+function card(id, cls, info, body) {
+  const c = el("section", { class: "card " + cls + (openCards.has(id) ? " open" : "") });
+  const head = el("button", { class: "head", "aria-expanded": String(openCards.has(id)), onclick: () => {
+    openCards.has(id) ? openCards.delete(id) : openCards.add(id);
+    c.classList.toggle("open"); head.setAttribute("aria-expanded", String(openCards.has(id)));
+  } }, el("div", { class: "num", "aria-hidden": "true" }, info.emo), el("div", {}, el("h2", {}, info[lang][0]), el("div", { class: "sub" }, info[lang][1])), el("span", { class: "chev", "aria-hidden": "true" }, "›"));
+  c.append(head, el("div", { class: "body" }, body));
+  return c;
+}
+
+function showBody() {
+  if (device === "pc") {
+    if (browser === "firefox") return stepper("show-pc-ff", userscriptSteps.pcFirefox);
+    if (browser === "safari") return el("div", {}, el("p", { class: "warn" }, lang === "ha" ? "Wannan yana aiki da Chrome, Edge ko Brave. Buɗe wannan shafin a ɗaya daga cikinsu." : "This works with Chrome, Edge or Brave. Open this page in one of them."),
+      el("a", { class: "btn act", href: "bookmark.html" }, lang === "ha" ? "Ko yi amfani da alamar shafi (bookmark)" : "Or use the bookmark instead"));
+    return stepper("show-pc-" + browser, extensionSteps(browser),
+      el("p", { class: "note", style: "margin-top:0" }, lang === "ha" ? "Wannan ƙarin yana aiki a Chrome, Edge da Brave, har da X (Twitter)." : "This extension works in Chrome, Edge and Brave, even on X (Twitter)."));
+  }
+  const warn = device === "ios" && browser !== "safari" ? el("p", { class: "warn" }, lang === "ha" ? "Mataki na 2 zuwa 5 suna aiki ne a Safari kawai. Buɗe wannan shafin a Safari." : "Steps 2 to 5 only work in Safari. Open this page in Safari.") : null;
+  return stepper("show-" + device, userscriptSteps[device], warn);
+}
+
+function render() {
+  document.documentElement.lang = lang === "ha" ? "ha" : "en";
+  document.title = T[lang].title + " · Tafi";
+  $("#title").textContent = T[lang].title;
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === lang)));
+  $("#hello").textContent = T[lang].hello[device];
+  $("#hello2").textContent = T[lang].hello2;
+  const dv = $(".devices"); dv.replaceChildren(el("span", { style: "align-self:center;font-size:.85rem;opacity:.85;margin-right:4px" }, T[lang].notMine));
+  for (const d of ["ios", "android", "pc"]) dv.append(el("button", { "aria-pressed": String(d === device), onclick: () => { device = d; render(); } }, T[lang].dev[d]));
+  $("#foot").textContent = T[lang].foot;
+
+  const learnBody = el("div", {},
+    el("p", { class: "text" }, lang === "ha" ? "Darussa 28 masu sauƙi: Allon Tafi, kubin Tafi, haruffa, kalmomi, labarai, da gwaje-gwaje. Ci gabanka yana adanawa a wayarka." : "28 easy lessons: Allon Tafi, the Tafi cuboid, letters, words, stories and quizzes. Your progress is saved on your phone."),
+    el("a", { class: "btn act", href: "learn.html" }, lang === "ha" ? "Buɗe Koyon Tafi ▶" : "Open Koyon Tafi ▶"));
+  const imgBody = el("div", {},
+    el("p", { class: "text" }, lang === "ha" ? "WhatsApp ba ya nuna font na Tafi. Don haka rubuta saƙonka, ka yi hoto, ka aika hoton." : "WhatsApp can't show the Tafi font. So write your message, make it a picture, and send the picture."),
+    el("a", { class: "btn act", href: "./" }, lang === "ha" ? "Buɗe mai yin hoto ▶" : "Open the image maker ▶"));
+
+  $("#cards").replaceChildren(
+    card("learn", "c1", LEARN, learnBody),
+    card("keyb", "c2", KEYB, stepper("keyb-" + device, KEYBOARD[device])),
+    card("show", "c3", SHOW, showBody()),
+    card("img", "c4", IMG, imgBody));
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => { lang = b.dataset.l; try { localStorage.setItem("tafi-start-lang", lang); } catch (e) {} render(); }));
+openCards.add("learn");
+render();
+</script>
+</body>
+</html>
